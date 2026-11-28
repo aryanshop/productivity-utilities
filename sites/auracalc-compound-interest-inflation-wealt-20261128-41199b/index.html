@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCalc: Compound Interest & Inflation Wealth Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">⚡</span>
+                <h1>AuraCalc</h1>
+            </div>
+            <p class="subtitle">Compound Interest & Inflation Wealth Simulator</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Panel: Configuration Parameters -->
+            <section class="card config-panel">
+                <h2>Investment Parameters</h2>
+                <form id="calc-form">
+                    <div class="input-group">
+                        <label for="principal">Initial Principal ($)</label>
+                        <input type="number" id="principal" value="10000" min="0" step="500" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="monthly-contrib">Monthly Contribution ($)</label>
+                        <input type="number" id="monthly-contrib" value="500" min="0" step="50" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="years">Time Horizon (Years): <span id="years-val">25</span></label>
+                        <input type="range" id="years" value="25" min="1" max="50" step="1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="return-rate">Expected Annual Return (%): <span id="return-val">8.0</span>%</label>
+                        <input type="range" id="return-rate" value="8" min="0" max="20" step="0.1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="inflation-rate">Annual Inflation Rate (%): <span id="inflation-val">2.5</span>%</label>
+                        <input type="range" id="inflation-rate" value="2.5" min="0" max="10" step="0.1">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="tax-drag">Annual Tax Drag (%): <span id="tax-val">0.0</span>%</label>
+                        <input type="range" id="tax-drag" value="0" min="0" max="5" step="0.1">
+                    </div>
+
+                    <div class="btn-group">
+                        <button type="button" id="btn-preset-conservative" class="btn btn-secondary">Conservative</button>
+                        <button type="button" id="btn-preset-aggressive" class="btn btn-secondary">Aggressive</button>
+                        <button type="button" id="btn-save-preset" class="btn btn-primary">Save Preset</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Right Panel: Visualizer & Summary -->
+            <section class="card output-panel">
+                <div class="summary-grid">
+                    <div class="metric-box">
+                        <span class="metric-label">Nominal End Balance</span>
+                        <span class="metric-value" id="out-nominal">$0</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Real Purchasing Power</span>
+                        <span class="metric-value highlight" id="out-real">$0</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Total Contributions</span>
+                        <span class="metric-value" id="out-contributions">$0</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Compound Interest Earned</span>
+                        <span class="metric-value" id="out-interest">$0</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3>Wealth Growth Trajectory (Nominal vs Inflation-Adjusted)</h3>
+                        <div class="chart-legend">
+                            <span class="legend-item"><i class="legend-color nominal"></i> Nominal Value</span>
+                            <span class="legend-item"><i class="legend-color real"></i> Real Purchasing Power</span>
+                            <span class="legend-item"><i class="legend-color contrib"></i> Principal Invested</span>
+                        </div>
+                    </div>
+                    <canvas id="growth-canvas" width="700" height="350"></canvas>
+                </div>
+
+                <div class="presets-section">
+                    <h4>Saved Local Presets</h4>
+                    <div id="preset-list" class="preset-list">
+                        <p class="empty-presets">No custom presets saved yet.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraCalc Wealth Simulator &bull; Local-First Client-Side Financial Sandbox</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
