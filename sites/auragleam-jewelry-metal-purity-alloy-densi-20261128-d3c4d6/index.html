@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraGleam: Jewelry Metal Purity & Alloy Density Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-area">
+        <span class="logo-icon">✧</span>
+        <h1>AuraGleam</h1>
+      </div>
+      <p class="tagline">Precious Metal Alloy, Density & Melt Valuation Laboratory</p>
+    </div>
+    <div class="header-actions">
+      <button id="btn-reset" class="btn secondary" title="Reset all values to defaults">Reset Defaults</button>
+      <button id="btn-save-log" class="btn primary" title="Save current batch to session log">Save Calculation</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- Left Panel: Inputs & Alloy Configuration -->
+    <section class="panel input-panel">
+      <h2>
+        <span class="step-num">1</span> Alloy Specification
+      </h2>
+      
+      <div class="form-group">
+        <label for="target-alloy">Target Metal Alloy</label>
+        <select id="target-alloy">
+          <option value="14k-yellow">14K Yellow Gold (75% Au, 12.5% Ag, 12.5% Cu)</option>
+          <option value="14k-white">14K White Gold (75% Au, 15% Pd, 10% Ag)</option>
+          <option value="14k-rose">14K Rose Gold (75% Au, 5% Ag, 20% Cu)</option>
+          <option value="18k-yellow">18K Yellow Gold (75% Au, 12.5% Ag, 12.5% Cu - 18K Ratio)</option>
+          <option value="18k-white">18K White Gold (75% Au, 20% Pd, 5% Ag)</option>
+          <option value="sterling">Sterling Silver (92.5% Ag, 7.5% Cu)</option>
+          <option value="platinum-950">Platinum 950 (95% Pt, 5% Ru)</option>
+          <option value="custom" selected>Custom Alloy Formula</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="total-weight">Total Batch Weight</label>
+          <input type="number" id="total-weight" value="25.0" min="0.1" step="0.1">
+        </div>
+        <div class="form-group">
+          <label for="weight-unit">Weight Unit</label>
+          <select id="weight-unit">
+            <option value="grams" selected>Grams (g)</option>
+            <option value="dwt">Pennyweights (dwt)</option>
+            <option value="oz">Troy Ounces (oz t)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="custom-alloy-box" id="custom-alloy-container">
+        <h3>Custom Component Breakdown (%)</h3>
+        <div class="component-sliders">
+          <div class="slider-group">
+            <label>Gold (Au): <span id="val-au">75.0</span>%</label>
+            <input type="range" id="slider-au" min="0" max="100" step="0.5" value="75">
+          </div>
+          <div class="slider-group">
+            <label>Silver (Ag): <span id="val-ag">12.5</span>%</label>
+            <input type="range" id="slider-ag" min="0" max="100" step="0.5" value="12.5">
+          </div>
+          <div class="slider-group">
+            <label>Copper (Cu): <span id="val-cu">12.5</span>%</label>
+            <input type="range" id="slider-cu" min="0" max="100" step="0.5" value="12.5">
+          </div>
+          <div class="slider-group">
+            <label>Platinum / Other (Pt/Pd): <span id="val-pt">0.0</span>%</label>
+            <input type="range" id="slider-pt" min="0" max="100" step="0.5" value="0">
+          </div>
+        </div>
+        <div class="validation-banner" id="purity-validation">
+          Total Purity: <span id="total-purity-pct">100</span>%
+        </div>
+      </div>
+
+      <h2 class="section-spacer">
+        <span class="step-num">2</span> Market Spot Prices (Per Troy Oz)
+      </h2>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="price-gold">Gold ($/oz t)</label>
+          <input type="number" id="price-gold" value="2050.00" min="1" step="1">
+        </div>
+        <div class="form-group">
+          <label for="price-silver">Silver ($/oz t)</label>
+          <input type="number" id="price-silver" value="24.50" min="0.1" step="0.1">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="price-platinum">Platinum ($/oz t)</label>
+          <input type="number" id="price-platinum" value="950.00" min="1" step="1">
+        </div>
+        <div class="form-group">
+          <label for="price-copper">Copper ($/lb or $/oz)</label>
+          <input type="number" id="price-copper" value="4.00" min="0.01" step="0.05">
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Panel: Results, Composition & Canvas Breakdown -->
+    <section class="panel output-panel">
+      <h2>
+        <span class="step-num">3</span> Laboratory Analysis & Melt Recipe
+      </h2>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Calculated Carat</span>
+          <span class="metric-value" id="res-carat">18.0 K</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Alloy Density</span>
+          <span class="metric-value" id="res-density">15.34 g/cm³</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Estimated Melt Value</span>
+          <span class="metric-value" id="res-value">$1,240.50</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Estimated Volume</span>
+          <span class="metric-value" id="res-volume">1.63 cm³</span>
+        </div>
+      </div>
+
+      <div class="recipe-section">
+        <h3>Exact Batch Weighing Recipe</h3>
+        <div class="table-responsive">
+          <table class="recipe-table">
+            <thead>
+              <tr>
+                <th>Metal / Element</th>
+                <th>Percentage</th>
+                <th>Weight (<span id="unit-label-tbl">grams</span>)</th>
+              </tr>
+            </thead>
+            <tbody id="recipe-tbody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="canvas-container">
+        <h3>Alloy Composition Breakdown</h3>
+        <canvas id="composition-canvas" width="500" height="160"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Section: Saved Session Logs -->
+  <section class="panel log-panel">
+    <div class="log-header">
+      <h2>Saved Calculation Batches</h2>
+      <button id="btn-clear-logs" class="btn text-btn">Clear History</button>
+    </div>
+    <div class="table-responsive">
+      <table class="log-table">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Alloy Name / Type</th>
+            <th>Batch Weight</th>
+            <th>Carat / Purity</th>
+            <th>Total Melt Value</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="log-tbody">
+          <tr class="empty-row">
+            <td colspan="6">No saved batches yet. Configure parameters and click "Save Calculation".</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p>AuraGleam Laboratory &bull; Local-first metallurgical calculations for jewelers and artisans.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
