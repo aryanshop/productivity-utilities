@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraSolder: PCB Trace Current Capacity & Thermal Rise Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-badge">AuraSolder</span>
+                <h1>PCB Trace Current & Thermal Lab</h1>
+            </div>
+            <p class="subtitle">IPC-2152 compliant trace width, resistance, voltage drop, and thermal rise calculator for electronics engineers and designers.</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Input Controls & Presets -->
+            <section class="panel input-panel">
+                <h2>Trace Parameters</h2>
+                
+                <div class="preset-bar">
+                    <label for="presetSelect">Quick Presets:</label>
+                    <select id="presetSelect">
+                        <option value="custom">Custom Trace</option>
+                        <option value="usb5v">USB 5V Power (500mA)</option>
+                        <option value="usb1a">USB High Power (1.0A)</option>
+                        <option value="logic">Standard Logic (3.3V / 50mA)</option>
+                        <option value="motor">Motor / High Current (3.0A)</option>
+                        <option value="gate">Gate Driver (1.5A)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="currentInput">Target Current (Amperes): <span id="currentVal" class="val-display">1.0</span> A</label>
+                    <input type="range" id="currentInput" min="0.05" max="10.0" step="0.05" value="1.0">
+                </div>
+
+                <div class="form-group">
+                    <label for="tempRiseInput">Allowable Temp Rise (°C): <span id="tempRiseVal" class="val-display">20</span> °C</label>
+                    <input type="range" id="tempRiseInput" min="5" max="100" step="5" value="20">
+                </div>
+
+                <div class="form-group">
+                    <label for="ambientInput">Ambient Temperature (°C): <span id="ambientVal" class="val-display">25</span> °C</label>
+                    <input type="range" id="ambientInput" min="-20" max="85" step="1" value="25">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="copperWeight">Copper Weight:</label>
+                        <select id="copperWeight">
+                            <option value="0.5">0.5 oz/ft² (17.5 µm)</option>
+                            <option value="1.0" selected>1.0 oz/ft² (35 µm)</option>
+                            <option value="2.0">2.0 oz/ft² (70 µm)</option>
+                            <option value="3.0">3.0 oz/ft² (105 µm)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="layerType">Trace Location:</label>
+                        <select id="layerType">
+                            <option value="external" selected>External Layer</option>
+                            <option value="internal">Internal Layer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="traceLengthInput">Trace Length (mm): <span id="traceLengthVal" class="val-display">50</span> mm</label>
+                    <input type="range" id="traceLengthInput" min="5" max="500" step="5" value="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="safetyFactor">Safety Margin Multiplier: <span id="safetyVal" class="val-display">1.25</span>x</label>
+                    <input type="range" id="safetyFactor" min="1.0" max="2.0" step="0.05" value="1.25">
+                </div>
+            </section>
+
+            <!-- Right Column: Results & Interactive Visualizer -->
+            <section class="panel output-panel">
+                <h2>Analysis & Specifications</h2>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Min Trace Width</span>
+                        <span class="metric-value highlight" id="resWidth">--</span>
+                        <span class="metric-unit">mil / mm</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Trace Resistance</span>
+                        <span class="metric-value" id="resResistance">--</span>
+                        <span class="metric-unit">mΩ</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Voltage Drop</span>
+                        <span class="metric-value" id="resDrop">--</span>
+                        <span class="metric-unit">mV</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Power Dissipation</span>
+                        <span class="metric-value" id="resPower">--</span>
+                        <span class="metric-unit">mW</span>
+                    </div>
+                </div>
+
+                <div class="canvas-container">
+                    <div class="canvas-header">
+                        <h3>Thermal Cross-Section & Copper Dissipation</h3>
+                        <span id="tempStatusBadge" class="badge safe">Safe Operating Limit</span>
+                    </div>
+                    <canvas id="thermalCanvas" width="500" height="220"></canvas>
+                </div>
+
+                <div class="info-box">
+                    <h4>IPC-2152 Compliance Notes</h4>
+                    <ul id="complianceList">
+                        <li>Calculated based on empirical cross-sectional copper area formulas.</li>
+                        <li>Ensure minimum 6 mil (0.15mm) spacing for standard etching tolerances.</li>
+                    </ul>
+                </div>
+
+                <div class="action-row">
+                    <button id="saveLogBtn" class="btn primary">Save Calculation to Session</button>
+                    <button id="exportJsonBtn" class="btn secondary">Export Session JSON</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Session Log Section -->
+        <section class="panel log-panel">
+            <div class="log-header">
+                <h2>Saved Trace Calculations</h2>
+                <button id="clearLogBtn" class="btn text">Clear Log</button>
+            </div>
+            <div class="table-responsive">
+                <table id="logTable">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Current (A)</th>
+                            <th>Rise (°C)</th>
+                            <th>Copper</th>
+                            <th>Width (mil)</th>
+                            <th>Resistance (mΩ)</th>
+                            <th>Drop (mV)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logBody">
+                        <tr class="empty-row">
+                            <td colspan="7">No saved calculations yet. Adjust parameters and click "Save Calculation to Session".</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>AuraSolder Lab &bull; Client-side engineering calculator. No external network requests required.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
