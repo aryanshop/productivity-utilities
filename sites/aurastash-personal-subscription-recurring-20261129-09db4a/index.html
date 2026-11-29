@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraStash: Subscription & Recurring Expense Budget Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <span class="logo-icon">💎</span>
+                <div>
+                    <h1>AuraStash</h1>
+                    <p class="subtitle">Precision Subscription & Recurring Expense Budget Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-export" class="btn secondary" title="Export JSON Backup">Export JSON</button>
+                <label for="import-file" class="btn secondary upload-btn" title="Import JSON Backup">Import JSON</label>
+                <input type="file" id="import-file" accept=".json" style="display: none;">
+                <button id="btn-reset" class="btn danger outline" title="Reset Data">Reset Default</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Top Metric Summary Cards -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <span class="metric-label">Monthly Run-Rate</span>
+                <h2 id="metric-monthly">$0.00</h2>
+                <span class="metric-sub" id="metric-monthly-count">0 active subscriptions</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Annualized Burn Rate</span>
+                <h2 id="metric-annual">$0.00</h2>
+                <span class="metric-sub">Projected 12-month outflow</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Average Cost / Item</span>
+                <h2 id="metric-avg">$0.00</h2>
+                <span class="metric-sub">Per active subscription</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Potential Annual Savings</span>
+                <h2 id="metric-potential">$0.00</h2>
+                <span class="metric-sub">From paused items</span>
+            </div>
+        </section>
+
+        <!-- Analytics Canvas Section -->
+        <section class="card analytics-card">
+            <div class="card-header">
+                <h3>Spending Distribution by Category</h3>
+                <div class="currency-selector">
+                    <label for="currency-select">Currency:</label>
+                    <select id="currency-select">
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                        <option value="GBP">GBP (£)</option>
+                        <option value="CAD">CAD ($)</option>
+                        <option value="AUD">AUD ($)</option>
+                        <option value="JPY">JPY (¥)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="canvas-container">
+                <canvas id="spending-canvas" width="800" height="220"></canvas>
+            </div>
+        </section>
+
+        <!-- Main Workspace: Add Item + Item List -->
+        <div class="workspace-grid">
+            <!-- Add / Edit Subscription Form -->
+            <section class="card form-card">
+                <h3 id="form-title">Add New Subscription</h3>
+                <form id="subscription-form">
+                    <input type="hidden" id="item-id">
+                    <div class="form-group">
+                        <label for="item-name">Service / Expense Name</label>
+                        <input type="text" id="item-name" placeholder="e.g., Cloud Storage, Netflix, Gym" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-cost">Cost Amount</label>
+                            <input type="number" id="item-cost" step="0.01" min="0" placeholder="14.99" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-cycle">Billing Cycle</label>
+                            <select id="item-cycle">
+                                <option value="monthly">Monthly</option>
+                                <option value="annual">Annual</option>
+                                <option value="quarterly">Quarterly</option>
+                                <option value="weekly">Weekly</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="item-category">Category</label>
+                            <select id="item-category">
+                                <option value="Software/SaaS">Software / SaaS</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Utilities">Utilities & Cloud</option>
+                                <option value="Memberships">Memberships & Fitness</option>
+                                <option value="Professional">Professional Services</option>
+                                <option value="Other">Other Recurring</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-status">Status</label>
+                            <select id="item-status">
+                                <option value="active">Active</option>
+                                <option value="paused">Paused / Review</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-notes">Notes / Renewal Date (Optional)</label>
+                        <input type="text" id="item-notes" placeholder="e.g., Renews Nov 2025, work expense">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="btn-save" class="btn primary">Add Subscription</button>
+                        <button type="button" id="btn-cancel-edit" class="btn secondary" style="display: none;">Cancel</button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Subscriptions List & Filter Section -->
+            <section class="card list-card">
+                <div class="list-header">
+                    <h3>Tracked Subscriptions</h3>
+                    <div class="filter-group">
+                        <input type="text" id="search-input" placeholder="Search subscriptions...">
+                        <select id="filter-category">
+                            <option value="all">All Categories</option>
+                            <option value="Software/SaaS">Software / SaaS</option>
+                            <option value="Entertainment">Entertainment</option>
+                            <option value="Utilities">Utilities & Cloud</option>
+                            <option value="Memberships">Memberships & Fitness</option>
+                            <option value="Professional">Professional Services</option>
+                            <option value="Other">Other Recurring</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="sub-table">
+                        <thead>
+                            <tr>
+                                <th>Service</th>
+                                <th>Category</th>
+                                <th>Cost</th>
+                                <th>Cycle</th>
+                                <th>Monthly Eq.</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subscriptions-tbody">
+                            <!-- Populated dynamically via JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="empty-state" class="empty-state" style="display: none;">
+                    <p>No subscriptions found matching your filters.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraStash &bull; Privacy-First Local Recurring Expense Laboratory &bull; Zero Data Collection</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
