@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCalc: Global Time Zone & Meeting Sync Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <svg class="icon" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span>AuraCalc</span>
+            </div>
+            <h1>Global Time Zone & Meeting Sync Lab</h1>
+            <p class="subtitle">Precision time conversion, daylight saving detection, and cross-border meeting window scheduler.</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Control Bar -->
+        <section class="control-bar card">
+            <div class="control-group">
+                <label for="base-date">Reference Date:</label>
+                <input type="date" id="base-date">
+            </div>
+            <div class="control-group">
+                <label for="work-start">Working Hours Start:</label>
+                <select id="work-start">
+                    <option value="8">08:00 AM</option>
+                    <option value="9" selected>09:00 AM</option>
+                    <option value="10">10:00 AM</option>
+                </select>
+            </div>
+            <div class="control-group">
+                <label for="work-end">Working Hours End:</label>
+                <select id="work-end">
+                    <option value="17">05:00 PM</option>
+                    <option value="18" selected>06:00 PM</option>
+                    <option value="19">07:00 PM</option>
+                </select>
+            </div>
+            <div class="control-actions">
+                <button id="btn-now" class="btn secondary">Reset to Now</button>
+                <button id="btn-add-zone" class="btn primary">+ Add City / Zone</button>
+            </div>
+        </section>
+
+        <!-- Master Timeline Scrubber -->
+        <section class="timeline-section card">
+            <div class="timeline-header">
+                <h2>Master Scrubber & Overlap Finder</h2>
+                <span id="master-time-display" class="time-pill">UTC 12:00</span>
+            </div>
+            <div class="slider-wrapper">
+                <input type="range" id="time-slider" min="0" max="1439" value="720" step="1">
+                <div class="slider-ticks">
+                    <span>00:00</span>
+                    <span>06:00</span>
+                    <span>12:00</span>
+                    <span>18:00</span>
+                    <span>24:00</span>
+                </div>
+            </div>
+            <div id="overlap-summary" class="overlap-summary">
+                <p>Analyzing optimal meeting window across all active time zones...</p>
+            </div>
+        </section>
+
+        <!-- Cities Board -->
+        <section class="cities-section">
+            <div class="section-title">
+                <h2>Active Zones</h2>
+                <span id="zone-count">0 active</span>
+            </div>
+            <div id="cities-grid" class="cities-grid">
+                <!-- Dynamic Cards inserted here -->
+            </div>
+        </section>
+
+        <!-- 24-Hour Visual Matrix -->
+        <section class="matrix-section card">
+            <h2>24-Hour Overlap Heatmap</h2>
+            <p class="hint">Visual breakdown of working hours across all added zones. Green indicates universal business hour overlap.</p>
+            <div id="matrix-container" class="matrix-container">
+                <!-- Dynamic Matrix rendered by JS -->
+            </div>
+            <div class="matrix-legend">
+                <span class="legend-item"><span class="dot work"></span> Business Hours</span>
+                <span class="legend-item"><span class="dot off"></span> Off-Hours / Evening</span>
+                <span class="legend-item"><span class="dot sleep"></span> Night / Sleep (10pm-6am)</span>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Zone Modal -->
+    <div id="zone-modal" class="modal">
+        <div class="modal-content card">
+            <h3>Add City or Time Zone</h3>
+            <div class="form-group">
+                <label for="zone-search">Search City or Offset:</label>
+                <input type="text" id="zone-search" placeholder="e.g., Tokyo, New York, London, UTC+2...">
+            </div>
+            <div id="zone-suggestions" class="suggestions-list">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-actions">
+                <button id="btn-close-modal" class="btn secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>AuraCalc Time Zone Lab &bull; Client-side local calculation &bull; No cookies or tracking</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
