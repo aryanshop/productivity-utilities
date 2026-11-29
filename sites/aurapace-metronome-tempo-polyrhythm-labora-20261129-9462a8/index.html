@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPace: Metronome & Tempo Polyrhythm Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">♫</span>
+                <h1>AuraPace</h1>
+            </div>
+            <p class="subtitle">Precision Metronome & Polyrhythm Laboratory</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Controls & Engine -->
+            <section class="panel control-panel">
+                <div class="panel-header">
+                    <h2>Engine & Tempo</h2>
+                    <button id="btn-tap" class="btn btn-secondary">Tap Tempo</button>
+                </div>
+
+                <div class="tempo-display-box">
+                    <div class="tempo-value" id="display-bpm">120</div>
+                    <div class="tempo-label">BPM</div>
+                    <div class="tempo-marking" id="display-marking">Allegro</div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label for="range-bpm">Tempo Slider</label>
+                        <span id="val-bpm">120 BPM</span>
+                    </div>
+                    <input type="range" id="range-bpm" min="30" max="250" value="120" step="1">
+                </div>
+
+                <div class="tempo-adjust-row">
+                    <button class="btn btn-control" data-delta="-5">-5</button>
+                    <button class="btn btn-control" data-delta="-1">-1</button>
+                    <button class="btn btn-control" data-delta="+1">+1</button>
+                    <button class="btn btn-control" data-delta="+5">+5</button>
+                </div>
+
+                <div class="grid-2col">
+                    <div class="input-group">
+                        <label for="select-timesig">Time Signature</label>
+                        <select id="select-timesig">
+                            <option value="4/4" selected>4 / 4</option>
+                            <option value="3/4">3 / 4</option>
+                            <option value="2/4">2 / 4</option>
+                            <option value="6/8">6 / 8</option>
+                            <option value="5/4">5 / 4</option>
+                            <option value="7/8">7 / 8</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="select-sound">Click Sound</label>
+                        <select id="select-sound">
+                            <option value="woodblock" selected>Woodblock</option>
+                            <option value="beep">Digital Beep</option>
+                            <option value="cowbell">Cowbell</option>
+                            <option value="rimshot">Rimshot</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid-2col">
+                    <div class="input-group">
+                        <label for="select-subdivision">Subdivision</label>
+                        <select id="select-subdivision">
+                            <option value="1" selected>Quarter Notes</option>
+                            <option value="2">Eighth Notes</option>
+                            <option value="3">Triplets</option>
+                            <option value="4">Sixteenth Notes</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="select-polyrhythm">Polyrhythm Ratio</label>
+                        <select id="select-polyrhythm">
+                            <option value="1:1" selected>None (1:1)</option>
+                            <option value="3:2">3 against 2</option>
+                            <option value="4:3">4 against 3</option>
+                            <option value="5:4">5 against 4</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="btn-start" class="btn btn-primary btn-large">Start Metronome</button>
+                </div>
+            </section>
+
+            <!-- Right Column: Visualizer & Training -->
+            <div class="right-column">
+                <section class="panel visualizer-panel">
+                    <h2>Visual Beat Laboratory</h2>
+                    <div class="pendulum-stage">
+                        <div class="pendulum-arc">
+                            <div id="pendulum-bob" class="pendulum-bob"></div>
+                        </div>
+                    </div>
+                    <div id="beat-dots-container" class="beat-dots-container">
+                        <!-- Dynamic beat indicator lights -->
+                    </div>
+                </section>
+
+                <section class="panel training-panel">
+                    <h2>Tempo Trainer & Practice Timer</h2>
+                    <div class="trainer-grid">
+                        <div class="input-group">
+                            <label for="check-trainer-active">
+                                <input type="checkbox" id="check-trainer-active">
+                                Enable Auto-Accelerate
+                            </label>
+                        </div>
+                        <div class="input-group">
+                            <label for="number-trainer-bars">Increase By</label>
+                            <div class="inline-inputs">
+                                <input type="number" id="number-trainer-bpm" value="2" min="1" max="10"> 
+                                <span>BPM every</span>
+                                <input type="number" id="number-trainer-bars" value="4" min="1" max="32"> 
+                                <span>bars</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="practice-timer-display">
+                        <div class="timer-label">Practice Elapsed Time</div>
+                        <div id="display-timer" class="timer-value">00:00:00</div>
+                        <button id="btn-reset-timer" class="btn btn-secondary btn-small">Reset Timer</button>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Presets Bar -->
+        <section class="panel presets-panel">
+            <div class="presets-header">
+                <h2>Saved Practice Presets</h2>
+                <div class="preset-actions">
+                    <input type="text" id="input-preset-name" placeholder="Preset Name (e.g., Bach Etude)">
+                    <button id="btn-save-preset" class="btn btn-secondary">Save Current Settings</button>
+                </div>
+            </div>
+            <div id="presets-list" class="presets-list">
+                <div class="empty-preset">No saved presets yet. Configure your tempo and save!</div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>AuraPace Metronome & Tempo Polyrhythm Laboratory &bull; Local-first &bull; Web Audio API Synthesized</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
