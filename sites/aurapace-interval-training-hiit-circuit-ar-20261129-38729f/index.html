@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPace: Interval Training & HIIT Circuit Architect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">⚡</span>
+                <h1>AuraPace</h1>
+            </div>
+            <p class="subtitle">Precision HIIT Circuit Architect & Interval Training Laboratory</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Configurator & Presets -->
+            <section class="panel config-panel">
+                <h2>Workout Parameters</h2>
+                
+                <div class="preset-buttons">
+                    <button class="btn-preset" data-preset="tabata">Tabata (20/10)</button>
+                    <button class="btn-preset" data-preset="hiit">Classic HIIT (40/20)</button>
+                    <button class="btn-preset" data-preset="emom">EMOM (60s)</button>
+                    <button class="btn-preset" data-preset="amrap">AMRAP (10m)</button>
+                </div>
+
+                <div class="form-group">
+                    <label for="prepTime">Warm-up Prep Time (sec)</label>
+                    <input type="number" id="prepTime" value="10" min="0" max="60">
+                </div>
+
+                <div class="form-group">
+                    <label for="workTime">Work Interval (sec)</label>
+                    <input type="number" id="workTime" value="30" min="5" max="600">
+                </div>
+
+                <div class="form-group">
+                    <label for="restTime">Rest Interval (sec)</label>
+                    <input type="number" id="restTime" value="15" min="0" max="600">
+                </div>
+
+                <div class="form-group">
+                    <label for="rounds">Rounds per Set</label>
+                    <input type="number" id="rounds" value="8" min="1" max="50">
+                </div>
+
+                <div class="form-group">
+                    <label for="sets">Number of Sets</label>
+                    <input type="number" id="sets" value="1" min="1" max="10">
+                </div>
+
+                <div class="form-group">
+                    <label for="setRestTime">Rest Between Sets (sec)</label>
+                    <input type="number" id="setRestTime" value="60" min="0" max="600">
+                </div>
+
+                <div class="workout-summary">
+                    <h3>Workout Summary</h3>
+                    <div class="summary-grid">
+                        <div class="stat-box">
+                            <span class="stat-label">Total Time</span>
+                            <span id="summaryTotalTime" class="stat-value">06:30</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Est. Burn</span>
+                            <span id="summaryCalories" class="stat-value">78 kcal</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Timer Display & Controls -->
+            <section class="panel timer-panel">
+                <div id="timerContainer" class="timer-display-box state-idle">
+                    <div class="phase-indicator" id="phaseIndicator">READY</div>
+                    <div class="time-digits" id="timeDigits">00:30</div>
+                    <div class="progress-ring-container">
+                        <div class="progress-subtext">
+                            <span id="currentRoundText">Round 1 / 8</span>
+                            <span id="currentSetText">Set 1 / 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="control-actions">
+                    <button id="btnStart" class="btn btn-primary">Start Workout</button>
+                    <button id="btnPause" class="btn btn-secondary" disabled>Pause</button>
+                    <button id="btnReset" class="btn btn-danger">Reset</button>
+                </div>
+
+                <div class="audio-toggle-container">
+                    <label class="switch">
+                        <input type="checkbox" id="audioToggle" checked>
+                        <span class="slider round"></span>
+                    </label>
+                    <span>Enable Audio Chimes</span>
+                </div>
+
+                <div class="workout-log-section">
+                    <h3>Recent Session Logs</h3>
+                    <div id="logContainer" class="log-container">
+                        <p class="empty-log">No completed sessions recorded yet.</p>
+                    </div>
+                    <button id="btnClearLogs" class="btn-text">Clear History</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraPace Interval Architect &bull; Local-first client utility &bull; Zero telemetry</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
