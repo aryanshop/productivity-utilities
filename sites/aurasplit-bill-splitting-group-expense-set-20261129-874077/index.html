@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraSplit: Bill Splitting & Group Expense Settling Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="brand">
+                <span class="logo-icon">⚖️</span>
+                <h1>AuraSplit</h1>
+            </div>
+            <p class="tagline">Precision Group Expense Ledger & Debt Simplification Laboratory</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Control Bar / Quick Actions -->
+        <section class="control-bar">
+            <div class="currency-selector">
+                <label for="currency-symbol">Currency:</label>
+                <select id="currency-symbol">
+                    <option value="$">$ USD</option>
+                    <option value="€">€ EUR</option>
+                    <option value="£">£ GBP</option>
+                    <option value="¥">¥ JPY</option>
+                    <option value="₹">₹ INR</option>
+                </select>
+            </div>
+            <div class="actions">
+                <button id="btn-reset" class="btn btn-secondary" title="Clear all data">Reset Session</button>
+                <button id="btn-export" class="btn btn-secondary" title="Export JSON">Export Session</button>
+                <label for="import-file" class="btn btn-secondary" style="cursor: pointer;">
+                    Import Session
+                    <input type="file" id="import-file" accept=".json" style="display: none;">
+                </label>
+            </div>
+        </section>
+
+        <!-- Main Workspace Grid -->
+        <div class="workspace-grid">
+            <!-- Left Column: Participants & Expense Logger -->
+            <div class="workspace-column">
+                <!-- Participants Card -->
+                <div class="card">
+                    <h2>1. Group Participants</h2>
+                    <form id="participant-form" class="inline-form">
+                        <input type="text" id="participant-name" placeholder="Enter name (e.g., Alex)" required autocomplete="off">
+                        <button type="submit" class="btn btn-primary">Add Person</button>
+                    </form>
+                    <div id="participant-list" class="tag-list">
+                        <!-- Dynamic participants -->
+                    </div>
+                </div>
+
+                <!-- Add Expense Card -->
+                <div class="card">
+                    <h2>2. Log Expense</h2>
+                    <form id="expense-form">
+                        <div class="form-group">
+                            <label for="expense-desc">Description</label>
+                            <input type="text" id="expense-desc" placeholder="e.g., Airbnb Booking, Dinner" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expense-amount">Amount</label>
+                                <input type="number" id="expense-amount" step="0.01" min="0.01" placeholder="0.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="expense-payer">Paid By</label>
+                                <select id="expense-payer" required>
+                                    <option value="">Select payer...</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="split-mode">Split Method</label>
+                            <select id="split-mode">
+                                <option value="equal">Split Equally</option>
+                                <option value="exact">Exact Amounts</option>
+                                <option value="percentage">Percentages (%)</option>
+                                <option value="shares">Shares</option>
+                            </select>
+                        </div>
+
+                        <!-- Dynamic Split Configuration Container -->
+                        <div id="split-config-container" class="split-config-box">
+                            <p class="hint">Select participants to split among below:</p>
+                            <div id="split-participants-list" class="checkbox-grid">
+                                <!-- Dynamic checkboxes for splitting -->
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Add Expense to Ledger</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Right Column: Ledger, Balances, and Settlements -->
+            <div class="workspace-column">
+                <!-- Expense Ledger Table -->
+                <div class="card">
+                    <div class="card-header-row">
+                        <h2>3. Expense Ledger</h2>
+                        <span id="expense-count" class="badge">0 expenses</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="ledger-table">
+                            <thead>
+                                <tr>
+                                    <th>Description</th>
+                                    <th>Paid By</th>
+                                    <th>Amount</th>
+                                    <th>Split</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledger-tbody">
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">No expenses logged yet. Add participants and expenses to begin.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Balances Summary -->
+                <div class="card">
+                    <h2>4. Individual Balances</h2>
+                    <div class="table-responsive">
+                        <table id="balance-table">
+                            <thead>
+                                <tr>
+                                    <th>Participant</th>
+                                    <th>Paid Total</th>
+                                    <th>Owed Share</th>
+                                    <th>Net Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="balance-tbody">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">No participants added yet.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Optimized Settlements -->
+                <div class="card highlight-card">
+                    <h2>5. Optimized Settlement Plan</h2>
+                    <p class="hint">Minimum transactions required to settle all debts:</p>
+                    <div id="settlement-list" class="settlement-list">
+                        <p class="text-center text-muted">All balances settled or insufficient data.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraSplit Laboratory &bull; Local-First Client-Side Expense Splitter</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
