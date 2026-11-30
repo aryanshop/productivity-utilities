@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraGrout: Tile Coverage & Mortar Estimation Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="brand">
+        <span class="logo-icon">📐</span>
+        <h1>AuraGrout</h1>
+      </div>
+      <p class="tagline">Precision Tile Coverage, Mortar & Grout Estimation Workbench</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="control-panel">
+      <div class="card">
+        <h2>Surface Dimensions</h2>
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="areaWidth">Width / Length A</label>
+            <div class="input-with-unit">
+              <input type="number" id="areaWidth" value="12" min="0.1" step="0.1">
+              <select id="unitWidth">
+                <option value="ft" selected>Feet</option>
+                <option value="in">Inches</option>
+                <option value="m">Meters</option>
+                <option value="cm">Centimeters</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="areaHeight">Length / Height B</label>
+            <div class="input-with-unit">
+              <input type="number" id="areaHeight" value="10" min="0.1" step="0.1">
+              <select id="unitHeight">
+                <option value="ft" selected>Feet</option>
+                <option value="in">Inches</option>
+                <option value="m">Meters</option>
+                <option value="cm">Centimeters</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="shapeType">Surface Shape</label>
+            <select id="shapeType">
+              <option value="rectangle" selected>Rectangle / Square</option>
+              <option value="subtract">Rectangle with Subtraction (Door/Window)</option>
+            </select>
+          </div>
+          <div class="input-group sub-group" id="subDimensionsGroup" style="display: none;">
+            <label for="subWidth">Subtraction Area (WxH)</label>
+            <div class="sub-inputs">
+              <input type="number" id="subWidth" value="3" min="0" step="0.1" placeholder="W">
+              <span>×</span>
+              <input type="number" id="subHeight" value="7" min="0" step="0.1" placeholder="H">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Tile Specifications</h2>
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="tileWidth">Tile Width</label>
+            <div class="input-with-unit">
+              <input type="number" id="tileWidth" value="12" min="0.1" step="0.1">
+              <select id="unitTileW">
+                <option value="in" selected>Inches</option>
+                <option value="cm">Centimeters</option>
+                <option value="mm">Millimeters</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="tileLength">Tile Length</label>
+            <div class="input-with-unit">
+              <input type="number" id="tileLength" value="12" min="0.1" step="0.1">
+              <select id="unitTileL">
+                <option value="in" selected>Inches</option>
+                <option value="cm">Centimeters</option>
+                <option value="mm">Millimeters</option>
+              </select>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="tileThickness">Tile Thickness</label>
+            <div class="input-with-unit">
+              <input type="number" id="tileThickness" value="3/8" step="any">
+              <span>in / 9.5mm</span>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="groutWidth">Grout Joint Width</label>
+            <select id="groutWidth">
+              <option value="0.0625">1/16" (Fine / Rectified)</option>
+              <option value="0.125" selected>1/8" (Standard Floor/Wall)</option>
+              <option value="0.1875">3/16" (Medium)</option>
+              <option value="0.25">1/4" (Rustic / Stone)</option>
+              <option value="0.375">3/8" (Large Format / Quarry)</option>
+              <option value="0.5">1/2" (Pavers)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Installation Parameters</h2>
+        <div class="input-grid">
+          <div class="input-group">
+            <label for="wasteFactor">Waste & Cut Allowance</label>
+            <select id="wasteFactor">
+              <option value="0.05">5% (Simple Grid / Large Spaces)</option>
+              <option value="0.10" selected>10% (Standard Standard Layout)</option>
+              <option value="0.15">15% (Diagonal / Herringbone / Cuts)</option>
+              <option value="0.20">20% (Complex Cuts / Mosaics)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="trowelSize">Trowel Notch Size (Mortar)</label>
+            <select id="trowelSize">
+              <option value="0.25">1/4" x 1/4" (Small Tiles < 8")</option>
+              <option value="0.375" selected>1/4" x 3/8" x 1/4" (Standard 8" to 16")</option>
+              <option value="0.5">1/2" x 1/2" (Large Format > 16")</option>
+              <option value="0.75">3/4" Medium Bed (Stone / Uneven)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="tilesPerBox">Tiles per Box</label>
+            <input type="number" id="tilesPerBox" value="10" min="1" step="1">
+          </div>
+          <div class="input-group">
+            <label for="boxPrice">Cost per Box ($)</label>
+            <input type="number" id="boxPrice" value="45.00" min="0" step="0.01">
+          </div>
+        </div>
+        <div class="action-row">
+          <button id="btnReset" class="btn secondary">Reset Defaults</button>
+          <button id="btnExport" class="btn primary">Export Summary Report</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-panel">
+      <div class="card summary-card">
+        <h2>Estimation Summary</h2>
+        <div class="metric-grid">
+          <div class="metric-item">
+            <span class="metric-label">Net Surface Area</span>
+            <span class="metric-value" id="resNetArea">0.00 sq ft</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Total with Waste</span>
+            <span class="metric-value highlight" id="resTotalArea">0.00 sq ft</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Total Tiles Needed</span>
+            <span class="metric-value" id="resTileCount">0</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Boxes to Purchase</span>
+            <span class="metric-value highlight" id="resBoxesCount">0 boxes</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Thin-set Mortar</span>
+            <span class="metric-value" id="resMortarBags">0 bags (50 lb)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Grout Estimate</span>
+            <span class="metric-value" id="resGroutWeight">0 lbs</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Estimated Material Cost</span>
+            <span class="metric-value cost" id="resTotalCost">$0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card blueprint-card">
+        <div class="blueprint-header">
+          <h2>Visual Layout Preview</h2>
+          <span class="blueprint-hint">Estimated grid simulation (scaled)</span>
+        </div>
+        <div class="canvas-wrapper">
+          <canvas id="blueprintCanvas" width="600" height="360"></canvas>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>AuraGrout Laboratory &bull; Local-first Precision Material Estimator</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
