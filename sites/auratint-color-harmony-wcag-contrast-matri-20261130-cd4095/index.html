@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraTint: Color Harmony & WCAG Contrast Matrix Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="brand">
+                <span class="logo-icon">🎨</span>
+                <h1>AuraTint</h1>
+            </div>
+            <p class="tagline">Color Harmony, Accessibility & WCAG Contrast Matrix Laboratory</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Control Panel / Input Section -->
+        <section class="control-panel card">
+            <h2>Base Color Configuration</h2>
+            <div class="color-inputs">
+                <div class="input-group">
+                    <label for="baseColorPicker">Pick Base Color</label>
+                    <input type="color" id="baseColorPicker" value="#3b82f6">
+                </div>
+                <div class="input-group">
+                    <label for="baseColorHex">HEX Code</label>
+                    <input type="text" id="baseColorHex" value="#3B82F6" maxlength="7">
+                </div>
+                <div class="input-group">
+                    <label for="harmonySelect">Harmony Rule</label>
+                    <select id="harmonySelect">
+                        <option value="analogous">Analogous</option>
+                        <option value="complementary" selected>Complementary</option>
+                        <option value="triadic">Triadic</option>
+                        <option value="split">Split-Complementary</option>
+                        <option value="monochromatic">Monochromatic</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Palette Swatches Section -->
+        <section class="palette-section card">
+            <div class="section-header">
+                <h2>Generated Harmony Palette</h2>
+                <button id="savePaletteBtn" class="btn secondary-btn">Save to Collection</button>
+            </div>
+            <div id="paletteContainer" class="palette-grid">
+                <!-- Dynamically populated swatches -->
+            </div>
+        </section>
+
+        <!-- WCAG Contrast Matrix Section -->
+        <section class="contrast-section card">
+            <h2>WCAG 2.1 Accessibility Matrix</h2>
+            <p class="section-desc">Testing foreground text against background color for compliance.</p>
+            
+            <div class="contrast-tester-controls">
+                <div class="input-group">
+                    <label for="matrixBgSelect">Background Color</label>
+                    <select id="matrixBgSelect"></select>
+                </div>
+                <div class="input-group">
+                    <label for="matrixFgSelect">Text Color</label>
+                    <select id="matrixFgSelect"></select>
+                </div>
+            </div>
+
+            <div class="contrast-result-banner" id="contrastBanner">
+                <div class="score-display">
+                    <span id="contrastRatioValue">4.5:1</span>
+                    <span id="contrastGrade" class="grade-badge pass">PASS AA</span>
+                </div>
+                <div class="preview-box" id="contrastPreviewBox">
+                    <h3>Sample Header Text</h3>
+                    <p>This is a preview paragraph demonstrating how readable the selected color combination is under standard viewing conditions.</p>
+                </div>
+            </div>
+
+            <div class="wcag-matrix-grid">
+                <div class="matrix-card">
+                    <h4>Normal Text (&lt; 18pt)</h4>
+                    <div class="matrix-checks">
+                        <div class="check-item" id="wcagAaNormal">
+                            <span class="status-icon">❌</span>
+                            <span>AA Required (4.5:1)</span>
+                        </div>
+                        <div class="check-item" id="wcagAaaNormal">
+                            <span class="status-icon">❌</span>
+                            <span>AAA Required (7.0:1)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="matrix-card">
+                    <h4>Large Text (&ge; 18pt or Bold)</h4>
+                    <div class="matrix-checks">
+                        <div class="check-item" id="wcagAaLarge">
+                            <span class="status-icon">❌</span>
+                            <span>AA Required (3.0:1)</span>
+                        </div>
+                        <div class="check-item" id="wcagAaaLarge">
+                            <span class="status-icon">❌</span>
+                            <span>AAA Required (4.5:1)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="matrix-card">
+                    <h4>UI Components & Icons</h4>
+                    <div class="matrix-checks">
+                        <div class="check-item" id="wcagUi">
+                            <span class="status-icon">❌</span>
+                            <span>Required (3.0:1)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Blindness Simulation Section -->
+        <section class="simulation-section card">
+            <h2>Color Vision Deficiency Simulator</h2>
+            <p class="section-desc">Simulate how your palette appears to users with various forms of color blindness.</p>
+            <div class="simulations-grid" id="simulationsGrid">
+                <!-- Dynamically populated simulation cards -->
+            </div>
+        </section>
+
+        <!-- Export & Saved Palettes Section -->
+        <div class="bottom-grid">
+            <section class="export-section card">
+                <h2>CSS Code Synthesizer</h2>
+                <p class="section-desc">Ready-to-use CSS custom properties for your stylesheet.</p>
+                <textarea id="cssOutputBox" readonly></textarea>
+                <button id="copyCssBtn" class="btn primary-btn">Copy CSS Variables</button>
+            </section>
+
+            <section class="saved-section card">
+                <h2>Saved Palettes (<span id="savedCount">0</span>)</h2>
+                <div id="savedPalettesContainer" class="saved-list">
+                    <p class="empty-msg">No saved palettes yet. Click "Save to Collection" above.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraTint Laboratory &bull; Client-Side Color & Accessibility Workspace</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
