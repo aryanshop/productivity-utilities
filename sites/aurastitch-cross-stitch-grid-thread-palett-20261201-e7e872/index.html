@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraStitch: Cross-Stitch Grid & Thread Palette Designer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-area">
+        <span class="logo-icon">❏</span>
+        <h1>Aura<span>Stitch</span></h1>
+      </div>
+      <p class="tagline">Cross-Stitch Pattern Design, Grid Sizing & DMC Thread Palette Laboratory</p>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Control Panel Sidebar -->
+    <aside class="control-sidebar">
+      <!-- Tab Navigation -->
+      <div class="tab-nav">
+        <button class="tab-btn active" data-tab="grid-tab">Grid & Fabric</button>
+        <button class="tab-btn" data-tab="palette-tab">DMC Palette</button>
+        <button class="tab-btn" data-tab="calc-tab">Thread Calc</button>
+      </div>
+
+      <!-- Tab 1: Grid & Fabric -->
+      <div class="tab-content active" id="grid-tab">
+        <div class="control-group">
+          <label for="fabric-count">Fabric Count (Aida)</label>
+          <select id="fabric-count">
+            <option value="11">11 Count (11 stitches/inch)</option>
+            <option value="14" selected>14 Count (Standard)</option>
+            <option value="16">16 Count (Fine)</option>
+            <option value="18">18 Count (Extra Fine)</option>
+            <option value="22">22 Count (Hardanger)</option>
+          </select>
+        </div>
+
+        <div class="control-row">
+          <div class="control-group">
+            <label for="grid-width">Width (Stitches)</label>
+            <input type="number" id="grid-width" value="30" min="5" max="100">
+          </div>
+          <div class="control-group">
+            <label for="grid-height">Height (Stitches)</label>
+            <input type="number" id="grid-height" value="30" min="5" max="100">
+          </div>
+        </div>
+
+        <button class="btn primary" id="btn-resize-grid">Apply Grid Dimensions</button>
+
+        <hr class="divider">
+
+        <div class="control-group">
+          <label>Drawing Tool</label>
+          <div class="tool-selector">
+            <button class="tool-btn active" data-tool="pencil" title="Pencil (Draw Stitch)">✏️ Pencil</button>
+            <button class="tool-btn" data-tool="eraser" title="Eraser (Clear Stitch)">🗑️ Eraser</button>
+            <button class="tool-btn" data-tool="fill" title="Flood Fill Area">💧 Fill</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Canvas Actions</label>
+          <div class="button-row">
+            <button class="btn secondary" id="btn-clear">Clear Grid</button>
+            <button class="btn secondary" id="btn-invert">Invert Pattern</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: DMC Palette -->
+      <div class="tab-content" id="palette-tab">
+        <div class="control-group">
+          <label>Active Thread Color (DMC)</label>
+          <div class="active-color-preview">
+            <div id="current-color-swatch" style="background-color: #ffffff;"></div>
+            <div id="current-color-info">
+              <strong id="current-dmc-code">DMC Blanc</strong>
+              <span id="current-dmc-name">Snow White</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label for="palette-search">Search DMC Threads</label>
+          <input type="text" id="palette-search" placeholder="Search by number or name...">
+        </div>
+
+        <div class="palette-grid" id="dmc-palette-container">
+          <!-- Dynamically populated DMC swatches -->
+        </div>
+      </div>
+
+      <!-- Tab 3: Thread Calculator & Stats -->
+      <div class="tab-content" id="calc-tab">
+        <div class="stats-card">
+          <h3>Project Specifications</h3>
+          <div class="stat-row">
+            <span>Total Stitches:</span>
+            <strong id="stat-total-stitches">0</strong>
+          </div>
+          <div class="stat-row">
+            <span>Fabric Size:</span>
+            <strong id="stat-fabric-size">0" × 0"</strong>
+          </div>
+          <div class="stat-row">
+            <span>Margin Allowance:</span>
+            <strong>+3" each side</strong>
+          </div>
+          <div class="stat-row highlight">
+            <span>Cut Fabric Needed:</span>
+            <strong id="stat-cut-size">0" × 0"</strong>
+          </div>
+        </div>
+
+        <div class="stats-card">
+          <h3>Thread Skein Estimation</h3>
+          <p class="hint-text">Based on 2 strands over 1 fabric square (approx. 8 yards/skein).</p>
+          <div id="thread-breakdown-list" class="thread-breakdown-list">
+            <!-- Dynamically populated thread list -->
+            <p class="empty-msg">No stitches placed yet.</p>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <button class="btn primary" id="btn-export-json">Export Project JSON</button>
+          <button class="btn secondary" id="btn-import-json">Import Project JSON</button>
+          <input type="file" id="import-file-input" accept=".json" style="display: none;">
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace / Canvas Area -->
+    <section class="workspace">
+      <div class="workspace-toolbar">
+        <div class="zoom-controls">
+          <button class="icon-btn" id="btn-zoom-out" title="Zoom Out">−</button>
+          <span id="zoom-level-label">100%</span>
+          <button class="icon-btn" id="btn-zoom-in" title="Zoom In">+</button>
+          <button class="btn text-btn" id="btn-zoom-reset">Reset View</button>
+        </div>
+        <div class="view-options">
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-gridlines" checked> Show Grid Lines
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-symbols"> Show Symbols
+          </label>
+        </div>
+      </div>
+
+      <div class="canvas-viewport" id="canvas-viewport">
+        <canvas id="stitch-canvas"></canvas>
+      </div>
+
+      <div class="workspace-footer">
+        <div class="coords-display" id="coords-display">X: 0, Y: 0</div>
+        <div class="active-tool-display" id="active-tool-display">Tool: Pencil | Color: DMC Blanc</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
