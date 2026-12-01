@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraVolt: Battery Life & Energy Storage Sizing Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-area">
+        <span class="logo-icon">⚡</span>
+        <h1>AuraVolt</h1>
+      </div>
+      <p class="tagline">Battery Capacity, Runtime & Off-Grid Energy Storage Laboratory</p>
+    </div>
+    <div class="header-actions">
+      <button id="btn-presets" class="btn secondary">Load Preset</button>
+      <button id="btn-export" class="btn secondary">Export JSON</button>
+      <button id="btn-reset" class="btn danger">Reset All</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Top KPI Summary Bar -->
+    <section class="kpi-banner">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Daily Energy</span>
+        <span id="kpi-daily-wh" class="kpi-value">0 Wh</span>
+        <span id="kpi-daily-ah" class="kpi-sub">0 Ah @ 12V</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Recommended Battery Bank</span>
+        <span id="kpi-rec-ah" class="kpi-value">0 Ah</span>
+        <span id="kpi-rec-wh" class="kpi-sub">0 Wh Storage</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Autonomous Runtime</span>
+        <span id="kpi-autonomy" class="kpi-value">0 Days</span>
+        <span id="kpi-autonomy-sub" class="kpi-sub">At 80% DoD limit</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Min Solar Array Needed</span>
+        <span id="kpi-solar-rec" class="kpi-value">0 W</span>
+        <span class="kpi-sub">Based on 4.5 peak sun hrs</span>
+      </div>
+    </section>
+
+    <!-- Main Workspace Grid -->
+    <div class="workspace-grid">
+      <!-- Left Column: System Config & Loads -->
+      <div class="col-left">
+        <!-- System Configuration Panel -->
+        <section class="panel">
+          <h2>System Configuration</h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="system-voltage">System DC Voltage</label>
+              <select id="system-voltage">
+                <option value="12">12 Volts</option>
+                <option value="24">24 Volts</option>
+                <option value="48" selected>48 Volts (Recommended)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="battery-chem">Battery Chemistry</label>
+              <select id="battery-chem">
+                <option value="lifepo4" selected>LiFePO4 (Lithium Iron Phosphate - 90% DoD)</option>
+                <option value="agm">AGM / Gel Lead-Acid (50% DoD)</option>
+                <option value="flooded">Flooded Lead-Acid (FLA - 50% DoD)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="autonomy-days">Target Autonomy Days</label>
+              <input type="number" id="autonomy-days" value="2" min="1" max="14" step="1">
+            </div>
+            <div class="form-group">
+              <label for="inverter-eff">Inverter Efficiency (%)</label>
+              <input type="number" id="inverter-eff" value="90" min="70" max="99" step="1">
+            </div>
+            <div class="form-group">
+              <label for="sun-hours">Peak Sun Hours / Day</label>
+              <input type="number" id="sun-hours" value="4.5" min="1" max="10" step="0.5">
+            </div>
+          </div>
+        </section>
+
+        <!-- Load Manager Panel -->
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Energy Loads Inventory</h2>
+            <button id="btn-add-load" class="btn primary sm">+ Add Device</button>
+          </div>
+          <p class="panel-desc">Add all AC/DC appliances, lights, pumps, and electronics running in your setup.</p>
+
+          <div class="table-responsive">
+            <table id="loads-table">
+              <thead>
+                <tr>
+                  <th>Device Name</th>
+                  <th>Watts (W)</th>
+                  <th>Hours / Day</th>
+                  <th>Type</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="loads-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Visualizer & Results -->
+      <div class="col-right">
+        <!-- Canvas Energy Breakdown -->
+        <section class="panel">
+          <h2>Energy Consumption Breakdown</h2>
+          <div class="canvas-container">
+            <canvas id="energy-canvas" width="500" height="260"></canvas>
+          </div>
+          <div id="legend-container" class="legend-container"></div>
+        </section>
+
+        <!-- Sizing Summary Report -->
+        <section class="panel">
+          <h2>System Sizing Specification</h2>
+          <div class="spec-list">
+            <div class="spec-item">
+              <span class="spec-label">Total Daily Watt-Hours:</span>
+              <span id="spec-wh" class="spec-value">0 Wh</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Adjusted for Inverter Loss:</span>
+              <span id="spec-adj-wh" class="spec-value">0 Wh</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Minimum Bank Capacity (Ah):</span>
+              <span id="spec-ah" class="spec-value">0 Ah</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Recommended Inverter Rating:</span>
+              <span id="spec-inv" class="spec-value">0 W</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Recommended Solar Array:</span>
+              <span id="spec-solar" class="spec-value">0 W</span>
+            </div>
+          </div>
+          <div class="recommendation-box" id="recommendation-text">
+            Configure your loads and system settings to generate an off-grid energy report.
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal for Adding/Editing Load -->
+  <div id="load-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Add Electrical Load</h3>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="modal-name">Device / Appliance Name</label>
+          <input type="text" id="modal-name" placeholder="e.g. 12V Compressor Fridge">
+        </div>
+        <div class="form-group">
+          <label for="modal-watts">Power Consumption (Watts)</label>
+          <input type="number" id="modal-watts" placeholder="60" min="1" max="10000">
+        </div>
+        <div class="form-group">
+          <label for="modal-hours">Runtime (Hours per Day)</label>
+          <input type="number" id="modal-hours" placeholder="24" min="0.1" max="24" step="0.1">
+        </div>
+        <div class="form-group">
+          <label for="modal-category">Category</label>
+          <select id="modal-category">
+            <option value="refrigeration">Refrigeration</option>
+            <option value="lighting">Lighting</option>
+            <option value="comfort">Climate & Fans</option>
+            <option value="electronics">Electronics & Computing</option>
+            <option value="pumps">Pumps & Water</option>
+            <option value="other">Other / Misc</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-cancel" class="btn secondary">Cancel</button>
+        <button id="modal-save" class="btn primary">Save Device</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>AuraVolt Energy Storage Laboratory &bull; Local-First Offline Tool</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
