@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraBrew: Specialty Coffee Brew Ratio & Water Chemistry Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-brand">
+            <div class="logo-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg>
+            </div>
+            <div>
+                <h1>AuraBrew</h1>
+                <p class="subtitle">Precision Extraction & Water Chemistry Laboratory</p>
+            </div>
+        </div>
+        <nav class="header-nav">
+            <button class="nav-btn active" data-tab="brew">Brew Calculator</button>
+            <button class="nav-btn" data-tab="water">Water Profiler</button>
+            <button class="nav-btn" data-tab="recipes">Saved Recipes</button>
+        </nav>
+    </header>
+
+    <main class="app-container">
+        <!-- TAB 1: BREW CALCULATOR -->
+        <section id="tab-brew" class="tab-content active">
+            <div class="dashboard-grid">
+                <!-- Left Panel: Configuration -->
+                <div class="panel">
+                    <h2>Brew Parameters</h2>
+                    <div class="form-group">
+                        <label for="brew-method">Brew Method</label>
+                        <select id="brew-method">
+                            <option value="v60">Hario V60 Pour-Over (1:16)</option>
+                            <option value="chemex">Chemex (1:16.5)</option>
+                            <option value="aeropress">AeroPress (1:12)</option>
+                            <option value="frenchpress">French Press (1:15)</option>
+                            <option value="espresso">Espresso (1:2)</option>
+                            <option value="coldbrew">Cold Brew (1:8)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="calc-mode">Calculation Mode</label>
+                            <select id="calc-mode">
+                                <option value="coffee-to-water">From Coffee Dose</option>
+                                <option value="water-to-coffee">From Target Yield</option>
+                            </select>
+                        </div>
+                        <div class="form-group" id="input-group-amount">
+                            <label for="input-amount" id="label-amount">Coffee Dose (g)</label>
+                            <input type="number" id="input-amount" value="20" min="1" max="500" step="0.5">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ratio-slider">Ratio (1 : <span id="ratio-val">16.0</span>)</label>
+                            <input type="range" id="ratio-slider" min="2" max="25" step="0.5" value="16">
+                        </div>
+                        <div class="form-group">
+                            <label for="water-temp">Water Temp (°C)</label>
+                            <input type="number" id="water-temp" value="93" min="70" max="100" step="1">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="roast-level">Roast Profile</label>
+                        <select id="roast-level">
+                            <option value="light">Light Roast (High density, higher temp)</option>
+                            <option value="medium" selected>Medium Roast (Balanced)</option>
+                            <option value="dark">Dark Roast (Lower solubility, lower temp)</option>
+                        </select>
+                    </div>
+
+                    <div class="action-row">
+                        <button id="btn-save-recipe" class="btn secondary">Save Recipe</button>
+                        <button id="btn-reset-brew" class="btn outline">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Right Panel: Results & Pour Schedule -->
+                <div class="panel results-panel">
+                    <h2>Extraction Blueprint</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Dry Coffee</span>
+                            <span class="metric-value" id="res-coffee">20.0 g</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Water Required</span>
+                            <span class="metric-value highlight" id="res-water">320 g</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Est. TDS</span>
+                            <span class="metric-value" id="res-tds">1.38%</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Extraction Yield</span>
+                            <span class="metric-value" id="res-ey">20.5%</span>
+                        </div>
+                    </div>
+
+                    <div class="canvas-container">
+                        <h3>Extraction Yield Curve & Sweet Spot</h3>
+                        <canvas id="extraction-canvas" width="500" height="200"></canvas>
+                        <div class="canvas-legend">
+                            <span><i class="legend-dot under"></i> Under-extracted</span>
+                            <span><i class="legend-dot ideal"></i> Sweet Spot (18-22%)</span>
+                            <span><i class="legend-dot over"></i> Over-extracted</span>
+                        </div>
+                    </div>
+
+                    <div class="schedule-box">
+                        <h3>Recommended Pour Schedule</h3>
+                        <ul id="pour-schedule-list" class="schedule-list">
+                            <!-- Dynamic items -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: WATER CHEMISTRY PROFILER -->
+        <section id="tab-water" class="tab-content">
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <h2>Target Water Profile</h2>
+                    <p class="panel-desc">Customize mineral additions (Magnesium Sulfate & Sodium Bicarbonate) into 1 Liter of distilled water.</p>
+                    
+                    <div class="form-group">
+                        <label for="water-preset">Preset Profiles</label>
+                        <select id="water-preset">
+                            <option value="custom">Custom Blend</option>
+                            <option value="socratic">Socratic / Rao All-Purpose (GH: 50, KH: 40)</option>
+                            <option value="sweet">Sweet & Balanced (GH: 70, KH: 30)</option>
+                            <option value="bright">Bright & Acidic / Fruit Forward (GH: 40, KH: 15)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="target-gh">Target GH (General Hardness ppm)</label>
+                            <input type="number" id="target-gh" value="50" min="0" max="200" step="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="target-kh">Target KH (Buffer Alkalinity ppm)</label>
+                            <input type="number" id="target-kh" value="40" min="0" max="150" step="5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="batch-volume">Batch Volume (Liters)</label>
+                        <input type="number" id="batch-volume" value="1.0" min="0.25" max="20" step="0.25">
+                    </div>
+
+                    <div class="info-box">
+                        <h4>Water Ion Theory</h4>
+                        <p><strong>Magnesium ($Mg^{2+}$):</strong> Enhances bright fruit notes and perceived body.<br><strong>Calcium ($Ca^{2+}$):</strong> Highlights sweetness and heavy texture.<br><strong>Bicarbonate ($HCO_3^-$):</strong> Buffers acids. High KH flattens acidity; low KH lets bright fruit notes shine.</p>
+                    </div>
+                </div>
+
+                <div class="panel results-panel">
+                    <h2>Concentrate & Salt Dosing</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Epsom Salt ($MgSO_4$)</span>
+                            <span class="metric-value highlight" id="salt-mgso4">0.16 g</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Baking Soda ($NaHCO_3$)</span>
+                            <span class="metric-value highlight" id="salt-nahco3">0.06 g</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Calcium Chloride ($CaCl_2$)</span>
+                            <span class="metric-value" id="salt-cacl2">0.00 g</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Total Mineral ppm</span>
+                            <span class="metric-value" id="total-tds-water">90 ppm</span>
+                        </div>
+                    </div>
+
+                    <div class="instructions-card">
+                        <h3>Mixing Instructions</h3>
+                        <ol id="mixing-steps">
+                            <li>Measure 1.0 Liter of distilled or RO (Reverse Osmosis) water.</li>
+                            <li>Weigh out 0.16g of food-grade Magnesium Sulfate heptahydrate on a 0.01g precision scale.</li>
+                            <li>Weigh out 0.06g of Sodium Bicarbonate.</li>
+                            <li>Dissolve thoroughly into the water. Ready for brewing!</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: SAVED RECIPES -->
+        <section id="tab-recipes" class="tab-content">
+            <div class="panel full-width">
+                <div class="panel-header-flex">
+                    <div>
+                        <h2>Saved Brew Recipes</h2>
+                        <p class="panel-desc">Your personal local-first library of dialed-in coffee parameters.</p>
+                    </div>
+                    <button id="btn-clear-recipes" class="btn outline danger">Clear All</button>
+                </div>
+
+                <div id="recipes-container" class="recipes-grid">
+                    <!-- Dynamic Recipe Cards -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraBrew Specialty Coffee Laboratory • Built with vanilla HTML, CSS & JS • LocalStorage Persistence</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
