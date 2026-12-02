@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPinch: Bonsai Styling & Wire Gauge Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <h1>AuraPinch</h1>
+            </div>
+            <p class="tagline">Bonsai Styling & Wire Gauge Laboratory</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="control-panel">
+            <div class="card">
+                <h2>Branch & Trunk Parameters</h2>
+                
+                <div class="input-group">
+                    <label for="branchThickness">Branch or Trunk Diameter (mm): <span id="valThickness">12</span>mm</label>
+                    <input type="range" id="branchThickness" min="2" max="60" step="1" value="12">
+                </div>
+
+                <div class="input-group">
+                    <label for="bendAngle">Target Bending Angle (°): <span id="valAngle">45</span>°</label>
+                    <input type="range" id="bendAngle" min="10" max="120" step="5" value="45">
+                </div>
+
+                <div class="input-group">
+                    <label for="wireMaterial">Wiring Material</label>
+                    <select id="wireMaterial">
+                        <option value="aluminum">Anodized Aluminum (Soft, forgiving)</option>
+                        <option value="copper" selected>Annealed Copper (Rigid, holds strong)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="treeSpecies">Tree Species Category</label>
+                    <select id="treeSpecies">
+                        <option value="conifer">Conifer (Pine, Juniper - Wire anytime, rest autumn)</option>
+                        <option value="deciduous">Deciduous (Maple, Elm - Wire in dormant winter)</option>
+                        <option value="tropical">Tropical (Ficus, Jade - Wire during active summer growth)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="branchLength">Estimated Branch Length to Wrap (cm): <span id="valLength">25</span>cm</label>
+                    <input type="range" id="branchLength" min="5" max="100" step="5" value="25">
+                </div>
+
+                <button id="btnCalculate" class="btn-primary">Calculate & Analyze</button>
+            </div>
+        </section>
+
+        <section class="results-panel">
+            <div class="card summary-card">
+                <h2>Engineering & Styling Analysis</h2>
+                <div class="metric-grid">
+                    <div class="metric-box">
+                        <span class="metric-label">Recommended Wire Gauge</span>
+                        <span class="metric-value" id="resWireSize">3.5 mm</span>
+                        <span class="metric-sub" id="resWireGaugeNum">10 AWG equivalent</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Estimated Wire Length</span>
+                        <span class="metric-value" id="resWireLength">42 cm</span>
+                        <span class="metric-sub">Includes 20% spiral buffer</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Maximum Bending Stress</span>
+                        <span class="metric-value" id="resStress">Low / Safe</span>
+                        <span class="metric-sub" id="resRiskText">No splintering risk</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Max Wire Stay Duration</span>
+                        <span class="metric-value" id="resDuration">4 - 6 Months</span>
+                        <span class="metric-sub">Inspect monthly for scarring</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card visualization-card">
+                <h2>Bonsai Styling Visualizer & Rotation Guide</h2>
+                <div class="canvas-container">
+                    <canvas id="bonsaiCanvas" width="500" height="300"></canvas>
+                </div>
+                <div class="action-row">
+                    <button id="btnSaveLog" class="btn-secondary">Save Session to Local Log</button>
+                    <button id="btnClearLog" class="btn-danger">Clear Stored Logs</button>
+                </div>
+            </div>
+
+            <div class="card log-card">
+                <h2>Saved Styling Sessions</h2>
+                <div id="logContainer" class="log-container">
+                    <p class="empty-log">No saved sessions yet. Configure parameters and click Save Session.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraPinch Bonsai Laboratory &bull; Local-First Static Utility</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
