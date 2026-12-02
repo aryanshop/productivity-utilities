@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVault: Client-Side AES-GCM Encrypted Secret & Note Vault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <h1>AuraVault</h1>
+            </div>
+            <p class="tagline">Client-Side AES-GCM Zero-Knowledge Secure Note & Credential Locker</p>
+            <div class="header-actions">
+                <button id="btn-backup" class="btn btn-secondary" title="Export encrypted JSON vault backup">Export Vault</button>
+                <label class="btn btn-secondary file-upload-btn">
+                    Import Vault
+                    <input type="file" id="file-import" accept=".json" style="display: none;">
+                </label>
+                <button id="btn-lock" class="btn btn-danger" title="Lock vault immediately">Lock Vault</button>
+            </div>
+        </header>
+
+        <!-- LOCK SCREEN OVERLAY -->
+        <div id="lock-screen" class="lock-screen">
+            <div class="lock-card">
+                <div class="lock-icon-wrap">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h2 id="lock-title">Unlock Your Vault</h2>
+                <p id="lock-subtitle" class="lock-sub">Enter your master passphrase to decrypt your local notes.</p>
+                
+                <form id="lock-form" onsubmit="return false;">
+                    <div class="form-group">
+                        <label for="master-passphrase">Master Passphrase</label>
+                        <div class="input-with-toggle">
+                            <input type="password" id="master-passphrase" placeholder="Enter master passphrase..." required autocomplete="current-password">
+                            <button type="button" id="btn-toggle-pass" class="btn-icon" title="Show/Hide Passphrase">
+                                <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="setup-warning" class="setup-warning hidden">
+                        <p>⚠️ No vault passphrase detected. The password you enter above will be used to initialize your new local encrypted vault.</p>
+                    </div>
+                    <button type="submit" id="btn-unlock" class="btn btn-primary btn-full">Unlock Vault</button>
+                </form>
+                <div class="security-badge">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    <span>AES-GCM 256-bit PBKDF2 Client-Side Encryption</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN WORKSPACE -->
+        <main class="workspace">
+            <aside class="sidebar">
+                <div class="sidebar-top">
+                    <button id="btn-new-note" class="btn btn-primary btn-full">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        New Encrypted Note
+                    </button>
+                    <div class="search-box">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        <input type="text" id="search-input" placeholder="Search notes & tags...">
+                    </div>
+                    <div class="tag-filter-container" id="tag-filter-list">
+                        <!-- Dynamic tags -->
+                    </div>
+                </div>
+                <div class="notes-list-container" id="notes-list">
+                    <!-- Dynamic note cards -->
+                </div>
+                <div class="sidebar-footer">
+                    <span id="vault-status-text">0 notes in vault</span>
+                    <button id="btn-wipe" class="btn-text-danger">Wipe Vault</button>
+                </div>
+            </aside>
+
+            <section class="editor-pane">
+                <div id="empty-state" class="empty-state">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                    <h2>Select or Create a Note</h2>
+                    <p>Your notes are encrypted securely in your browser storage. Choose an item from the left or create a new secret.</p>
+                </div>
+
+                <div id="editor-container" class="editor-container hidden">
+                    <div class="editor-toolbar">
+                        <div class="title-input-wrap">
+                            <input type="text" id="note-title-input" placeholder="Note Title...">
+                        </div>
+                        <div class="editor-actions">
+                            <button id="btn-copy" class="btn btn-secondary" title="Copy note content to clipboard">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                Copy
+                            </button>
+                            <button id="btn-delete-note" class="btn btn-danger-outline" title="Delete note">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="meta-row">
+                        <div class="tags-input-wrap">
+                            <label for="note-tags-input">Tags (comma separated):</label>
+                            <input type="text" id="note-tags-input" placeholder="e.g. passwords, servers, personal">
+                        </div>
+                        <div class="self-destruct-wrap">
+                            <label for="note-destruct-select">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                Self-Destruct:
+                            </label>
+                            <select id="note-destruct-select">
+                                <option value="0">Never</option>
+                                <option value="1">After 1 Minute</option>
+                                <option value="5">After 5 Minutes</option>
+                                <option value="15">After 15 Minutes</option>
+                                <option value="60">After 1 Hour</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="textarea-wrap">
+                        <textarea id="note-content-input" placeholder="Type or paste your secret credentials, API keys, secure notes, or private journal entries here..."></textarea>
+                    </div>
+
+                    <div class="editor-footer">
+                        <span id="last-saved-text">All changes encrypted & saved</span>
+                        <div class="password-generator-box">
+                            <button id="btn-gen-pass" class="btn btn-secondary btn-sm" title="Generate strong random password">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+                                Generate Password
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- PASSWORD GENERATOR MODAL -->
+    <div id="pass-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Generate Secure Password</h3>
+            <div class="pass-preview-row">
+                <input type="text" id="generated-pass-output" readonly>
+                <button id="btn-copy-gen" class="btn btn-primary">Copy</button>
+            </div>
+            <div class="pass-options">
+                <div class="slider-group">
+                    <label>Length: <span id="pass-len-val">16</span></label>
+                    <input type="range" id="pass-len-slider" min="8" max="64" value="16">
+                </div>
+                <div class="checkbox-group">
+                    <label><input type="checkbox" id="chk-upper" checked> Uppercase (A-Z)</label>
+                    <label><input type="checkbox" id="chk-lower" checked> Lowercase (a-z)</label>
+                    <label><input type="checkbox" id="chk-nums" checked> Numbers (0-9)</label>
+                    <label><input type="checkbox" id="chk-symbols" checked> Symbols (!@#$)</label>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-insert-pass" class="btn btn-primary">Insert into Note</button>
+                <button id="btn-close-modal" class="btn btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
