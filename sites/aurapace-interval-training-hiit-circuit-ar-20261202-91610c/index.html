@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPace: Interval Training & HIIT Circuit Architect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div>
+                    <h1>AuraPace</h1>
+                    <p class="subtitle">HIIT Circuit Architect & Interval Chronograph</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <div class="stat-pill">
+                    <span class="stat-label">Total Routines</span>
+                    <span class="stat-value" id="statTotalRoutines">0</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label">Workouts Done</span>
+                    <span class="stat-value" id="statCompletedWorkouts">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left Column: Workout Builder & Controls -->
+            <section class="panel builder-panel">
+                <div class="panel-header">
+                    <h2>Workout Configuration</h2>
+                    <div class="preset-buttons">
+                        <button class="btn-subtle" id="btnPresetTabata">Tabata</button>
+                        <button class="btn-subtle" id="btnPresetHIIT">HIIT 40/20</button>
+                        <button class="btn-subtle" id="btnPresetEMOM">EMOM</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="workoutName">Workout Title</label>
+                    <input type="text" id="workoutName" value="Morning Power Shred" placeholder="e.g., Core Blast">
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="warmupTime">Warm-up (sec)</label>
+                        <input type="number" id="warmupTime" value="10" min="0" max="300" step="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="workTime">Work Interval (sec)</label>
+                        <input type="number" id="workTime" value="45" min="5" max="600" step="5">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="restTime">Rest Interval (sec)</label>
+                        <input type="number" id="restTime" value="15" min="0" max="300" step="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="roundsCount">Rounds per Set</label>
+                        <input type="number" id="roundsCount" value="4" min="1" max="20">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="setsCount">Total Sets</label>
+                        <input type="number" id="setsCount" value="3" min="1" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="setRestTime">Rest Between Sets (sec)</label>
+                        <input type="number" id="setRestTime" value="60" min="0" max="300" step="10">
+                    </div>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="audioEnabled" checked>
+                        Enable Audio Beep Cues (Web Audio API)
+                    </label>
+                </div>
+
+                <div class="action-row">
+                    <button class="btn btn-primary" id="btnSaveRoutine">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                        Save Routine
+                    </button>
+                    <button class="btn btn-secondary" id="btnResetForm">Reset</button>
+                </div>
+
+                <div class="routine-summary-card">
+                    <div class="summary-item">
+                        <span>Total Duration:</span>
+                        <strong id="sumDuration">12m 45s</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Est. Calories Burned:</span>
+                        <strong id="sumCalories">~142 kcal</strong>
+                    </div>
+                    <div class="summary-item">
+                        <span>Total Intervals:</span>
+                        <strong id="sumIntervals">12 Work / 12 Rest</strong>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Live Timer Display & Canvas Visualizer -->
+            <section class="panel timer-panel">
+                <div class="timer-display-box" id="timerBox">
+                    <div class="current-phase" id="currentPhaseBadge">READY</div>
+                    <div class="countdown-timer" id="timerClock">00:00</div>
+                    <div class="timer-sub-info">
+                        <span id="currentRoundInfo">Set 1 of 3 • Round 1 of 4</span>
+                        <span id="nextUpInfo">Next: Work (45s)</span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-track">
+                        <div class="progress-fill" id="phaseProgressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="timer-controls">
+                    <button class="btn-control btn-start" id="btnStartTimer">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                        Start Workout
+                    </button>
+                    <button class="btn-control btn-pause" id="btnPauseTimer" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+                        Pause
+                    </button>
+                    <button class="btn-control btn-reset" id="btnStopTimer" disabled>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/></svg>
+                        Stop
+                    </button>
+                </div>
+
+                <!-- Canvas Timeline Visualizer -->
+                <div class="canvas-container">
+                    <div class="canvas-header">
+                        <h3>Workout Phase Timeline</h3>
+                        <span class="canvas-subtitle">Hover or track execution progress</span>
+                    </div>
+                    <canvas id="timelineCanvas" width="600" height="100"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Section: Saved Routines & Log History -->
+        <section class="bottom-grid">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Saved Routines (<span id="savedRoutinesCount">0</span>)</h2>
+                    <button class="btn-subtle" id="btnExportJSON">Export JSON</button>
+                </div>
+                <div class="list-container" id="savedRoutinesList">
+                    <div class="empty-state">No saved routines yet. Configure and save your workouts above.</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Session History Log</h2>
+                    <button class="btn-subtle" id="btnClearLogs">Clear Log</button>
+                </div>
+                <div class="list-container" id="sessionLogList">
+                    <div class="empty-state">Completed workouts will be logged here automatically.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>AuraPace HIIT Circuit Architect • Designed for high-performance training with client-side local persistence & Web Audio synthesis.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
