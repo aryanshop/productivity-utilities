@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraType: WPM Typing Speed & Ergonomic Fatigue Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <h1>AuraType</h1>
+      <p class="subtitle">Precision WPM Typing Speed & Ergonomic Fatigue Laboratory</p>
+    </div>
+    <div class="header-actions">
+      <button id="btn-theme" class="btn secondary" aria-label="Toggle Theme">🌙 Theme</button>
+      <button id="btn-reset" class="btn secondary" aria-label="Reset Workspace">🔄 Reset</button>
+      <button id="btn-export" class="btn secondary" aria-label="Export History">💾 Export JSON</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Control Panel -->
+    <section class="control-panel glass">
+      <div class="control-group">
+        <label for="mode-select">Test Mode</label>
+        <select id="mode-select">
+          <option value="prose">Classic Prose</option>
+          <option value="code">JavaScript Syntax</option>
+          <option value="punctuation">Punctuation & Symbols</option>
+          <option value="custom">Custom Snippet</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="duration-select">Duration / Length</label>
+        <select id="duration-select">
+          <option value="30">30 Seconds</option>
+          <option value="60" selected>60 Seconds</option>
+          <option value="120">120 Seconds</option>
+          <option value="words">50 Words (Fixed)</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="keyboard-layout">Layout Profile</label>
+        <select id="keyboard-layout">
+          <option value="qwerty" selected>QWERTY Standard</option>
+          <option value="dvorak">Dvorak Simplified</option>
+          <option value="colemak">Colemak Mod-DH</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Live Metrics Dashboard -->
+    <section class="metrics-grid">
+      <div class="metric-card glass">
+        <span class="metric-label">Net WPM</span>
+        <span id="val-wpm" class="metric-value accent">0</span>
+        <span class="metric-sub">Words per minute</span>
+      </div>
+      <div class="metric-card glass">
+        <span class="metric-label">Accuracy</span>
+        <span id="val-accuracy" class="metric-value">100%</span>
+        <span class="metric-sub"><span id="val-errors">0</span> errors</span>
+      </div>
+      <div class="metric-card glass">
+        <span class="metric-label">Consistency</span>
+        <span id="val-consistency" class="metric-value">0%</span>
+        <span class="metric-sub">Rhythm variance</span>
+      </div>
+      <div class="metric-card glass">
+        <span class="metric-label">Fatigue Index</span>
+        <span id="val-fatigue" class="metric-value safe">Low</span>
+        <span class="metric-sub">Ergonomic strain</span>
+      </div>
+    </section>
+
+    <!-- Typing Workspace -->
+    <section class="typing-workspace glass">
+      <div class="workspace-header">
+        <div class="timer-display">
+          ⏱️ <span id="timer-val">60</span>s
+        </div>
+        <div class="status-indicator" id="status-indicator">Press any key or click to start typing</div>
+      </div>
+
+      <div id="text-display" class="text-display" tabindex="0" aria-label="Typing test target text. Click here to focus and begin typing.">
+        <!-- Dynamically injected characters -->
+      </div>
+
+      <div class="workspace-footer">
+        <button id="btn-start" class="btn primary">Start Test</button>
+        <button id="btn-restart" class="btn secondary" style="display: none;">Try Again</button>
+      </div>
+    </section>
+
+    <!-- Analytics & Charts Tab Section -->
+    <section class="analytics-section glass">
+      <div class="section-tabs">
+        <button class="tab-btn active" data-tab="chart-tab">Speed & Consistency Chart</button>
+        <button class="tab-btn" data-tab="ergonomic-tab">Ergonomic Heatmap</button>
+        <button class="tab-btn" data-tab="history-tab">Session History (<span id="history-count">0</span>)</button>
+      </div>
+
+      <div id="chart-tab" class="tab-content active">
+        <div class="chart-container">
+          <canvas id="performance-canvas" width="800" height="250"></canvas>
+        </div>
+        <p class="chart-help">Visualizing WPM progression and pacing stability per 5-second interval.</p>
+      </div>
+
+      <div id="ergonomic-tab" class="tab-content">
+        <div class="ergonomic-grid">
+          <div class="ergo-info">
+            <h3>Finger Reach & Strain Analysis</h3>
+            <p>Your typing rhythm is evaluated for finger load distribution, pinky finger overuse, and awkward row stretching.</p>
+            <ul id="ergo-feedback-list">
+              <li>Complete a typing test to generate biometric strain feedback.</li>
+            </ul>
+          </div>
+          <div class="mini-keyboard">
+            <div class="kb-row">
+              <span class="key" data-k="q">Q</span><span class="key" data-k="w">W</span><span class="key" data-k="e">E</span><span class="key" data-k="r">R</span><span class="key" data-k="t">T</span><span class="key" data-k="y">Y</span><span class="key" data-k="u">U</span><span class="key" data-k="i">I</span><span class="key" data-k="o">O</span><span class="key" data-k="p">P</span>
+            </div>
+            <div class="kb-row">
+              <span class="key" data-k="a">A</span><span class="key" data-k="s">S</span><span class="key" data-k="d">D</span><span class="key" data-k="f">F</span><span class="key" data-k="g">G</span><span class="key" data-k="h">H</span><span class="key" data-k="j">J</span><span class="key" data-k="k">K</span><span class="key" data-k="l">L</span>
+            </div>
+            <div class="kb-row">
+              <span class="key" data-k="z">Z</span><span class="key" data-k="x">X</span><span class="key" data-k="c">C</span><span class="key" data-k="v">V</span><span class="key" data-k="b">B</span><span class="key" data-k="n">N</span><span class="key" data-k="m">M</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="history-tab" class="tab-content">
+        <div class="table-wrapper">
+          <table id="history-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Mode</th>
+                <th>WPM</th>
+                <th>Accuracy</th>
+                <th>Consistency</th>
+                <th>Fatigue</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody">
+              <tr>
+                <td colspan="6" class="empty-row">No completed sessions recorded yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>AuraType Laboratory &bull; Client-side offline productivity utility with local storage persistence.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
