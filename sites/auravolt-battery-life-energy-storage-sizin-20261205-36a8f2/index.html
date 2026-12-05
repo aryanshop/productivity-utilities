@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVolt: Battery Life & Energy Storage Sizing Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-badge">AuraVolt Systems Lab</div>
+            <h1>Battery Life & Energy Storage Sizing</h1>
+            <p class="subtitle">Precision off-grid load analysis, chemistry depth-of-discharge modeling, and solar autonomy calculation.</p>
+        </header>
+
+        <main class="lab-grid">
+            <!-- Left Panel: Configurations & Loads -->
+            <section class="control-panel">
+                <div class="panel-card">
+                    <h2>System Parameters</h2>
+                    <div class="input-group">
+                        <label for="systemVoltage">Nominal System Voltage (DC)</label>
+                        <select id="systemVoltage">
+                            <option value="12">12V System</option>
+                            <option value="24">24V System</option>
+                            <option value="48" selected>48V System (Recommended for >2000W)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="batteryChemistry">Battery Chemistry Profile</label>
+                        <select id="batteryChemistry">
+                            <option value="lifepo4" selected>Lithium Iron Phosphate (LiFePO4 - 80% DoD)</option>
+                            <option value="agm">AGM / Gel Lead-Acid (50% DoD)</option>
+                            <option value="flooded">Flooded Lead-Acid (FLA - 50% DoD)</option>
+                            <option value="custom">Custom / Deep Cycle (User DoD)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group" id="dodGroup">
+                            <label for="dodLimit">Max Depth of Discharge (%)</label>
+                            <input type="number" id="dodLimit" value="80" min="10" max="100" step="5">
+                        </div>
+                        <div class="input-group">
+                            <label for="inverterEfficiency">Inverter Efficiency (%)</label>
+                            <input type="number" id="inverterEfficiency" value="90" min="70" max="99" step="1">
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="autonomyDays">Target Autonomy Days</label>
+                            <input type="number" id="autonomyDays" value="2" min="1" max="14" step="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="solarPanelWatts">Solar Array Input (W)</label>
+                            <input type="number" id="solarPanelWatts" value="800" min="0" max="10000" step="50">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <div class="section-header">
+                        <h2>Appliance & Device Loads</h2>
+                        <button id="addLoadBtn" class="btn btn-secondary">+ Add Load</button>
+                    </div>
+                    <div id="loadListContainer" class="load-list">
+                        <!-- Dynamic load items injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Results & Visualization -->
+            <section class="results-panel">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Total Daily Energy</span>
+                        <span class="metric-value" id="totalWhVal">0</span>
+                        <span class="metric-unit">Watt-Hours / Day</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Adjusted Storage Req.</span>
+                        <span class="metric-value" id="adjustedWhVal">0</span>
+                        <span class="metric-unit">Wh (Inverter & DoD factored)</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Required Bank Capacity</span>
+                        <span class="metric-value" id="reqAhVal">0</span>
+                        <span class="metric-unit">Amp-Hours @ <span id="voltageDisplay">48</span>V</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Solar Replenishment</span>
+                        <span class="metric-value" id="solarHoursVal">0</span>
+                        <span class="metric-unit">Peak Sun Hours / Day Needed</span>
+                    </div>
+                </div>
+
+                <div class="panel-card chart-card">
+                    <div class="chart-header">
+                        <h2>Energy Profile & 24-Hour State of Charge</h2>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="dot load-dot"></span> Hourly Load (W)</span>
+                            <span class="legend-item"><span class="dot soc-dot"></span> Battery SoC (%)</span>
+                        </div>
+                    </div>
+                    <div class="canvas-wrapper">
+                        <canvas id="energyCanvas" width="650" height="300"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h2>System Recommendations & Summary</h2>
+                    <ul id="recommendationsList" class="recommendation-list">
+                        <!-- Dynamic insights injected here -->
+                    </ul>
+                </div>
+
+                <div class="action-row">
+                    <button id="exportJsonBtn" class="btn btn-outline">Export System JSON</button>
+                    <button id="resetDefaultsBtn" class="btn btn-text">Reset Default Loads</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraVolt Energy Laboratory &bull; Client-side local calculation tool. No data transmitted.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
