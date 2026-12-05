@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraStrap: Ergonomic Watch Strap Sizing & Lug Geometry Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <span class="logo-icon">⌚</span>
+                <h1>AuraStrap</h1>
+            </div>
+            <p class="subtitle">Precision Horological Lug Geometry & Strap Sizing Workbench</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Control Panel Sidebar -->
+        <aside class="control-sidebar">
+            <section class="panel-section">
+                <h2>Watch Dimensions</h2>
+                <div class="input-group">
+                    <label for="lugWidth">Lug Width (mm)</label>
+                    <input type="number" id="lugWidth" value="20" min="8" max="32" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label for="buckleWidth">Buckle / Clasp Width (mm)</label>
+                    <input type="number" id="buckleWidth" value="18" min="8" max="30" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label for="lugToLug">Case Lug-to-Lug (mm)</label>
+                    <input type="number" id="lugToLug" value="48" min="30" max="65" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label for="strapThickness">Strap Thickness (mm)</label>
+                    <input type="number" id="strapThickness" value="3.5" min="1.5" max="7.0" step="0.25">
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>Wrist & Clasp Specs</h2>
+                <div class="input-group">
+                    <label for="wristCircumference">Wrist Circumference (cm)</label>
+                    <input type="number" id="wristCircumference" value="17.5" min="12" max="25" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label for="claspType">Clasp / Buckle Type</label>
+                    <select id="claspType">
+                        <option value="tang">Tang Buckle (Standard)</option>
+                        <option value="deployant">Deployant Clasp</option>
+                        <option value="butterfly">Butterfly Double-Fold</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="strapStyle">Strap Style Profile</label>
+                    <select id="strapStyle">
+                        <option value="straight">Straight Cut (No Taper)</option>
+                        <option value="tapered">Traditional Taper (-2mm)</option>
+                        <option value="aggressive">Aggressive Taper (-4mm)</option>
+                    </select>
+                </div>
+            </section>
+
+            <div class="action-buttons">
+                <button id="saveSessionBtn" class="btn btn-primary">Save to Session Log</button>
+                <button id="resetDefaultsBtn" class="btn btn-secondary">Reset Defaults</button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace View -->
+        <section class="workspace">
+            <!-- Visual Blueprint Canvas -->
+            <div class="canvas-card">
+                <div class="card-header">
+                    <h3>Geometric Blueprint & Proportion View</h3>
+                    <span class="badge" id="scaleBadge">Scale 1:1.5</span>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="blueprintCanvas" width="700" height="360"></canvas>
+                </div>
+                <div class="canvas-legend">
+                    <span class="legend-item"><span class="dot long-piece"></span> Long Strap Piece</span>
+                    <span class="legend-item"><span class="dot short-piece"></span> Short Piece & Buckle</span>
+                    <span class="legend-item"><span class="dot watch-case"></span> Watch Head Center</span>
+                </div>
+            </div>
+
+            <!-- Calculated Metrics Grid -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h4>Long Piece Length</h4>
+                    <div class="metric-value" id="longPieceVal">120 mm</div>
+                    <span class="metric-note">Includes tail & holes</span>
+                </div>
+                <div class="metric-card">
+                    <h4>Short Piece Length</h4>
+                    <div class="metric-value" id="shortPieceVal">80 mm</div>
+                    <span class="metric-note">Excludes buckle</span>
+                </div>
+                <div class="metric-card">
+                    <h4>Total Strap Length</h4>
+                    <div class="metric-value" id="totalLengthVal">200 mm</div>
+                    <span class="metric-note">Fits wrist comfortably</span>
+                </div>
+                <div class="metric-card">
+                    <h4>Leather Blank Area</h4>
+                    <div class="metric-value" id="blankAreaVal">34.5 cm²</div>
+                    <span class="metric-note">Min leather stock req.</span>
+                </div>
+            </div>
+
+            <!-- Detailed Breakdown & Craft Notes -->
+            <div class="details-card">
+                <h3>Horological Fit & Crafting Specification</h3>
+                <div class="specs-list" id="specsList">
+                    <!-- Populated via script -->
+                </div>
+            </div>
+
+            <!-- Saved Sessions Log -->
+            <div class="sessions-card">
+                <div class="card-header">
+                    <h3>Saved Strap Configurations</h3>
+                    <button id="clearLogBtn" class="btn-text">Clear History</button>
+                </div>
+                <div class="table-responsive">
+                    <table id="sessionTable">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Lug / Buckle</th>
+                                <th>Wrist</th>
+                                <th>Long / Short</th>
+                                <th>Style</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sessionTableBody">
+                            <tr class="empty-row">
+                                <td colspan="6">No saved configurations in local storage yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraStrap Laboratory &bull; Client-side horology geometry tools with zero external dependencies.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
