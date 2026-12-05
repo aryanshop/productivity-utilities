@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraGrain: Analog Film Exposure & Zone System Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <h1>AuraGrain</h1>
+      <p class="subtitle">Analog Film Exposure & Zone System Laboratory</p>
+    </div>
+    <div class="header-actions">
+      <button id="btn-reset" class="btn secondary">Reset Defaults</button>
+      <button id="btn-export" class="btn primary">Export Session Log</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <!-- Left Panel: Parameters -->
+    <section class="panel parameters-panel">
+      <h2>Camera & Film Configuration</h2>
+      
+      <div class="input-group">
+        <label for="film-iso">Film ISO / ASA Speed</label>
+        <select id="film-iso">
+          <option value="12">ISO 12 (Ultra Slow)</option>
+          <option value="25">ISO 25</option>
+          <option value="50">ISO 50</option>
+          <option value="100" selected>ISO 100 (Standard)</option>
+          <option value="200">ISO 200</option>
+          <option value="400">ISO 400 (Fast)</option>
+          <option value="800">ISO 800</option>
+          <option value="1600">ISO 1600</option>
+          <option value="3200">ISO 3200 (Action/Night)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="metered-ev">Metered Ev (ISO 100 Base)</label>
+        <div class="range-with-value">
+          <input type="range" id="metered-ev" min="-3" max="16" step="0.5" value="12">
+          <span id="ev-val">Ev 12 (Bright Overcast)</span>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label for="filter-factor">Camera Filter Factor</label>
+        <select id="filter-factor">
+          <option value="1" selected>No Filter (0 stops)</option>
+          <option value="1.25">Yellow #8 / K2 (+0.3 stops)</option>
+          <option value="2">Orange #21 (+1.0 stop)</option>
+          <option value="4">Red #25 (+2.0 stops)</option>
+          <option value="8">Deep Red #29 (+3.0 stops)</option>
+          <option value="1.5">Green #11 (+0.5 stops)</option>
+          <option value="4">Polarizer (+2.0 stops)</option>
+          <option value="8">ND 0.9 / 3-Stop (+3.0 stops)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="zone-placement">Target Exposure Zone</label>
+        <select id="zone-placement">
+          <option value="-2">Zone II (Deep Shadows with texture)</option>
+          <option value="-1">Zone III (Dark materials, bark)</option>
+          <option value="0" selected>Zone V (Average skin, neutral gray 18%)</option>
+          <option value="1">Zone VI (Lit skin, pale stone)</option>
+          <option value="2">Zone VII (High-value highlights with texture)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="shutter-mode">Base Shutter / Aperture Priority</label>
+        <div class="segmented-control">
+          <button type="button" class="seg-btn active" data-priority="aperture">Aperture Priority</button>
+          <button type="button" class="seg-btn" data-priority="shutter">Shutter Priority</button>
+        </div>
+      </div>
+
+      <div class="input-group" id="aperture-group">
+        <label for="target-aperture">Target Aperture (f/stop)</label>
+        <select id="target-aperture">
+          <option value="1.4">f/1.4</option>
+          <option value="2">f/2.0</option>
+          <option value="2.8">f/2.8</option>
+          <option value="4">f/4.0</option>
+          <option value="5.6" selected>f/5.6</option>
+          <option value="8">f/8.0</option>
+          <option value="11">f/11</option>
+          <option value="16">f/16</option>
+          <option value="22">f/22</option>
+        </select>
+      </div>
+
+      <div class="input-group" id="shutter-group" style="display:none;">
+        <label for="target-shutter">Target Shutter Speed</label>
+        <select id="target-shutter">
+          <option value="0.001">1/1000s</option>
+          <option value="0.002">1/500s</option>
+          <option value="0.004">1/250s</option>
+          <option value="0.008" selected>1/125s</option>
+          <option value="0.016">1/60s</option>
+          <option value="0.033">1/30s</option>
+          <option value="0.25">1/4s</option>
+          <option value="1">1s</option>
+          <option value="10">10s (Long Exposure)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="reciprocity-enabled">
+          <input type="checkbox" id="reciprocity-enabled"> Enable Reciprocity Failure Correction
+        </label>
+        <p class="hint">Calculates extended shutter time for exposures > 1 second (approx. $t^{1.3}$ curve).</p>
+      </div>
+    </section>
+
+    <!-- Right Panel: Results & Zone Scale -->
+    <section class="panel results-panel">
+      <h2>Exposure & Development Calculations</h2>
+      
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Calculated Shutter Speed</span>
+          <span class="metric-value" id="res-shutter">1/125 s</span>
+          <span class="metric-sub" id="res-reciprocity">No Reciprocity Shift</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Recommended Aperture</span>
+          <span class="metric-value" id="res-aperture">f/5.6</span>
+          <span class="metric-sub" id="res-dof">Moderate Depth of Field</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Exposure Compensation</span>
+          <span class="metric-value" id="res-comp">0.0 Stops</span>
+          <span class="metric-sub" id="res-filter-note">Filter Factor: 1.0x</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Development Adjustment</span>
+          <span class="metric-value" id="res-dev">Normal (N)</span>
+          <span class="metric-sub" id="res-gamma">Standard Gamma ~0.62</span>
+        </div>
+      </div>
+
+      <div class="zone-section">
+        <h3>Ansel Adams Zone System Scale (0 - X)</h3>
+        <p class="hint">Visualizing subject tones mapped relative to your exposure placement.</p>
+        <div class="zone-scale-container" id="zone-scale">
+          <!-- Generated by JS -->
+        </div>
+      </div>
+
+      <div class="session-log-section">
+        <div class="log-header">
+          <h3>Exposure Log Book</h3>
+          <button id="btn-log-shot" class="btn small primary">Log Current Exposure</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="log-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>ISO</th>
+                <th>Aperture</th>
+                <th>Shutter</th>
+                <th>Zone</th>
+                <th>Note / Scene</th>
+              </tr>
+            </thead>
+            <tbody id="log-tbody">
+              <tr class="empty-row">
+                <td colspan="6">No exposures logged yet. Click 'Log Current Exposure' to record your setup.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>AuraGrain Laboratory &bull; Local-first analog photography calculator. No external network requests.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
