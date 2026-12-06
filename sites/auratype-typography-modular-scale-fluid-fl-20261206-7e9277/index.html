@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraType: Typography Modular Scale & Fluid CSS Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header & Top Navigation -->
+        <header class="app-header">
+            <div class="header-brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                </div>
+                <div>
+                    <h1>AuraType</h1>
+                    <p class="subtitle">Modular Scale & Fluid Typography Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-presets" class="btn btn-secondary" title="Load preset typography systems">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    Presets
+                </button>
+                <button id="btn-export" class="btn btn-primary" title="Export CSS Variables & Clamp Rules">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                    Export CSS
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="dashboard-grid">
+            <!-- Left Sidebar: Controls & Parameters -->
+            <aside class="control-panel">
+                <section class="panel-section">
+                    <h3>Scale & Proportion</h3>
+                    <div class="input-group">
+                        <label for="scale-ratio">Modular Ratio</label>
+                        <select id="scale-ratio">
+                            <option value="1.067">Minor Second (1.067)</option>
+                            <option value="1.125">Major Second (1.125)</option>
+                            <option value="1.200">Minor Third (1.200)</option>
+                            <option value="1.250" selected>Major Third (1.250)</option>
+                            <option value="1.333">Perfect Fourth (1.333)</option>
+                            <option value="1.414">Augmented Fourth (1.414)</option>
+                            <option value="1.500">Perfect Fifth (1.500)</option>
+                            <option value="1.618">Golden Ratio (1.618)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="base-font">Base Font Size (px)</label>
+                        <input type="number" id="base-font" value="16" min="10" max="24" step="1">
+                    </div>
+                </section>
+
+                <section class="panel-section">
+                    <h3>Viewport Boundaries (Fluid)</h3>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label for="min-width">Min Viewport (px)</label>
+                            <input type="number" id="min-width" value="320" min="280" max="768" step="10">
+                        </div>
+                        <div class="input-group">
+                            <label for="max-width">Max Viewport (px)</label>
+                            <input type="number" id="max-width" value="1440" min="960" max="2560" step="20">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel-section">
+                    <h3>Spacing & Metrics</h3>
+                    <div class="input-group">
+                        <label for="line-height">Base Line Height</label>
+                        <input type="number" id="line-height" value="1.5" min="1.0" max="2.2" step="0.05">
+                    </div>
+                    <div class="input-group">
+                        <label for="heading-line-height">Heading Line Height</label>
+                        <input type="number" id="heading-line-height" value="1.2" min="0.9" max="1.8" step="0.05">
+                    </div>
+                    <div class="input-group">
+                        <label for="font-family-select">Preview Font Family</label>
+                        <select id="font-family-select">
+                            <option value="system-ui, -apple-system, sans-serif">System Sans-Serif</option>
+                            <option value="Georgia, serif">Traditional Serif</option>
+                            <option value="'Courier New', monospace">Monospace Code</option>
+                            <option value="'Segoe UI', Tahoma, Geneva, Verdana, sans-serif">Modern UI</option>
+                        </select>
+                    </div>
+                </section>
+
+                <section class="panel-section">
+                    <h3>Steps Configuration</h3>
+                    <p class="help-text">Toggle scale steps generated from the base size.</p>
+                    <div class="steps-toggles">
+                        <label><input type="checkbox" class="step-toggle" value="-2" checked> Sub (sm)</label>
+                        <label><input type="checkbox" class="step-toggle" value="-1" checked> Body (xs)</label>
+                        <label><input type="checkbox" class="step-toggle" value="0" checked> Base (1rem)</label>
+                        <label><input type="checkbox" class="step-toggle" value="1" checked> H5</label>
+                        <label><input type="checkbox" class="step-toggle" value="2" checked> H4</label>
+                        <label><input type="checkbox" class="step-toggle" value="3" checked> H3</label>
+                        <label><input type="checkbox" class="step-toggle" value="4" checked> H2</label>
+                        <label><input type="checkbox" class="step-toggle" value="5" checked> H1</label>
+                        <label><input type="checkbox" class="step-toggle" value="6" checked> Display</label>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Right Main Work Area: Scale Table & Live Sandbox -->
+            <section class="workspace">
+                <!-- Tab Navigation -->
+                <div class="workspace-tabs">
+                    <button class="tab-btn active" data-tab="scale-table">Modular Scale Table</button>
+                    <button class="tab-btn" data-tab="live-preview">Interactive Sandbox</button>
+                    <button class="tab-btn" data-tab="css-code">Generated CSS Code</button>
+                </div>
+
+                <!-- Tab 1: Scale Table -->
+                <div id="scale-table" class="tab-content active">
+                    <div class="table-header-info">
+                        <h2>Computed Typography Scale</h2>
+                        <span id="scale-badge" class="badge">Major Third (1.25)</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="scale-matrix">
+                            <thead>
+                                <tr>
+                                    <th>Step</th>
+                                    <th>Token</th>
+                                    <th>Rem Value</th>
+                                    <th>Min (px)</th>
+                                    <th>Max (px)</th>
+                                    <th>Fluid CSS Clamp()</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scale-tbody">
+                                <!-- Dynamically populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Live Preview Sandbox -->
+                <div id="live-preview" class="tab-content">
+                    <div class="sandbox-toolbar">
+                        <div class="sandbox-controls">
+                            <label>Simulate Viewport: <input type="range" id="viewport-slider" min="320" max="1440" value="1024"></label>
+                            <span id="viewport-readout">1024px</span>
+                        </div>
+                        <button id="btn-reset-text" class="btn btn-secondary btn-sm">Reset Sample Text</button>
+                    </div>
+                    <div class="sandbox-viewport-container">
+                        <div id="sandbox-canvas" class="sandbox-canvas">
+                            <div class="editable-block" contenteditable="true" data-token="display">
+                                <span class="token-tag">--font-display</span>
+                                <h1 class="type-display">Design Systems at Scale</h1>
+                            </div>
+                            <div class="editable-block" contenteditable="true" data-token="h1">
+                                <span class="token-tag">--font-h1</span>
+                                <h1 class="type-h1">Crafting Harmonious Interfaces</h1>
+                            </div>
+                            <div class="editable-block" contenteditable="true" data-token="h2">
+                                <span class="token-tag">--font-h2</span>
+                                <h2 class="type-h2">Modular Ratios & Fluid Viewports</h2>
+                            </div>
+                            <div class="editable-block" contenteditable="true" data-token="h3">
+                                <span class="token-tag">--font-h3</span>
+                                <h3 class="type-h3">Typographic Hierarchy & Spacing Rhythm</h3>
+                            </div>
+                            <div class="editable-block" contenteditable="true" data-token="body">
+                                <span class="token-tag">--font-body</span>
+                                <p class="type-body">Typography is the foundation of digital user interfaces. By establishing a mathematically consistent modular scale combined with fluid CSS clamp() functions, your layouts maintain breathtaking harmony across ultra-wide desktop screens and compact mobile devices alike.</p>
+                            </div>
+                            <div class="editable-block" contenteditable="true" data-token="small">
+                                <span class="token-tag">--font-small</span>
+                                <p class="type-small">Metadata, captions, and secondary legal disclaimers set at smaller scale steps.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 3: CSS Code Export -->
+                <div id="css-code" class="tab-content">
+                    <div class="code-header">
+                        <h2>Production CSS Variables & Utility Classes</h2>
+                        <button id="btn-copy-code" class="btn btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            Copy to Clipboard
+                        </button>
+                    </div>
+                    <pre class="code-output"><code id="css-code-block">/* Generating CSS... */</code></pre>
+                </div>
+            </section>
+        </main>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">CSS Code Copied to Clipboard!</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
