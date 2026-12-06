@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraChord: Harmonic Resonant Frequency & Waveform Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <span class="logo-icon">◉</span>
+                <h1>AuraChord</h1>
+            </div>
+            <p class="tagline">Harmonic Resonant Frequency & Waveform Studio</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Left Control Panel -->
+        <section class="control-panel">
+            <div class="panel-card">
+                <h2>Master Oscillator</h2>
+                
+                <div class="control-group">
+                    <label for="presetSelect">Frequency Presets</label>
+                    <select id="presetSelect">
+                        <option value="">-- Custom Frequency --</option>
+                        <optgroup label="Solfeggio Frequencies">
+                            <option value="174">174 Hz - Foundation & Pain Relief</option>
+                            <option value="285">285 Hz - Quantum Cognition & Healing</option>
+                            <option value="396">396 Hz - Liberation from Fear & Guilt</option>
+                            <option value="417">417 Hz - Facilitating Change & Wiping Clears</option>
+                            <option value="432" selected>432 Hz - Harmonic Universal Tuning</option>
+                            <option value="528">528 Hz - Transformation & DNA Repair</option>
+                            <option value="639">639 Hz - Interconnected Relationships</option>
+                            <option value="741">741 Hz - Intuition & Awakening Expression</option>
+                            <option value="852">852 Hz - Spiritual Order & Inner Strength</option>
+                            <option value="963">963 Hz - Crown Pineal Awakening</option>
+                        </optgroup>
+                        <optgroup label="Brainwave Entrainment">
+                            <option value="110">110 Hz - Deep Alpha Focus</option>
+                            <option value="220">220 Hz - Root Grounding Harmony</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="baseFreq">Fundamental Frequency</label>
+                        <span id="baseFreqVal">432.0</span> Hz
+                    </div>
+                    <input type="range" id="baseFreq" min="40" max="1000" step="0.1" value="432">
+                </div>
+
+                <div class="control-group">
+                    <label>Waveform Shape</label>
+                    <div class="radio-group" id="waveformGroup">
+                        <button type="button" class="wave-btn active" data-wave="sine">Sine</button>
+                        <button type="button" class="wave-btn" data-wave="triangle">Triangle</button>
+                        <button type="button" class="wave-btn" data-wave="sawtooth">Sawtooth</button>
+                        <button type="button" class="wave-btn" data-wave="square">Square</button>
+                    </div>
+                </div>
+
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="masterVolume">Master Gain</label>
+                        <span id="masterVolumeVal">30</span>%
+                    </div>
+                    <input type="range" id="masterVolume" min="0" max="100" step="1" value="30">
+                </div>
+            </div>
+
+            <!-- Binaural Beats Panel -->
+            <div class="panel-card">
+                <h2>Binaural Beats</h2>
+                <div class="toggle-row">
+                    <label for="binauralToggle">Enable Binaural Offset</label>
+                    <input type="checkbox" id="binauralToggle">
+                </div>
+
+                <div id="binauralControls" class="disabled-section">
+                    <div class="control-group">
+                        <label for="brainwavePreset">Brainwave Target</label>
+                        <select id="brainwavePreset">
+                            <option value="1.5">Delta (1.5 Hz) - Deep Sleep</option>
+                            <option value="5" selected>Theta (5.0 Hz) - Meditation & Relaxation</option>
+                            <option value="10">Alpha (10.0 Hz) - Relaxed Focus</option>
+                            <option value="20">Beta (20.0 Hz) - Active Concentration</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label for="beatOffset">Offset Frequency</label>
+                            <span id="beatOffsetVal">5.0</span> Hz
+                        </div>
+                        <input type="range" id="beatOffset" min="0.5" max="30" step="0.5" value="5">
+                    </div>
+                    <p class="hint-text">Requires stereo headphones for binaural separation.</p>
+                </div>
+            </div>
+
+            <!-- Harmonics Overtone Panel -->
+            <div class="panel-card">
+                <h2>Overtone Harmonics</h2>
+                <div class="toggle-row">
+                    <label for="harmonicsToggle">Enable Harmonic Matrix</label>
+                    <input type="checkbox" id="harmonicsToggle">
+                </div>
+                <div id="harmonicControls" class="disabled-section">
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label for="harmonic2">2nd Harmonic (2x)</label>
+                            <span id="harmonic2Val">0</span>%
+                        </div>
+                        <input type="range" id="harmonic2" min="0" max="100" step="1" value="0">
+                    </div>
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label for="harmonic3">3rd Harmonic (3x)</label>
+                            <span id="harmonic3Val">0</span>%
+                        </div>
+                        <input type="range" id="harmonic3" min="0" max="100" step="1" value="0">
+                    </div>
+                    <div class="control-group">
+                        <div class="label-row">
+                            <label for="harmonic4">4th Harmonic (4x)</label>
+                            <span id="harmonic4Val">0</span>%
+                        </div>
+                        <input type="range" id="harmonic4" min="0" max="100" step="1" value="0">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Visualizer & Main Action Station -->
+        <section class="workspace-section">
+            <div class="panel-card oscilloscope-card">
+                <div class="oscilloscope-header">
+                    <h2>Real-Time Waveform Oscilloscope</h2>
+                    <div class="status-pill" id="audioStatus">
+                        <span class="status-dot"></span> Standby
+                    </div>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="scopeCanvas" width="700" height="300"></canvas>
+                </div>
+                <div class="player-actions">
+                    <button id="playBtn" class="primary-btn">
+                        <span class="btn-icon">▶</span> Initialize & Play Audio
+                    </button>
+                    <button id="stopBtn" class="secondary-btn" disabled>
+                        <span class="btn-icon">■</span> Stop
+                    </button>
+                </div>
+            </div>
+
+            <!-- Session Timer & Custom Presets -->
+            <div class="grid-dual">
+                <div class="panel-card">
+                    <h2>Session Timer</h2>
+                    <div class="timer-display" id="timerDisplay">25:00</div>
+                    <div class="timer-controls">
+                        <button id="timerStartBtn" class="action-btn">Start Timer</button>
+                        <button id="timerResetBtn" class="action-btn secondary">Reset</button>
+                    </div>
+                    <div class="timer-presets">
+                        <button class="time-chip" data-mins="5">5m</button>
+                        <button class="time-chip" data-mins="15">15m</button>
+                        <button class="time-chip active" data-mins="25">25m</button>
+                        <button class="time-chip" data-mins="60">60m</button>
+                    </div>
+                </div>
+
+                <div class="panel-card">
+                    <h2>Preset Manager</h2>
+                    <div class="control-group">
+                        <input type="text" id="customPresetName" placeholder="Preset Title (e.g. Deep Focus)">
+                    </div>
+                    <button id="savePresetBtn" class="action-btn full-width">Save Current State</button>
+                    
+                    <div class="saved-presets-list" id="savedPresetsList">
+                        <p class="empty-msg">No saved user presets yet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraChord &bull; Pure Web Audio API Harmonic Synthesizer. Runs 100% locally in your browser.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
