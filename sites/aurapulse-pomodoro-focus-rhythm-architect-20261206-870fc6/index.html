@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPulse: Pomodoro & Focus Rhythm Architect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">⚡</div>
+                <h1>AuraPulse</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="timer">Focus Studio</button>
+                <button class="nav-btn" data-tab="tasks">Task Matrix</button>
+                <button class="nav-btn" data-tab="analytics">Rhythm Stats</button>
+                <button class="nav-btn" data-tab="settings">Preferences</button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Local-first & private</p>
+                <span class="status-badge">v1.0.0 Ready</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- TAB 1: TIMER & SOUNDSCAPE -->
+            <section id="timer-tab" class="tab-content active">
+                <header class="content-header">
+                    <h2>Focus Rhythm Studio</h2>
+                    <p>Maintain deep cognitive flow with structured intervals and acoustic resonance.</p>
+                </header>
+
+                <div class="timer-layout">
+                    <!-- Timer Control Panel -->
+                    <div class="timer-card glass">
+                        <div class="mode-selector">
+                            <button class="mode-btn active" data-mode="pomodoro">Pomodoro (25m)</button>
+                            <button class="mode-btn" data-mode="ultradian">Ultradian (50m)</button>
+                            <button class="mode-btn" data-mode="shortBreak">Short Break (5m)</button>
+                            <button class="mode-btn" data-mode="longBreak">Long Break (15m)</button>
+                        </div>
+
+                        <div class="timer-display-wrap">
+                            <svg class="progress-ring" width="280" height="280">
+                                <circle class="progress-ring-bg" cx="140" cy="140" r="120"></circle>
+                                <circle class="progress-ring-fill" cx="140" cy="140" r="120"></circle>
+                            </svg>
+                            <div class="timer-inner">
+                                <span id="timer-time" class="time-digits">25:00</span>
+                                <span id="timer-label" class="time-state">Ready to Focus</span>
+                            </div>
+                        </div>
+
+                        <div class="timer-actions">
+                            <button id="start-btn" class="primary-btn pulse-glow">Start Focus</button>
+                            <button id="pause-btn" class="secondary-btn" disabled>Pause</button>
+                            <button id="reset-btn" class="secondary-btn">Reset</button>
+                        </div>
+                    </div>
+
+                    <!-- Acoustic & Ambient Soundboard -->
+                    <div class="sound-card glass">
+                        <h3>Ambient Acoustic Generators</h3>
+                        <p class="hint">Synthesized via Web Audio API (Zero external downloads)</p>
+                        
+                        <div class="sound-controls">
+                            <div class="sound-toggle-group">
+                                <button class="sound-btn" data-sound="white">
+                                    <span class="sound-icon">🌊</span>
+                                    <span class="sound-name">White Noise</span>
+                                </button>
+                                <input type="range" class="vol-slider" data-sound="white" min="0" max="1" step="0.05" value="0.3">
+                            </div>
+
+                            <div class="sound-toggle-group">
+                                <button class="sound-btn" data-sound="pink">
+                                    <span class="sound-icon">🌧️</span>
+                                    <span class="sound-name">Rain Simulation</span>
+                                </button>
+                                <input type="range" class="vol-slider" data-sound="pink" min="0" max="1" step="0.05" value="0.3">
+                            </div>
+
+                            <div class="sound-toggle-group">
+                                <button class="sound-btn" data-sound="brown">
+                                    <span class="sound-icon">🌪️</span>
+                                    <span class="sound-name">Brownian Drift</span>
+                                </button>
+                                <input type="range" class="vol-slider" data-sound="brown" min="0" max="1" step="0.05" value="0.3">
+                            </div>
+
+                            <div class="sound-toggle-group">
+                                <button class="sound-btn" data-sound="drone">
+                                    <span class="sound-icon">🧘</span>
+                                    <span class="sound-name">432Hz Focus Drone</span>
+                                </button>
+                                <input type="range" class="vol-slider" data-sound="drone" min="0" max="1" step="0.05" value="0.2">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: TASK MATRIX -->
+            <section id="tasks-tab" class="tab-content">
+                <header class="content-header">
+                    <h2>Task Matrix & Flow Queue</h2>
+                    <p>Organize your active objectives and attach focus sessions.</p>
+                </header>
+
+                <div class="task-layout">
+                    <div class="task-input-card glass">
+                        <form id="task-form">
+                            <div class="form-group">
+                                <label for="task-title">Objective Title</label>
+                                <input type="text" id="task-title" placeholder="e.g., Draft system architecture spec..." required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="task-priority">Priority</label>
+                                    <select id="task-priority">
+                                        <option value="high">🔥 High Priority</option>
+                                        <option value="medium" selected>⚡ Medium Priority</option>
+                                        <option value="low">🌱 Low Priority</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="task-est">Est. Pomodoros</label>
+                                    <input type="number" id="task-est" value="2" min="1" max="12">
+                                </div>
+                            </div>
+                            <button type="submit" class="primary-btn full-width">Add to Active Queue</button>
+                        </form>
+                    </div>
+
+                    <div class="task-list-card glass">
+                        <div class="task-list-header">
+                            <h3>Active Queue</h3>
+                            <span id="task-counter">0 tasks remaining</span>
+                        </div>
+                        <div id="task-container" class="task-scroll-area">
+                            <!-- Dynamically populated tasks -->
+                            <div class="empty-state">No active tasks in your queue. Add one above to begin.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: RHYTHM STATS -->
+            <section id="analytics-tab" class="tab-content">
+                <header class="content-header">
+                    <h2>Rhythm Statistics & Session Log</h2>
+                    <p>Review your completed focus cycles and daily productivity momentum.</p>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <span class="stat-value" id="stat-total-sessions">0</span>
+                        <span class="stat-label">Completed Focus Sessions</span>
+                    </div>
+                    <div class="stat-card glass">
+                        <span class="stat-value" id="stat-total-minutes">0</span>
+                        <span class="stat-label">Total Focus Minutes</span>
+                    </div>
+                    <div class="stat-card glass">
+                        <span class="stat-value" id="stat-streak">0</span>
+                        <span class="stat-label">Current Daily Streak</span>
+                    </div>
+                </div>
+
+                <div class="history-card glass">
+                    <div class="history-header">
+                        <h3>Recent Session History</h3>
+                        <button id="clear-history-btn" class="text-btn">Clear History</button>
+                    </div>
+                    <div id="history-container" class="history-scroll">
+                        <div class="empty-state">No focus sessions recorded yet today. Start the timer to log your rhythm.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: PREFERENCES -->
+            <section id="settings-tab" class="tab-content">
+                <header class="content-header">
+                    <h2>Studio Preferences</h2>
+                    <p>Customize interval lengths, alert chimes, and local storage state.</p>
+                </header>
+
+                <div class="settings-grid">
+                    <div class="settings-card glass">
+                        <h3>Timer Durations (Minutes)</h3>
+                        <div class="form-group">
+                            <label for="set-pomodoro">Pomodoro Work Duration</label>
+                            <input type="number" id="set-pomodoro" value="25" min="1" max="120">
+                        </div>
+                        <div class="form-group">
+                            <label for="set-ultradian">Ultradian Work Duration</label>
+                            <input type="number" id="set-ultradian" value="50" min="1" max="180">
+                        </div>
+                        <div class="form-group">
+                            <label for="set-short-break">Short Break Duration</label>
+                            <input type="number" id="set-short-break" value="5" min="1" max="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="set-long-break">Long Break Duration</label>
+                            <input type="number" id="set-long-break" value="15" min="1" max="60">
+                        </div>
+                        <button id="save-settings-btn" class="primary-btn">Save Interval Config</button>
+                    </div>
+
+                    <div class="settings-card glass">
+                        <h3>Data & Privacy Management</h3>
+                        <p class="hint">All focus sessions, tasks, and settings are stored locally in your browser using localStorage. Zero data transmission.</p>
+                        <div class="settings-action-stack">
+                            <button id="export-data-btn" class="secondary-btn">Export JSON Backup</button>
+                            <button id="reset-all-btn" class="danger-btn">Reset All Application Data</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
