@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVite: Soil Amendment & Nutrient Ratio Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="logo-icon">🌱</span>
+                <div>
+                    <h1>AuraVite</h1>
+                    <p class="subtitle">Soil Amendment & Nutrient Ratio Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="presetModalBtn" class="btn btn-secondary">Load Recipe Preset</button>
+                <button id="exportBtn" class="btn btn-secondary">Export JSON</button>
+                <input type="file" id="importFile" accept=".json" style="display: none;">
+                <button id="importBtn" class="btn btn-secondary">Import JSON</button>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Bed Dimensions & Soil Volume -->
+            <section class="card">
+                <h2>1. Garden Bed / Container Geometry</h2>
+                <form id="bedForm">
+                    <div class="form-group">
+                        <label for="bedShape">Bed Configuration</label>
+                        <select id="bedShape">
+                            <option value="rect">Rectangular Raised Bed</option>
+                            <option value="circle">Circular / Stock Tank Bed</option>
+                            <option value="container">Round Pots / Containers</option>
+                        </select>
+                    </div>
+
+                    <div id="dimRect" class="dim-group">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="length">Length (ft)</label>
+                                <input type="number" id="length" value="8" min="0.5" step="0.5">
+                            </div>
+                            <div class="form-group">
+                                <label for="width">Width (ft)</label>
+                                <input type="number" id="width" value="4" min="0.5" step="0.5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="dimCircle" class="dim-group" style="display: none;">
+                        <div class="form-group">
+                            <label for="diameter">Diameter (ft)</label>
+                            <input type="number" id="diameter" value="4" min="0.5" step="0.5">
+                        </div>
+                    </div>
+
+                    <div id="dimContainer" class="dim-group" style="display: none;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="containerGallons">Gallons per Pot</label>
+                                <input type="number" id="containerGallons" value="15" min="1" step="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="containerCount">Number of Pots</label>
+                                <input type="number" id="containerCount" value="5" min="1" step="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="depth">Soil Depth / Fill Height (inches)</label>
+                        <input type="number" id="depth" value="10" min="2" step="1">
+                    </div>
+
+                    <div class="volume-summary">
+                        <div class="stat-box">
+                            <span class="stat-label">Total Volume</span>
+                            <span id="statCuFt" class="stat-val">2.67 cu ft</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-label">Approx. Weight</span>
+                            <span id="statWeight" class="stat-val">187 lbs</span>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Middle Column: Fertilizer & Amendment Inventory -->
+            <section class="card">
+                <div class="card-header-flex">
+                    <h2>2. Amendment Blends & Additions</h2>
+                    <button id="addAmendmentBtn" class="btn btn-primary">+ Add Amendment</button>
+                </div>
+                <div id="amendmentsList" class="amendments-list">
+                    <!-- Dynamically populated amendment rows -->
+                </div>
+                <div class="preset-quick-row">
+                    <span class="label-sm">Quick Add:</span>
+                    <button class="tag-btn" data-preset-add="bloodMeal">Blood Meal</button>
+                    <button class="tag-btn" data-preset-add="boneMeal">Bone Meal</button>
+                    <button class="tag-btn" data-preset-add="kelpMeal">Kelp Meal</button>
+                    <button class="tag-btn" data-preset-add="compost">Compost</button>
+                    <button class="tag-btn" data-preset-add="greensand">Greensand</button>
+                </div>
+            </section>
+
+            <!-- Right Column: N-P-K & Soil Analysis Dashboard -->
+            <section class="card results-card">
+                <h2>3. Soil Analysis & N-P-K Laboratory</h2>
+                
+                <div class="npk-badge-container">
+                    <div class="npk-box">
+                        <span class="npk-title">Nitrogen (N)</span>
+                        <span id="resN" class="npk-val">0.0%</span>
+                        <span id="resNWt" class="npk-sub">0.0 oz</span>
+                    </div>
+                    <div class="npk-box">
+                        <span class="npk-title">Phosphorus (P)</span>
+                        <span id="resP" class="npk-val">0.0%</span>
+                        <span id="resPWt" class="npk-sub">0.0 oz</span>
+                    </div>
+                    <div class="npk-box">
+                        <span class="npk-title">Potassium (K)</span>
+                        <span id="resK" class="npk-val">0.0%</span>
+                        <span id="resKWt" class="npk-sub">0.0 oz</span>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="npkCanvas" width="320" height="140"></canvas>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">Est. C:N Ratio</span>
+                        <span id="resCN" class="metric-val">--:1</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Total Amendments</span>
+                        <span id="resTotalWeight" class="metric-val">0 lbs</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Estimated Cost</span>
+                        <span id="resTotalCost" class="metric-val">$0.00</span>
+                    </div>
+                </div>
+
+                <div id="aiWarnings" class="warnings-box">
+                    <div class="warning-icon">⚠️</div>
+                    <div id="warningText" class="warning-text">Add amendments to evaluate nutrient balance and potential toxicity warnings.</div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Preset Modal -->
+        <div id="presetModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Select Soil Recipe Preset</h3>
+                    <button id="closeModalBtn" class="close-btn">&times;</button>
+                </div>
+                <div class="preset-grid">
+                    <div class="preset-card" data-preset="veggie">
+                        <h4>Leafy Greens & Veggie Heavy Feeder</h4>
+                        <p>High nitrogen blend featuring blood meal, compost, and kelp meal for vigorous leaf and stem development.</p>
+                    </div>
+                    <div class="preset-card" data-preset="root">
+                        <h4>Root Crop Enhancer</h4>
+                        <p>High phosphorus and potassium ratio with bone meal and greensand to encourage strong root tubers and bulbs.</p>
+                    </div>
+                    <div class="preset-card" data-preset="bloom">
+                        <h4>Fruiting & Blossom Booster</h4>
+                        <p>Balanced mix optimized for tomatoes, peppers, and squash with balanced bone meal and potassium sulfate.</p>
+                    </div>
+                    <div class="preset-card" data-preset="organic">
+                        <h4>Living Soil All-Purpose Compost Mix</h4>
+                        <p>Gentle, sustained-release organic amendments designed for living soil beds and no-till systems.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="app-footer">
+            <p>AuraVite Soil Laboratory &bull; Local-First Client Utility &bull; Zero Data Collection</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
