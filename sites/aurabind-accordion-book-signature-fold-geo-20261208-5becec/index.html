@@ -1,0 +1,131 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraBind: Accordion Book & Signature Fold Geometry Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-content">
+      <div class="logo-badge">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>AuraBind Studio</span>
+      </div>
+      <h1>Accordion & Signature Fold Geometry Laboratory</h1>
+      <p class="subtitle">Precision layout calculator for bookbinders, zine creators, and paper artists.</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="control-panel">
+      <div class="panel-card">
+        <h2>Project Specifications</h2>
+        
+        <div class="input-group">
+          <label for="bookType">Binding Architecture</label>
+          <select id="bookType">
+            <option value="accordion">Accordion / Leporello Fold</option>
+            <option value="signature">Pamphlet / Nested Signature</option>
+            <option value="flagbook">Flag Book / Interlocking</option>
+          </select>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="pageWidth">Panel / Page Width (mm)</label>
+            <input type="number" id="pageWidth" value="105" min="20" max="500" step="1">
+          </div>
+          <div class="input-group">
+            <label for="pageHeight">Book / Page Height (mm)</label>
+            <input type="number" id="pageHeight" value="148" min="20" max="600" step="1">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="panelCount">Total Panels / Signatures</label>
+            <input type="number" id="panelCount" value="8" min="2" max="64" step="1">
+          </div>
+          <div class="input-group">
+            <label for="paperCaliper">Paper Thickness (mm)</label>
+            <input type="number" id="paperCaliper" value="0.15" min="0.05" max="1.00" step="0.01">
+          </div>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="coverOverhang">Cover Overhang (mm)</label>
+            <input type="number" id="coverOverhang" value="3" min="0" max="15" step="0.5">
+          </div>
+          <div class="input-group">
+            <label for="spineAllowance">Spine Gap / Hinge (mm)</label>
+            <input type="number" id="spineAllowance" value="4" min="0" max="30" step="0.5">
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btnReset" class="btn secondary">Reset Defaults</button>
+          <button id="btnSave" class="btn primary">Save Project</button>
+        </div>
+      </div>
+
+      <div class="panel-card saved-projects">
+        <h3>Saved Projects</h3>
+        <div id="savedList" class="saved-list">
+          <p class="empty-notice">No saved projects yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="output-section">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Unfolded Total Width</span>
+          <span id="metricTotalWidth" class="metric-value">0 mm</span>
+          <span id="metricTotalWidthIn" class="metric-sub">0 in</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Cover Board Dimensions</span>
+          <span id="metricCoverSize" class="metric-value">0 × 0 mm</span>
+          <span id="metricSpineThick" class="metric-sub">Spine: 0 mm</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Estimated Spine Build-up</span>
+          <span id="metricCaliperStack" class="metric-value">0 mm</span>
+          <span id="metricWeightEst" class="metric-sub">Stack Height</span>
+        </div>
+      </div>
+
+      <div class="visualizer-card">
+        <div class="visualizer-header">
+          <h3>Interactive Fold & Crease Diagram</h3>
+          <div class="legend">
+            <span class="legend-item"><span class="dot valley"></span> Valley Fold</span>
+            <span class="legend-item"><span class="dot mountain"></span> Mountain Fold</span>
+            <span class="legend-item"><span class="dot cut"></span> Edge / Cut</span>
+          </div>
+        </div>
+        <div class="canvas-container">
+          <canvas id="foldCanvas" width="700" height="350"></canvas>
+        </div>
+        <p class="canvas-hint">Visual representation of panel sequence and folding ridges. Scaled to fit workspace.</p>
+      </div>
+
+      <div class="specification-card">
+        <h3>Component Cut List & Instructions</h3>
+        <div id="cutList" class="cut-list-content">
+          <!-- Dynamic cut list generated via JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>AuraBind Studio &mdash; Client-side offline geometry and binding workspace. No external data transmitted.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
