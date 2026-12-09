@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVellum: Paper Grain & Book Binding Signature Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">📖</span>
+                <div>
+                    <h1>AuraVellum</h1>
+                    <p class="subtitle">Precision Bookbinding, Grain Orientation & Signature Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-reset" class="btn btn-secondary" title="Reset to defaults">Reset Defaults</button>
+                <button id="btn-export" class="btn btn-primary" title="Export project report">Export Report (JSON)</button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left Configuration Panel -->
+            <section class="panel config-panel">
+                <h2>Project Parameters</h2>
+                
+                <!-- Section: Dimensions -->
+                <div class="form-group-section">
+                    <h3>1. Finished Book Dimensions</h3>
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label for="book-width">Width (mm)</label>
+                            <input type="number" id="book-width" value="148" min="50" max="500" step="1">
+                        </div>
+                        <div class="input-group">
+                            <label for="book-height">Height (mm)</label>
+                            <input type="number" id="book-height" value="210" min="50" max="600" step="1">
+                        </div>
+                    </div>
+                    <div class="preset-buttons">
+                        <span class="preset-label">Presets:</span>
+                        <button class="btn-preset" data-w="148" data-h="210">A5 (148×210)</button>
+                        <button class="btn-preset" data-w="105" data-h="148">A6 (105×148)</button>
+                        <button class="btn-preset" data-w="140" data-h="216">Digest (140×216)</button>
+                        <button class="btn-preset" data-w="210" data-h="297">A4 (210×297)</button>
+                    </div>
+                </div>
+
+                <!-- Section: Extent & Binding -->
+                <div class="form-group-section">
+                    <h3>2. Extent & Binding Style</h3>
+                    <div class="input-group">
+                        <label for="page-count">Total Pages (numbered sides)</label>
+                        <input type="number" id="page-count" value="128" min="4" max="1000" step="2">
+                        <span class="help-text">Must be a multiple of 4 for signatures.</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="binding-style">Binding Method</label>
+                        <select id="binding-style">
+                            <option value="case">Case Binding (Hardcover / Signatures)</option>
+                            <option value="saddle">Saddle Stitch (Pamphlet)</option>
+                            <option value="coptic">Coptic Stitch (Exposed Chain / Lay-flat)</option>
+                            <option value="stab">Japanese Stab Binding (Side Stitch)</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="pages-per-sig-group">
+                        <label for="sig-size">Pages per Signature (Section)</label>
+                        <select id="sig-size">
+                            <option value="8">8 Pages (2 sheets folded)</option>
+                            <option value="16" selected>16 Pages (4 sheets folded)</option>
+                            <option value="32">32 Pages (8 sheets folded)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Section: Paper Stock -->
+                <div class="form-group-section">
+                    <h3>3. Paper Stock & Parent Sheet</h3>
+                    <div class="input-group">
+                        <label for="paper-weight">Paper Stock Weight</label>
+                        <select id="paper-weight">
+                            <option value="80">80 gsm (Standard Book Text)</option>
+                            <option value="100">100 gsm (Heavyweight Text)</option>
+                            <option value="120" selected>120 gsm (Offset / Sketch)</option>
+                            <option value="160">160 gsm (Drawing / Mixed Media)</option>
+                            <option value="300">300 gsm (Cardstock / Cover)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="parent-sheet">Parent Sheet Format</label>
+                        <select id="parent-sheet">
+                            <option value="sra3">SRA3 (450 × 320 mm)</option>
+                            <option value="a3">A3 (420 × 297 mm)</option>
+                            <option value="ra4">RA4 (305 × 430 mm)</option>
+                            <option value="letter">US Letter (8.5 × 11 in / 216 × 279 mm)</option>
+                            <option value="tabloid">US Tabloid / Ledger (11 × 17 in / 279 × 432 mm)</option>
+                            <option value="custom">Custom Parent Sheet</option>
+                        </select>
+                    </div>
+                    <div id="custom-sheet-dims" class="grid-2 hidden">
+                        <div class="input-group">
+                            <label for="custom-parent-w">Parent Width (mm)</label>
+                            <input type="number" id="custom-parent-w" value="450" min="100" max="1500">
+                        </div>
+                        <div class="input-group">
+                            <label for="custom-parent-h">Parent Height (mm)</label>
+                            <input type="number" id="custom-parent-h" value="320" min="100" max="1500">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="grain-pref">Grain Direction Requirement</label>
+                        <select id="grain-pref">
+                            <option value="parallel" selected>Grain Parallel to Spine (Required for good opening)</option>
+                            <option value="perpendicular">Grain Perpendicular to Spine (Risk of cracking)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Results & Visualization Panel -->
+            <div class="results-column">
+                <!-- Summary Metrics Bar -->
+                <section class="panel metrics-panel">
+                    <h2>Laboratory Calculation Summary</h2>
+                    <div class="metrics-grid">
+                        <div class="metric-card">
+                            <span class="metric-label">Signatures</span>
+                            <span class="metric-value" id="res-signatures">-</span>
+                            <span class="metric-sub" id="res-sheets-per-sig">-</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Spine Bulk</span>
+                            <span class="metric-value" id="res-spine-bulk">-</span>
+                            <span class="metric-sub">Estimated thickness</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Parent Sheets</span>
+                            <span class="metric-value" id="res-total-sheets">-</span>
+                            <span class="metric-sub" id="res-waste-factor">-</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-label">Grain Status</span>
+                            <span class="metric-value" id="res-grain-status">-</span>
+                            <span class="metric-sub" id="res-grain-detail">Optimal opening</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Interactive Canvas Visualization -->
+                <section class="panel viz-panel">
+                    <div class="viz-header">
+                        <h2>Signature Imposition & Grain Visualizer</h2>
+                        <div class="viz-controls">
+                            <button id="btn-zoom-in" class="btn-icon" title="Zoom In">+</button>
+                            <button id="btn-zoom-out" class="btn-icon" title="Zoom Out">−</button>
+                            <button id="btn-toggle-view" class="btn btn-secondary btn-sm">Toggle Sheet/Signature</button>
+                        </div>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="binderCanvas" width="640" height="380"></canvas>
+                        <div id="canvas-tooltip" class="canvas-tooltip hidden"></div>
+                    </div>
+                    <div class="viz-legend">
+                        <span class="legend-item"><span class="dot grain-dir"></span> Grain Direction (∥ Spine)</span>
+                        <span class="legend-item"><span class="dot cut-line"></span> Trim Margins</span>
+                        <span class="legend-item"><span class="dot fold-line"></span> Center Fold</span>
+                    </div>
+                </section>
+
+                <!-- Detailed Specifications & Warnings -->
+                <section class="panel specs-panel">
+                    <h2>Crafting Specifications & Advisory</h2>
+                    <div id="advisory-notes" class="advisory-list">
+                        <!-- Populated via JavaScript -->
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>AuraVellum Laboratory &bull; Client-side physical calculation workspace for book arts and printmaking.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
