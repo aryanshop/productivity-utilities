@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGlow: Solar Panel Tilt & Photovoltaic Output Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">☀️</span>
+                <h1>AuraGlow</h1>
+            </div>
+            <p class="tagline">Solar Panel Tilt & Photovoltaic Energy Yield Laboratory</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Control Panel -->
+            <section class="card control-card">
+                <h2>System Parameters</h2>
+                
+                <div class="input-group">
+                    <label for="latitude">Geographic Latitude (°): <span id="lat-val">40</span>°</label>
+                    <input type="range" id="latitude" min="-60" max="60" value="40" step="1">
+                    <small>Positive for Northern Hemisphere, Negative for Southern</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="tilt-mode">Tilt Optimization Mode:</label>
+                    <select id="tilt-mode">
+                        <option value="fixed">Fixed Annual Optimal (~Latitude)</option>
+                        <option value="seasonal">Seasonal Adjustment (Winter/Summer)</option>
+                        <option value="flat">Flat Roof (0°)</option>
+                        <option value="vertical">Façade Mount (90°)</option>
+                        <option value="custom">Custom Fixed Tilt</option>
+                    </select>
+                </div>
+
+                <div class="input-group" id="custom-tilt-group" style="display: none;">
+                    <label for="custom-tilt">Custom Panel Tilt (°): <span id="custom-tilt-val">30</span>°</label>
+                    <input type="range" id="custom-tilt" min="0" max="90" value="30" step="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="array-wattage">Solar Array Capacity (Watts): <span id="watt-val">4000</span>W</label>
+                    <input type="range" id="array-wattage" min="200" max="20000" value="4000" step="100">
+                </div>
+
+                <div class="input-group">
+                    <label for="sun-hours">Average Peak Sun Hours / Day: <span id="sun-val">4.5</span>h</label>
+                    <input type="range" id="sun-hours" min="1.0" max="8.0" value="4.5" step="0.1">
+                </div>
+
+                <div class="input-group">
+                    <label for="system-efficiency">System Efficiency Loss (%): <span id="eff-val">15</span>%</label>
+                    <input type="range" id="system-efficiency" min="5" max="30" value="15" step="1">
+                    <small>Accounts for inverter, wiring, dust, and heat derating</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="electricity-rate">Electricity Cost ($ / kWh): $<span id="rate-val">0.15</span></label>
+                    <input type="range" id="electricity-rate" min="0.05" max="0.50" value="0.15" step="0.01">
+                </div>
+
+                <div class="action-row">
+                    <button id="btn-reset" class="btn secondary">Reset Defaults</button>
+                    <button id="btn-save" class="btn primary">Save Configuration</button>
+                </div>
+            </section>
+
+            <!-- Results & Visualization -->
+            <section class="results-column">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Daily Energy Yield</h3>
+                        <div class="metric-value" id="res-daily-kwh">0.0</div>
+                        <div class="metric-unit">kWh / day</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Annual Energy Yield</h3>
+                        <div class="metric-value" id="res-annual-kwh">0</div>
+                        <div class="metric-unit">kWh / year</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Estimated Annual Savings</h3>
+                        <div class="metric-value" id="res-annual-savings">$0</div>
+                        <div class="metric-unit">saved per year</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Optimal Tilt Angle</h3>
+                        <div class="metric-value" id="res-optimal-tilt">0°</div>
+                        <div class="metric-unit" id="res-tilt-desc">Fixed optimum</div>
+                    </div>
+                </div>
+
+                <div class="card chart-card">
+                    <div class="chart-header">
+                        <h2>Monthly Photovoltaic Generation Profile</h2>
+                        <span class="chart-badge">Interactive Canvas</span>
+                    </div>
+                    <div class="canvas-container">
+                        <canvas id="yieldCanvas" width="640" height="300"></canvas>
+                    </div>
+                    <p class="chart-note">Estimated monthly yield based on solar geometry and seasonal sun declination models.</p>
+                </div>
+
+                <div class="card breakdown-card">
+                    <h2>Seasonal Angle Recommendations</h2>
+                    <div class="breakdown-content" id="seasonal-recommendations">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraGlow Solar Laboratory &bull; Local-first renewable energy estimator &bull; No external network calls</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
