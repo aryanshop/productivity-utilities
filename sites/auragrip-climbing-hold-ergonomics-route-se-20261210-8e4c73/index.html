@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGrip: Climbing Hold Ergonomics & Route Setting Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="brand">
+                <svg class="brand-icon" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <h1>AuraGrip</h1>
+            </div>
+            <p class="tagline">Climbing Hold Ergonomics, Wall Physics & Route Setting Laboratory</p>
+        </div>
+        <div class="header-actions">
+            <button id="btn-reset" class="btn btn-secondary" aria-label="Reset all parameters">Reset Defaults</button>
+            <button id="btn-export" class="btn btn-primary" aria-label="Export session data">Export Report</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Control Panel Section -->
+        <section class="control-panel" aria-labelledby="config-heading">
+            <h2 id="config-heading" class="sr-only">Laboratory Parameters</h2>
+            
+            <!-- Wall & Climber Settings -->
+            <div class="card">
+                <h3>Wall & Climber Profile</h3>
+                
+                <div class="form-group">
+                    <label for="wall-angle">Wall Inclination Angle: <span id="val-wall-angle">30</span>&deg;</label>
+                    <input type="range" id="wall-angle" min="0" max="60" step="5" value="30">
+                    <div class="range-ticks"><span>Slab (0&deg;)</span><span>Vertical (30&deg;)</span><span>Roof (60&deg;)</span></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="climber-weight">Climber Mass: <span id="val-weight">70</span> kg</label>
+                    <input type="range" id="climber-weight" min="40" max="120" step="2" value="70">
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-points">Contact Points on Wall</label>
+                    <select id="contact-points">
+                        <option value="4">4 Points (Standard Face / Slab)</option>
+                        <option value="3" selected>3 Points (Standard Move)</option>
+                        <option value="2">2 Points (Dynamic / Dyno / Overhang)</option>
+                        <option value="1">1 Point (Single Hand Lock-off)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Hold & Ergonomics Settings -->
+            <div class="card">
+                <h3>Hold Geometry & Ergonomics</h3>
+
+                <div class="form-group">
+                    <label for="hold-type">Hold Classification</label>
+                    <select id="hold-type">
+                        <option value="crimp">Crimp / Edge</option>
+                        <option value="sloper" selected>Sloper / Volume</option>
+                        <option value="pinch">Pinch</option>
+                        <option value="pocket">Pocket / Mono</option>
+                        <option value="jug">Jug / Bucket</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="edge-depth">Edge Depth / Radius: <span id="val-depth">15</span> mm</label>
+                    <input type="range" id="edge-depth" min="4" max="60" step="1" value="15">
+                </div>
+
+                <div class="form-group">
+                    <label for="grip-style">Grip Posture</label>
+                    <select id="grip-style">
+                        <option value="open">Open Hand (Safest for Pulleys)</option>
+                        <option value="half" selected>Half Crimp (Standard Sport)</option>
+                        <option value="full">Full Crimp / Closed (High A2/A3 Stress)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="surface-texture">Wall & Hold Friction Texture</label>
+                    <select id="surface-texture">
+                        <option value="chalked">Chalked Polyurethane / Fiberglass (µ = 0.65)</option>
+                        <option value="raw" selected>Standard Textured Resin (µ = 0.55)</option>
+                        <option value="polished">Worn / Polished Commercial Hold (µ = 0.35)</option>
+                        <option value="wooden">Bare Wood Board (µ = 0.45)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization & Metrics Dashboard -->
+        <section class="dashboard" aria-labelledby="metrics-heading">
+            <h2 id="metrics-heading" class="sr-only">Physics & Ergonomics Analysis</h2>
+            
+            <!-- Physics Canvas & Force Vectors -->
+            <div class="card canvas-card">
+                <div class="card-header">
+                    <h3>Vector Force & Torque Breakdown</h3>
+                    <span class="badge" id="badge-grade">V5 / 7A</span>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="physics-canvas" width="600" height="360" aria-label="Interactive physics vector diagram of climbing hold forces"></canvas>
+                </div>
+                <div class="canvas-legend">
+                    <span class="legend-item"><span class="dot normal"></span> Normal Force ($F_n$)</span>
+                    <span class="legend-item"><span class="dot shear"></span> Shear Force ($F_s$)</span>
+                    <span class="legend-item"><span class="dot resultant"></span> Resultant Vector ($R$)</span>
+                </div>
+            </div>
+
+            <!-- Calculated Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Required Normal Force</span>
+                    <span class="metric-value" id="res-normal-force">0</span>
+                    <span class="metric-unit">Newtons (N)</span>
+                    <span class="metric-desc" id="desc-normal">Minimum thumb/finger clamp pressure</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">Shear Slip Force</span>
+                    <span class="metric-value" id="res-shear-force">0</span>
+                    <span class="metric-unit">Newtons (N)</span>
+                    <span class="metric-desc" id="desc-shear">Downward load vector against hold</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">Tendon A2/A3 Stress Index</span>
+                    <span class="metric-value" id="res-tendon-stress">0</span>
+                    <span class="metric-unit">MPa / Rating</span>
+                    <span class="metric-desc" id="desc-stress">Calculated flexor tendon load</span>
+                </div>
+
+                <div class="metric-card">
+                    <span class="metric-label">Estimated V-Grade Equivalent</span>
+                    <span class="metric-value" id="res-v-grade">V4</span>
+                    <span class="metric-unit">V-Scale / Font</span>
+                    <span class="metric-desc">Route technical difficulty rating</span>
+                </div>
+            </div>
+
+            <!-- Route Setting Recommendations & Ergonomic Warning Box -->
+            <div class="card recommendation-card">
+                <h3>Ergonomic Setting & Safety Insights</h3>
+                <div id="recommendation-text" class="recommendation-content">
+                    <!-- Dynamically populated -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraGrip Laboratory &bull; Local-first interactive biomechanics tool for route setters and climbers.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
