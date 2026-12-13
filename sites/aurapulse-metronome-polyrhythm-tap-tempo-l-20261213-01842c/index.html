@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPulse: Metronome & Polyrhythm Tap Tempo Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <div class="pulse-ring"></div>
+                    <div class="pulse-dot"></div>
+                </div>
+                <h1>AuraPulse</h1>
+            </div>
+            <p class="subtitle">Precision Metronome & Polyrhythm Tap Tempo Laboratory</p>
+        </header>
+
+        <!-- Main Layout Grid -->
+        <main class="main-grid">
+            <!-- Left Control Panel -->
+            <section class="panel control-panel">
+                <!-- Tempo Control -->
+                <div class="control-group">
+                    <div class="label-row">
+                        <label for="tempo-slider">Tempo (BPM)</label>
+                        <span id="tempo-display" class="value-badge">120</span>
+                    </div>
+                    <div class="tempo-input-row">
+                        <button id="btn-minus-5" class="btn-sub" aria-label="Decrease 5 BPM">-5</button>
+                        <button id="btn-minus-1" class="btn-sub" aria-label="Decrease 1 BPM">-1</button>
+                        <input type="range" id="tempo-slider" min="40" max="240" value="120" step="1">
+                        <button id="btn-plus-1" class="btn-add" aria-label="Increase 1 BPM">+1</button>
+                        <button id="btn-plus-5" class="btn-add" aria-label="Increase 5 BPM">+5</button>
+                    </div>
+                    <div class="tempo-marking" id="tempo-marking">Allegro</div>
+                </div>
+
+                <!-- Tap Tempo Box -->
+                <div class="tap-section">
+                    <button id="btn-tap" class="btn-tap">
+                        <span class="tap-title">TAP TEMPO</span>
+                        <span class="tap-hint">Click or Tap Here</span>
+                    </button>
+                </div>
+
+                <!-- Time Signature & Subdivision -->
+                <div class="settings-grid">
+                    <div class="control-group">
+                        <label for="time-sig">Time Signature</label>
+                        <select id="time-sig">
+                            <option value="2/4">2 / 4</option>
+                            <option value="3/4">3 / 4</option>
+                            <option value="4/4" selected>4 / 4</option>
+                            <option value="5/4">5 / 4</option>
+                            <option value="6/8">6 / 8</option>
+                            <option value="7/8">7 / 8</option>
+                            <option value="9/8">9 / 8</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="subdivision">Subdivision</label>
+                        <select id="subdivision">
+                            <option value="1" selected>Quarter Notes (♩)</option>
+                            <option value="2">Eighth Notes (♪)</option>
+                            <option value="3">Triplets ( 3 )</option>
+                            <option value="4">Sixteenth Notes (♬)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Sound & Accent Config -->
+                <div class="settings-grid">
+                    <div class="control-group">
+                        <label for="sound-profile">Click Sound</label>
+                        <select id="sound-profile">
+                            <option value="woodblock" selected>Woodblock</option>
+                            <option value="beep">Digital Beep</option>
+                            <option value="rimshot">Rimshot</option>
+                            <option value="cowbell">Cowbell</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="swing-slider">Swing Factor (<span id="swing-display">0</span>%)</label>
+                        <input type="range" id="swing-slider" min="0" max="75" value="0" step="1">
+                    </div>
+                </div>
+
+                <!-- Polyrhythm Laboratory Toggle -->
+                <div class="control-group poly-toggle-group">
+                    <div class="toggle-row">
+                        <label for="poly-enable">Enable Polyrhythm Layer</label>
+                        <input type="checkbox" id="poly-enable">
+                    </div>
+                    <div id="poly-controls" class="poly-controls disabled">
+                        <div class="poly-selects">
+                            <div>
+                                <label for="poly-beat-1">Ratio A</label>
+                                <select id="poly-beat-1" disabled>
+                                    <option value="2">2</option>
+                                    <option value="3" selected>3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </div>
+                            <div class="poly-vs">vs</div>
+                            <div>
+                                <label for="poly-beat-2">Ratio B</label>
+                                <select id="poly-beat-2" disabled>
+                                    <option value="2" selected>2</option>
+                                    <option value="3">3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transport Play Button -->
+                <div class="transport-row">
+                    <button id="btn-play" class="btn-play">
+                        <svg class="icon-play" viewBox="0 0 24 24" width="24" height="24">
+                            <path fill="currentColor" d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg class="icon-stop" viewBox="0 0 24 24" width="24" height="24" style="display:none;">
+                            <path fill="currentColor" d="M6 6h12v12H6z"/>
+                        </svg>
+                        <span id="play-text">START PRACTICE</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Right Visual & Stats Panel -->
+            <section class="panel visual-panel">
+                <!-- Canvas Visualizer -->
+                <div class="canvas-container">
+                    <canvas id="pulseCanvas" width="500" height="300"></canvas>
+                    <div class="beat-counter-overlay">
+                        <span id="current-beat-num">1</span>
+                    </div>
+                </div>
+
+                <!-- Session Stats & Timer -->
+                <div class="stats-box">
+                    <div class="stat-card">
+                        <span class="stat-label">Session Time</span>
+                        <span id="stat-time" class="stat-value">00:00</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Beats Rendered</span>
+                        <span id="stat-beats" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Current BPM</span>
+                        <span id="stat-bpm" class="stat-value">120</span>
+                    </div>
+                </div>
+
+                <!-- Rhythm Preset Library -->
+                <div class="presets-section">
+                    <h3>Practice Presets</h3>
+                    <div class="preset-buttons">
+                        <button class="btn-preset" data-bpm="72" data-sig="3/4" data-sub="1">Waltz (72 BPM)</button>
+                        <button class="btn-preset" data-bpm="95" data-sig="4/4" data-sub="2">Warm-up Eighths (95 BPM)</button>
+                        <button class="btn-preset" data-bpm="130" data-sig="4/4" data-sub="3">Triplet Groove (130 BPM)</button>
+                        <button class="btn-preset" data-bpm="110" data-sig="7/8" data-sub="1">Prog 7/8 Odd Meter (110 BPM)</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>AuraPulse &bull; Built with vanilla Web Audio API and HTML5 Canvas &bull; Client-Side Audio Studio</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
