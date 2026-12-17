@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraBrew: Specialty Coffee Brew Ratio & Extraction Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg>
+                </div>
+                <div>
+                    <h1>AuraBrew</h1>
+                    <p class="subtitle">Specialty Coffee Brew Ratio & Extraction Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-timer-modal" class="btn btn-outline" aria-label="Open Brew Timer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Brew Timer
+                </button>
+                <button id="btn-backup" class="btn btn-outline" aria-label="Backup Recipes">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Backup
+                </button>
+                <label for="import-file" class="btn btn-outline">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    Restore
+                </label>
+                <input type="file" id="import-file" accept=".json" style="display: none;">
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Left Column: Configuration & Inputs -->
+        <section class="panel config-panel">
+            <h2>Brew Parameters</h2>
+            
+            <div class="form-group">
+                <label for="brew-method">Brew Method</label>
+                <select id="brew-method">
+                    <option value="v60">Pour Over (V60) - 1:16</option>
+                    <option value="chemex">Chemex - 1:16.5</option>
+                    <option value="frenchpress">French Press - 1:15</option>
+                    <option value="aeropress">AeroPress - 1:12</option>
+                    <option value="espresso">Espresso - 1:2</option>
+                    <option value="custom">Custom Ratio</option>
+                </select>
+            </div>
+
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="input-mode">Calculate Based On</label>
+                    <select id="input-mode">
+                        <option value="coffee">Coffee Dose (g)</option>
+                        <option value="water">Water Weight (g)</option>
+                        <option value="cups">Target Cups (approx)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label id="primary-label" for="primary-input">Coffee Dose (g)</label>
+                    <input type="number" id="primary-input" value="20" min="1" max="1000" step="0.5">
+                </div>
+            </div>
+
+            <div class="form-group" id="ratio-group">
+                <label for="ratio-slider">Ratio (1 : <span id="ratio-val">16.0</span>)</label>
+                <input type="range" id="ratio-slider" min="2" max="30" step="0.5" value="16">
+            </div>
+
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="water-temp">Water Temp (°C)</label>
+                    <input type="number" id="water-temp" value="93" min="60" max="100" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="grind-size">Grind Profile</label>
+                    <select id="grind-size">
+                        <option value="extra-fine">Extra Fine (Turkish)</option>
+                        <option value="fine">Fine (Espresso)</option>
+                        <option value="medium-fine">Medium-Fine (Pour Over / V60)</option>
+                        <option value="medium">Medium (Drip / Chemex)</option>
+                        <option value="medium-coarse">Medium-Coarse (AeroPress / Siphon)</option>
+                        <option value="coarse">Coarse (French Press / Cold Brew)</option>
+                    </select>
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <h3>Extraction Analyzer (Optional)</h3>
+            <div class="input-grid">
+                <div class="form-group">
+                    <label for="brew-tds">Measured TDS (%)</label>
+                    <input type="number" id="brew-tds" value="1.35" min="0.1" max="5.0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label for="beverage-weight">Actual Beverage (g)</label>
+                    <input type="number" id="beverage-weight" value="320" min="0" max="3000" step="1">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="recipe-name">Recipe Title</label>
+                <input type="text" id="recipe-name" placeholder="e.g., Ethiopian Yirgacheffe V60">
+            </div>
+
+            <button id="btn-save-recipe" class="btn btn-primary full-width">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                Save Recipe to Library
+            </button>
+        </section>
+
+        <!-- Right Column: Results Dashboard -->
+        <section class="dashboard">
+            <div class="metrics-grid">
+                <div class="card metric-card">
+                    <span class="metric-label">Coffee Dose</span>
+                    <span class="metric-value" id="res-coffee">20.0 g</span>
+                    <span class="metric-sub" id="res-coffee-oz">0.71 oz</span>
+                </div>
+                <div class="card metric-card">
+                    <span class="metric-label">Water Required</span>
+                    <span class="metric-value" id="res-water">320 g</span>
+                    <span class="metric-sub" id="res-water-oz">11.28 fl oz</span>
+                </div>
+                <div class="card metric-card">
+                    <span class="metric-label">Extraction Yield (EY)</span>
+                    <span class="metric-value" id="res-ey">21.6 %</span>
+                    <span class="metric-status" id="res-ey-status">Optimal Extraction</span>
+                </div>
+                <div class="card metric-card">
+                    <span class="metric-label">Total Dissolved Solids</span>
+                    <span class="metric-value" id="res-tds">1.35 %</span>
+                    <span class="metric-status">Target: 1.2% - 1.45%</span>
+                </div>
+            </div>
+
+            <div class="card viz-card">
+                <div class="card-header">
+                    <h3>Brew Breakdown & Pour Schedule</h3>
+                    <span id="method-badge" class="badge">V60 Pour Over</span>
+                </div>
+                <div class="steps-container" id="steps-container">
+                    <!-- Dynamically populated pour steps -->
+                </div>
+            </div>
+
+            <div class="card recipes-card">
+                <div class="card-header">
+                    <h3>Saved Recipes</h3>
+                    <button id="btn-clear-recipes" class="btn btn-text btn-sm">Clear All</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="recipes-table">
+                        <thead>
+                            <tr>
+                                <th>Recipe Name</th>
+                                <th>Method</th>
+                                <th>Coffee</th>
+                                <th>Water</th>
+                                <th>Ratio</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recipes-tbody">
+                            <!-- Dynamic items -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="empty-recipes" class="empty-state">
+                    <p>No saved recipes yet. Configure your brew and click "Save Recipe to Library".</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Brew Timer Modal -->
+    <div id="timer-modal" class="modal" aria-hidden="true">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Interactive Brew Stopwatch</h2>
+                <button class="btn-close" id="btn-close-modal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="timer-display-area">
+                <div id="timer-clock" class="timer-clock">00:00</div>
+                <div id="timer-step-name" class="timer-step-name">Ready to Brew</div>
+            </div>
+            <div class="timer-progress-bar">
+                <div id="timer-progress-fill" class="timer-progress-fill"></div>
+            </div>
+            <div class="timer-controls">
+                <button id="timer-start" class="btn btn-primary">Start Timer</button>
+                <button id="timer-pause" class="btn btn-outline" disabled>Pause</button>
+                <button id="timer-reset" class="btn btn-outline">Reset</button>
+            </div>
+            <div class="timer-instructions">
+                <h4>Pour Guide Schedule</h4>
+                <ul id="timer-instructions-list">
+                    <!-- Populated via script -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <footer>
+        <p>AuraBrew Laboratory &bull; Local-First Specialty Coffee Suite &bull; Zero Network Requests</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
