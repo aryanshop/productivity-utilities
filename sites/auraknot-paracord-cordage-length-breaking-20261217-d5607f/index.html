@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraKnot: Paracord & Cordage Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <svg class="logo-icon" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M8 12h8"></path>
+                    <path d="M12 8v8"></path>
+                    <path d="m4.93 4.93 14.14 14.14"></path>
+                </svg>
+                <h1>AuraKnot</h1>
+            </div>
+            <p class="tagline">Precision Cordage Length & Breaking Strength Laboratory</p>
+        </div>
+        <div class="header-actions">
+            <button id="btn-presets" class="btn secondary">Load Preset</button>
+            <button id="btn-save-project" class="btn primary">Save Project</button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Control Panels -->
+        <section class="control-panels">
+            <!-- Card 1: Cord Specification -->
+            <div class="panel-card">
+                <h2>1. Cord Specification</h2>
+                <div class="form-group">
+                    <label for="cord-type">Cord Material & Type</label>
+                    <select id="cord-type">
+                        <option value="550" data-diameter="4" data-strength="249" data-weight="6.6" data-cost="0.05">550 Paracord (Type III - 4mm, 249kg)</option>
+                        <option value="275" data-diameter="2.8" data-strength="125" data-weight="3.5" data-cost="0.03">275 Tactical Cord (2.8mm, 125kg)</option>
+                        <option value="micro" data-diameter="1.2" data-strength="46" data-weight="0.8" data-cost="0.01">Micro Cord (1.2mm, 46kg)</option>
+                        <option value="nylon1/4" data-diameter="6.35" data-strength="850" data-weight="24.0" data-cost="0.15">1/4" Nylon Twisted Rope (6.4mm, 850kg)</option>
+                        <option value="manila3/8" data-diameter="9.5" data-strength="540" data-weight="42.0" data-cost="0.22">3/8" Manila Natural Fiber (9.5mm, 540kg)</option>
+                        <option value="dyneema" data-diameter="2.0" data-strength="450" data-weight="2.1" data-cost="0.35">Dyneema / UHMWPE 2mm (450kg)</option>
+                        <option value="custom">Custom Cord Specs...</option>
+                    </select>
+                </div>
+
+                <div id="custom-specs-group" class="custom-specs hidden">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="custom-diam">Diameter (mm)</label>
+                            <input type="number" id="custom-diam" value="4" step="0.1" min="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-strength">Breaking Load (kg)</label>
+                            <input type="number" id="custom-strength" value="249" step="1" min="1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="custom-weight">Weight (g/m)</label>
+                            <input type="number" id="custom-weight" value="6.6" step="0.1" min="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="custom-cost">Cost per Meter ($)</label>
+                            <input type="number" id="custom-cost" value="0.05" step="0.01" min="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="target-length">Finished Length (cm)</label>
+                        <input type="number" id="target-length" value="20" min="1" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="strand-count">Strand / Core Count</label>
+                        <input type="number" id="strand-count" value="2" min="1" max="32" step="1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Knot & Weave Architecture -->
+            <div class="panel-card">
+                <h2>2. Knot & Weave Architecture</h2>
+                <div class="form-group">
+                    <label for="weave-style">Weave / Project Style</label>
+                    <select id="weave-style">
+                        <option value="cobra" data-factor="6.0">Cobra / Solomon Bar (Factor: 6x)</option>
+                        <option value="snake" data-factor="4.5">Snake Knot (Factor: 4.5x)</option>
+                        <option value="trilobite" data-factor="8.5">Trilobite / Pioneer (Factor: 8.5x)</option>
+                        <option value="monkeyfist" data-factor="12.0">Monkey Fist (Factor: 12x)</option>
+                        <option value="lanyard" data-factor="1.5">Simple Lanyard / Straight (Factor: 1.5x)</option>
+                        <option value="custom">Custom Multiplier...</option>
+                    </select>
+                </div>
+
+                <div id="custom-factor-group" class="form-group hidden">
+                    <label for="custom-factor">Length Multiplier Ratio</label>
+                    <input type="number" id="custom-factor" value="6.0" step="0.1" min="1">
+                </div>
+
+                <div class="form-group">
+                    <label for="terminal-knot">Primary Terminal Knot (Efficiency)</label>
+                    <select id="terminal-knot">
+                        <option value="0.75" data-name="Bowline Knot">Bowline Knot (~75% Strength)</option>
+                        <option value="0.80" data-name="Figure-8 Loop">Figure-8 Loop (~80% Strength)</option>
+                        <option value="0.60" data-name="Square Knot / Join">Square Knot (~60% Strength)</option>
+                        <option value="0.55" data-name="Overhand Knot">Overhand Knot (~55% Strength)</option>
+                        <option value="0.85" data-name="Splice / Eye Splice">Eye Splice / Whipping (~85% Strength)</option>
+                        <option value="1.00" data-name="No Knot / Direct Pull">No Knot / Straight Line (100%)</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="fudge-factor">Working End Buffer (cm)</label>
+                        <input type="number" id="fudge-factor" value="10" min="0" step="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="safety-factor">Safety Margin (WLL)</label>
+                        <select id="safety-factor">
+                            <option value="3">3:1 (General Utility)</option>
+                            <option value="5" selected>5:1 (Standard Rigging / Safety)</option>
+                            <option value="7">7:1 (Critical Load / Overhead)</option>
+                            <option value="10">10:1 (Heavy Liftoff / Extreme)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results & Simulation Dashboard -->
+        <section class="results-dashboard">
+            <!-- Summary Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-box">
+                    <span class="metric-label">Total Uncut Cord Required</span>
+                    <span id="res-total-length" class="metric-value">--</span>
+                    <span id="res-total-length-ft" class="metric-sub">-- ft</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Working Load Limit (WLL)</span>
+                    <span id="res-wll" class="metric-value">--</span>
+                    <span id="res-wll-lbs" class="metric-sub">-- lbs</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Estimated Project Weight</span>
+                    <span id="res-weight" class="metric-value">--</span>
+                    <span id="res-weight-oz" class="metric-sub">-- oz</span>
+                </div>
+                <div class="metric-box">
+                    <span class="metric-label">Estimated Material Cost</span>
+                    <span id="res-cost" class="metric-value">--</span>
+                    <span id="res-cost-sub" class="metric-sub">USD</span>
+                </div>
+            </div>
+
+            <!-- Visualization Canvas & Breakdown -->
+            <div class="viz-container">
+                <div class="viz-header">
+                    <h3>Cordage Cut & Architecture Breakdown</h3>
+                    <div class="viz-legend">
+                        <span class="legend-item"><span class="dot weave"></span>Weave / Body</span>
+                        <span class="legend-item"><span class="dot core"></span>Core Strands</span>
+                        <span class="legend-item"><span class="dot buffer"></span>Working Ends</span>
+                    </div>
+                </div>
+                <canvas id="cordCanvas" width="800" height="160"></canvas>
+                <div class="canvas-stats">
+                    <span id="stat-weave-len">Weave Length: 0 cm</span>
+                    <span id="stat-core-len">Core Length: 0 cm</span>
+                    <span id="stat-buffer-len">Buffer Allowance: 0 cm</span>
+                </div>
+            </div>
+
+            <!-- Detailed Breakdown Table / Specs -->
+            <div class="details-card">
+                <h3>Engineering & Safety Report</h3>
+                <div class="report-grid">
+                    <div class="report-item">
+                        <span class="rep-label">Nominal Breaking Strength:</span>
+                        <span id="rep-nominal" class="rep-val">--</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="rep-label">Effective Strength (with Knot):</span>
+                        <span id="rep-effective" class="rep-val">--</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="rep-label">Knot Efficiency Factor:</span>
+                        <span id="rep-efficiency" class="rep-val">--</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="rep-label">Cord Diameter & Volume:</span>
+                        <span id="rep-volume" class="rep-val">--</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Saved Projects Drawer / List -->
+        <section class="saved-projects-section">
+            <div class="saved-header">
+                <h3>Saved Projects & Recipes</h3>
+                <div class="saved-actions">
+                    <button id="btn-export" class="btn secondary sm">Export JSON</button>
+                    <label for="import-file" class="btn secondary sm upload-btn">Import JSON</label>
+                    <input type="file" id="import-file" accept=".json" class="hidden">
+                </div>
+            </div>
+            <div id="projects-list" class="projects-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Preset Modal -->
+    <div id="presetModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Select a Cordage Project Preset</h3>
+                <button id="close-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="preset-grid">
+                <div class="preset-item" data-preset="surv-bracelet">
+                    <h4>Survival Cobra Bracelet</h4>
+                    <p>550 Paracord, 20cm finished length, 2 core strands, Cobra weave, Bowline terminal.</p>
+                </div>
+                <div class="preset-item" data-preset="monkey-fist">
+                    <h4>Monkey Fist Keychain</h4>
+                    <p>275 Tactical Cord, 4cm core ball, 12x multiplier, high finish buffer.</p>
+                </div>
+                <div class="preset-item" data-preset="rigging-line">
+                    <h4>Anchor / Ridge Line</h4>
+                    <p>1/4" Nylon Rope, 500cm length, Figure-8 loop, 7:1 heavy safety margin.</p>
+                </div>
+                <div class="preset-item" data-preset="trilobite-strap">
+                    <h4>Heavy Duty Camera Strap</h4>
+                    <p>550 Paracord, 90cm length, Trilobite weave, Eye splice.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>AuraKnot Laboratory &bull; Local-first client-side calculation utility with zero external telemetry.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
