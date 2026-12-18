@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraChord: Harmonic Pentatonic & Chakra Soundscape Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18V5l12-2v13"/>
+                        <circle cx="6" cy="18" r="3"/>
+                        <circle cx="18" cy="16" r="3"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>AuraChord</h1>
+                    <p class="subtitle">Harmonic Frequency & Binaural Soundscape Laboratory</p>
+                </div>
+            </div>
+            <div class="global-controls">
+                <button id="master-power-btn" class="btn btn-primary">
+                    <span class="power-indicator"></span>
+                    <span id="power-text">Initialize Audio</span>
+                </button>
+                <button id="reset-defaults-btn" class="btn btn-secondary" title="Reset Defaults">Reset</button>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Frequency & Tuning Config -->
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Fundamental & Solfeggio Base</h2>
+                    <span class="badge">Oscillator I</span>
+                </div>
+                <div class="panel-body">
+                    <div class="form-group">
+                        <label for="preset-select">Quick Preset Harmonics</label>
+                        <select id="preset-select" class="form-control">
+                            <option value="432">432 Hz - Verdi's A (Natural Harmony)</option>
+                            <option value="528">528 Hz - Transformation & DNA Repair (Solar Plexus)</option>
+                            <option value="396">396 Hz - Liberating Guilt & Fear (Root Chakra)</option>
+                            <option value="417">417 Hz - Undoing Situations & Facilitating Change (Sacral)</option>
+                            <option value="639">639 Hz - Connecting & Relationships (Heart Chakra)</option>
+                            <option value="741">741 Hz - Awakening Intuition (Throat Chakra)</option>
+                            <option value="852">852 Hz - Spiritual Order (Third Eye)</option>
+                            <option value="963">963 Hz - Crown Chakra & Divine Consciousness</option>
+                            <option value="custom">Custom Frequency</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group flex-grow">
+                            <label for="base-freq">Base Frequency (Hz)</label>
+                            <input type="number" id="base-freq" class="form-control" value="432" min="30" max="1500" step="0.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="base-waveform">Waveform</label>
+                            <select id="base-waveform" class="form-control">
+                                <option value="sine" selected>Sine</option>
+                                <option value="triangle">Triangle</option>
+                                <option value="sawtooth">Sawtooth</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="range-header">
+                            <label for="base-volume">Base Volume</label>
+                            <span id="base-volume-val">70%</span>
+                        </div>
+                        <input type="range" id="base-volume" min="0" max="1" step="0.01" value="0.7">
+                    </div>
+
+                    <hr class="divider">
+
+                    <div class="section-subhead">
+                        <h3>Binaural Entrainment Beats</h3>
+                        <label class="switch">
+                            <input type="checkbox" id="binaural-toggle" checked>
+                            <span class="slider-round"></span>
+                        </label>
+                    </div>
+
+                    <div id="binaural-controls">
+                        <div class="form-group">
+                            <label for="brainwave-preset">Target Brainwave State</label>
+                            <select id="brainwave-preset" class="form-control">
+                                <option value="2">Delta (2 Hz - Deep Sleep & Healing)</option>
+                                <option value="6" selected>Theta (6 Hz - Meditation & Deep Relaxation)</option>
+                                <option value="10">Alpha (10 Hz - Calm Focus & Learning)</option>
+                                <option value="18">Beta (18 Hz - Active Concentration & Alertness)</option>
+                                <option value="custom">Custom Offset</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <div class="range-header">
+                                <label for="binaural-offset">Offset Frequency Difference (Hz)</label>
+                                <span id="binaural-offset-val">6.0 Hz</span>
+                            </div>
+                            <input type="range" id="binaural-offset" min="0.5" max="30" step="0.5" value="6">
+                        </div>
+                        <div class="form-group">
+                            <div class="range-header">
+                                <label for="binaural-volume">Binaural Volume</label>
+                                <span id="binaural-volume-val">50%</span>
+                            </div>
+                            <input type="range" id="binaural-volume" min="0" max="1" step="0.01" value="0.5">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Harmonics, Ambient Noise & Session Timer -->
+            <div class="right-column">
+                <!-- Harmonics & Overtones Panel -->
+                <section class="panel">
+                    <div class="panel-header">
+                        <h2>Harmonic Overtones & Chords</h2>
+                        <label class="switch">
+                            <input type="checkbox" id="harmonics-toggle" checked>
+                            <span class="slider-round"></span>
+                        </label>
+                    </div>
+                    <div class="panel-body">
+                        <p class="hint-text">Layer harmonic intervals above the base frequency to create rich chords and resonant drone textures.</p>
+                        <div class="harmonics-grid">
+                            <div class="harmonic-card active" data-interval="1.5">
+                                <div class="h-title">Perfect Fifth (3:2)</div>
+                                <div class="h-freq" id="h-freq-1">648 Hz</div>
+                                <input type="range" class="h-vol" min="0" max="1" step="0.05" value="0.4">
+                            </div>
+                            <div class="harmonic-card active" data-interval="1.25">
+                                <div class="h-title">Major Third (5:4)</div>
+                                <div class="h-freq" id="h-freq-2">540 Hz</div>
+                                <input type="range" class="h-vol" min="0" max="1" step="0.05" value="0.3">
+                            </div>
+                            <div class="harmonic-card" data-interval="2">
+                                <div class="h-title">Octave (2:1)</div>
+                                <div class="h-freq" id="h-freq-3">864 Hz</div>
+                                <input type="range" class="h-vol" min="0" max="1" step="0.05" value="0.2">
+                            </div>
+                            <div class="harmonic-card" data-interval="1.333">
+                                <div class="h-title">Fourth (4:3)</div>
+                                <div class="h-freq" id="h-freq-4">576 Hz</div>
+                                <input type="range" class="h-vol" min="0" max="1" step="0.05" value="0.2">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Ambient Noise & Focus Timer -->
+                <div class="split-panel-row">
+                    <section class="panel">
+                        <div class="panel-header">
+                            <h2>Ambient Sound Texture</h2>
+                            <label class="switch">
+                                <input type="checkbox" id="noise-toggle">
+                                <span class="slider-round"></span>
+                            </label>
+                        </div>
+                        <div class="panel-body">
+                            <div class="form-group">
+                                <label for="noise-type">Noise Profile</label>
+                                <select id="noise-type" class="form-control">
+                                    <option value="pink" selected>Pink Noise (Balanced 1/f)</option>
+                                    <option value="brown">Brown / Red Noise (Deep Rumble)</option>
+                                    <option value="white">White Noise (Full Spectrum)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <div class="range-header">
+                                    <label for="noise-volume">Ambient Texture Volume</label>
+                                    <span id="noise-volume-val">25%</span>
+                                </div>
+                                <input type="range" id="noise-volume" min="0" max="1" step="0.01" value="0.25">
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="panel">
+                        <div class="panel-header">
+                            <h2>Session Focus Timer</h2>
+                            <span class="badge" id="timer-status">Idle</span>
+                        </div>
+                        <div class="panel-body timer-body">
+                            <div class="timer-display" id="timer-display">25:00</div>
+                            <div class="timer-actions">
+                                <select id="timer-duration" class="form-control">
+                                    <option value="5">5 Min Quick Reset</option>
+                                    <option value="15">15 Min Refresh</option>
+                                    <option value="25" selected>25 Min Pomodoro</option>
+                                    <option value="45">45 Min Deep Focus</option>
+                                    <option value="60">60 Min Immersive Flow</option>
+                                </select>
+                                <button id="timer-start-btn" class="btn btn-secondary">Start Timer</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <!-- Visualizer Bar -->
+        <section class="visualizer-section">
+            <div class="viz-header">
+                <span>Real-Time Frequency Visualizer</span>
+                <span id="status-badge" class="status-pill offline">Audio Inactive</span>
+            </div>
+            <canvas id="oscilloscope" width="1000" height="120"></canvas>
+        </section>
+
+        <footer class="app-footer">
+            <p>AuraChord Laboratory &bull; Client-Side Web Audio Synthesizer &bull; No external assets or cookies required.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
