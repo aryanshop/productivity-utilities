@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraThrift: Sustainable Fashion Cost-Per-Wear & Wardrobe Audit Lab</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="logo-icon">🧥</span>
+                <h1>AuraThrift</h1>
+                <span class="badge">Wardrobe Lab</span>
+            </div>
+            <p class="tagline">Audit your closet, calculate true cost-per-wear, and measure your sustainable fashion impact.</p>
+            <div class="header-actions">
+                <button id="btn-export-json" class="btn btn-secondary">Export JSON</button>
+                <label for="import-file-input" class="btn btn-secondary file-upload-label">Import JSON</label>
+                <input type="file" id="import-file-input" accept=".json" style="display: none;">
+                <button id="btn-reset-data" class="btn btn-danger">Reset Demo Data</button>
+            </div>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="dashboard">Dashboard & Metrics</button>
+            <button class="tab-btn" data-tab="inventory">Wardrobe Inventory</button>
+            <button class="tab-btn" data-tab="calculator">Cost-Per-Wear Simulator</button>
+            <button class="tab-btn" data-tab="capsule">Capsule Planner</button>
+        </nav>
+
+        <main class="main-content">
+            <!-- TAB 1: DASHBOARD -->
+            <section id="tab-dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Wardrobe Value</span>
+                        <span class="stat-value" id="stat-total-value">$0.00</span>
+                        <span class="stat-sub" id="stat-item-count">0 items tracked</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Avg Cost-Per-Wear</span>
+                        <span class="stat-value" id="stat-avg-cpw">$0.00</span>
+                        <span class="stat-sub">Across all active items</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Water Saved vs Fast Fashion</span>
+                        <span class="stat-value accent-water" id="stat-water-saved">0 gal</span>
+                        <span class="stat-sub">Estimated textile conservation</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">CO2 Prevented</span>
+                        <span class="stat-value accent-carbon" id="stat-co2-saved">0 kg</span>
+                        <span class="stat-sub">Emissions avoided</span>
+                    </div>
+                </div>
+
+                <div class="dashboard-split">
+                    <div class="panel chart-panel">
+                        <h2>Wardrobe Valuation by Category</h2>
+                        <div class="canvas-container">
+                            <canvas id="category-canvas" width="400" height="250"></canvas>
+                        </div>
+                    </div>
+                    <div class="panel insights-panel">
+                        <h2>Sustainability Insights</h2>
+                        <div id="insights-list" class="insights-list">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: INVENTORY -->
+            <section id="tab-inventory" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Garment Inventory</h2>
+                        <div class="inventory-controls">
+                            <input type="text" id="search-input" placeholder="Search garments..." class="form-control">
+                            <select id="filter-category" class="form-control">
+                                <option value="all">All Categories</option>
+                                <option value="Outerwear">Outerwear</option>
+                                <option value="Tops">Tops</option>
+                                <option value="Bottoms">Bottoms</option>
+                                <option value="Footwear">Footwear</option>
+                                <option value="Accessories">Accessories</option>
+                            </select>
+                            <button id="btn-open-modal" class="btn btn-primary">+ Add Garment</button>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="inventory-table" id="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Wears / Wk</th>
+                                    <th>Total Wears</th>
+                                    <th>Cost / Wear</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-tbody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: CALCULATOR / SIMULATOR -->
+            <section id="tab-calculator" class="tab-content">
+                <div class="calc-grid">
+                    <div class="panel">
+                        <h2>Garment Cost-Per-Wear Simulator</h2>
+                        <p class="panel-desc">Test how frequency of use dramatically reduces the true per-wear cost of quality clothing.</p>
+                        <div class="form-group">
+                            <label for="sim-price">Purchase Price ($)</label>
+                            <input type="number" id="sim-price" value="180" min="1" max="10000" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="sim-frequency">Wears per Week</label>
+                            <input type="range" id="sim-frequency" min="0.5" max="7" step="0.5" value="2" class="form-range">
+                            <span class="range-value" id="sim-freq-val">2 times / week</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="sim-years">Target Lifespan (Years)</label>
+                            <input type="range" id="sim-years" min="1" max="15" step="1" value="3" class="form-range">
+                            <span class="range-value" id="sim-years-val">3 years</span>
+                        </div>
+                        <div class="sim-results-box">
+                            <div class="sim-result-item">
+                                <span class="sim-lbl">Total Expected Wears:</span>
+                                <span class="sim-val" id="sim-res-wears">312</span>
+                            </div>
+                            <div class="sim-result-item highlight">
+                                <span class="sim-lbl">Calculated Cost-Per-Wear:</span>
+                                <span class="sim-val" id="sim-res-cpw">$0.58</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h2>Fast Fashion vs. Sustainable Investment</h2>
+                        <p class="panel-desc">Comparison of a $30 fast fashion item worn 5 times before disposal vs. a $150 durable garment worn 150 times.</p>
+                        <div class="comparison-cards">
+                            <div class="comp-card">
+                                <h3>Fast Fashion Alternative</h3>
+                                <p>Price: $30 | Lifespan: 2 mos</p>
+                                <p class="comp-cpw bad">Cost Per Wear: <strong>$6.00</strong></p>
+                                <p class="comp-eco bad">High landfill turnover & microplastics</p>
+                            </div>
+                            <div class="comp-card">
+                                <h3>Sustainable Choice</h3>
+                                <p>Price: $150 | Lifespan: 3 yrs</p>
+                                <p class="comp-cpw good">Cost Per Wear: <strong>$0.50</strong></p>
+                                <p class="comp-eco good">Low carbon footprint, biodegradable</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: CAPSULE PLANNER -->
+            <section id="tab-capsule" class="tab-content">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h2>Capsule Wardrobe Builder</h2>
+                        <p class="panel-desc">Curate a lean, highly versatile seasonal capsule of 30-40 items.</p>
+                    </div>
+                    <div class="capsule-builder-controls">
+                        <div class="form-group">
+                            <label for="capsule-target-limit">Target Capsule Size (Items)</label>
+                            <input type="number" id="capsule-target-limit" value="33" min="10" max="100" class="form-control" style="max-width: 150px;">
+                        </div>
+                        <div class="capsule-status-banner" id="capsule-status-banner">
+                            Current Capsule Items: <strong id="capsule-count-display">0</strong> / <span id="capsule-limit-display">33</span>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th>Include in Capsule</th>
+                                    <th>Item Name</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Cost / Wear</th>
+                                </tr>
+                            </thead>
+                            <tbody id="capsule-tbody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL FOR ADDING/EDITING GARMENT -->
+    <div id="garment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Garment</h3>
+                <button id="btn-close-modal" class="btn-close">&times;</button>
+            </div>
+            <form id="garment-form">
+                <input type="hidden" id="garment-id">
+                <div class="form-group">
+                    <label for="input-name">Garment Name & Brand</label>
+                    <input type="text" id="input-name" required placeholder="e.g., Organic Cotton Trench Coat" class="form-control">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="input-category">Category</label>
+                        <select id="input-category" class="form-control">
+                            <option value="Outerwear">Outerwear</option>
+                            <option value="Tops">Tops</option>
+                            <option value="Bottoms">Bottoms</option>
+                            <option value="Footwear">Footwear</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="input-price">Purchase Price ($)</label>
+                        <input type="number" id="input-price" step="0.01" min="0" required value="50" class="form-control">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="input-wears-week">Estimated Wears / Week</label>
+                        <input type="number" id="input-wears-week" step="0.5" min="0" max="7" required value="2" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label for="input-months-owned">Months Owned</label>
+                        <input type="number" id="input-months-owned" min="0" required value="12" class="form-control">
+                    </div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="input-capsule" checked>
+                        Include in Active Capsule Wardrobe
+                    </label>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-modal" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Garment</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
