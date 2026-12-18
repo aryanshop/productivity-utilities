@@ -1,0 +1,191 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraVelo: Bicycle Gear Ratio & Cadence Mechanics Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-badge">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6.5H19L21 11H17L15 6.5Z"/><path d="M12 17.5V11L15 6.5"/><path d="M9 17.5L11.5 13.5H15"/><path d="M5.5 17.5L9 11H12"/></svg>
+        <span>AuraVelo Lab</span>
+      </div>
+      <h1>Bicycle Drivetrain & Gear Mechanics</h1>
+      <p class="subtitle">Compute gear inches, development, speed gradients, and cadence profiles for any setup.</p>
+    </div>
+    <div class="header-actions">
+      <button id="btn-reset" class="btn secondary">Reset Defaults</button>
+      <button id="btn-export" class="btn primary">Export JSON</button>
+    </div>
+  </header>
+
+  <main class="app-grid">
+    <!-- Configuration Panel -->
+    <section class="card config-panel">
+      <h2>Drivetrain Parameters</h2>
+      
+      <div class="form-group">
+        <label for="select-wheel">Wheel / Tire Size</label>
+        <select id="select-wheel">
+          <option value="2105">700c x 25mm (ISO 622 - 2105mm)</option>
+          <option value="2136" selected>700c x 28mm (ISO 622 - 2136mm)</option>
+          <option value="2200">700c x 38mm (ISO 622 - 2200mm)</option>
+          <option value="2070">26" x 1.5" (ISO 559 - 2070mm)</option>
+          <option value="2110">27.5" x 2.1" (ISO 584 - 2110mm)</option>
+          <option value="2280">29" x 2.25" (ISO 622 - 2280mm)</option>
+          <option value="1490">20" BMX (ISO 406 - 1490mm)</option>
+          <option value="custom">Custom Circumference (mm)</option>
+        </select>
+      </div>
+
+      <div class="form-group custom-wheel-group" id="custom-wheel-wrap" style="display:none;">
+        <label for="input-custom-circ">Custom Circumference (mm)</label>
+        <input type="number" id="input-custom-circ" value="2136" min="500" max="3000" step="1">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="input-chainrings">Chainring Teeth (comma separated)</label>
+          <input type="text" id="input-chainrings" value="50, 34" placeholder="e.g. 50, 34">
+        </div>
+        <div class="form-group">
+          <label for="input-crank">Crankarm Length (mm)</label>
+          <input type="number" id="input-crank" value="172.5" min="120" max="200" step="2.5">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-cassette">Cassette Cogs (comma separated, ascending or descending)</label>
+        <input type="text" id="input-cassette" value="11, 12, 13, 14, 16, 18, 21, 24, 28, 32, 36" placeholder="e.g. 11,13,15,17,19,21,24,28,32">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="input-cadence">Target Cadence (RPM)</label>
+          <input type="number" id="input-cadence" value="90" min="40" max="150" step="1">
+        </div>
+        <div class="form-group">
+          <label for="select-units">Speed Units</label>
+          <select id="select-units">
+            <option value="kmh" selected>Kilometers per Hour (km/h)</option>
+            <option value="mph">Miles per Hour (mph)</option>
+            <option value="ms">Meters per Second (m/s)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="input-notes">Setup Title / Notes</label>
+        <input type="text" id="input-notes" value="Endurance Road Setup (Compact 50/34 x 11-36)">
+      </div>
+    </section>
+
+    <!-- Summary & Visuals Panel -->
+    <section class="card summary-panel">
+      <h2>Drivetrain Metrics & Summary</h2>
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <span class="metric-label">Lowest Gear Ratio</span>
+          <span class="metric-value" id="val-low-ratio">0.94</span>
+          <span class="metric-sub" id="val-low-inches">20.4 in / 1.63m dev</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Highest Gear Ratio</span>
+          <span class="metric-value" id="val-high-ratio">4.55</span>
+          <span class="metric-sub" id="val-high-inches">98.6 in / 7.91m dev</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Gear Range</span>
+          <span class="metric-value" id="val-gear-range">482%</span>
+          <span class="metric-sub">Total Span</span>
+        </div>
+        <div class="metric-box">
+          <span class="metric-label">Speed @ Target Cadence</span>
+          <span class="metric-value" id="val-target-speed">38.4</span>
+          <span class="metric-sub" id="val-speed-unit">km/h (Top Gear @ 90rpm)</span>
+        </div>
+      </div>
+
+      <div class="canvas-container">
+        <div class="canvas-header">
+          <h3>Gear Inches & Progression Visualizer</h3>
+          <div class="canvas-legend">
+            <span class="legend-item"><span class="dot ring-large"></span> Outer Ring</span>
+            <span class="legend-item"><span class="dot ring-small"></span> Inner Ring</span>
+          </div>
+        </div>
+        <canvas id="gearCanvas" width="700" height="280"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detailed Tables Section -->
+  <section class="card table-section">
+    <div class="section-header">
+      <h2>Comprehensive Gear Matrix & Speed Profile</h2>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="matrix-inches">Gear Inches</button>
+        <button class="tab-btn" data-tab="matrix-development">Development (m)</button>
+        <button class="tab-btn" data-tab="matrix-speed">Speed at Target RPM</button>
+      </div>
+    </div>
+
+    <div class="table-responsive" id="tab-matrix-inches">
+      <table id="table-gear-inches">
+        <thead>
+          <tr>
+            <th>Chainring / Cog</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Dynamically populated -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-responsive" id="tab-matrix-development" style="display:none;">
+      <table id="table-development">
+        <thead>
+          <tr>
+            <th>Chainring / Cog</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Dynamically populated -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-responsive" id="tab-matrix-speed" style="display:none;">
+      <table id="table-speed">
+        <thead>
+          <tr>
+            <th>Chainring / Cog</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Dynamically populated -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Gear Jump & Chainline Analysis -->
+  <section class="card analysis-section">
+    <h2>Gear Step Jump Analysis (% Delta Between Consecutive Cogs)</h2>
+    <p class="section-desc">Smooth gear steps prevent cadence shock when shifting. Optimal jumps are between 7% and 15%.</p>
+    <div id="jump-analysis-container" class="jump-container">
+      <!-- Populated via JS -->
+    </div>
+  </section>
+
+  <footer>
+    <p>AuraVelo Laboratory &bull; Local-First Bicycle Mechanics Workbench &bull; No Data Transmitted</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
