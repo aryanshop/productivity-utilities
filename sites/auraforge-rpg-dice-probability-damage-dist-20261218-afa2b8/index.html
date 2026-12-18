@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraForge: RPG Dice Probability & Damage Distribution Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo-icon">⚄</div>
+                <div>
+                    <h1>AuraForge</h1>
+                    <p class="subtitle">Tabletop Dice Probability & Damage Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-quick-presets" class="btn btn-secondary">Load Preset</button>
+                <button id="btn-export-json" class="btn btn-secondary">Export Preset</button>
+                <button id="btn-run-sim" class="btn btn-primary">▶ Run Simulation</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Left Control Panel -->
+        <section class="control-panel">
+            <div class="panel-card">
+                <h2>Dice Expression Builder</h2>
+                <div class="form-group">
+                    <label for="dice-expr">Dice Formula (e.g., 2d6+3, 1d20+5, 4d6kh3)</label>
+                    <div class="input-row">
+                        <input type="text" id="dice-expr" value="2d6 + 4" placeholder="e.g. 1d20+5, 3d8+2">
+                        <button id="btn-parse-expr" class="btn btn-accent">Apply</button>
+                    </div>
+                    <div class="helper-text">Supports standard notation, modifiers (+/-), advantage (adv), disadvantage (dis), keep highest (khN), reroll 1s (r1).</div>
+                </div>
+
+                <div class="quick-dice-bar">
+                    <button class="quick-die" data-dice="1d20">1d20</button>
+                    <button class="quick-die" data-dice="2d6">2d6</button>
+                    <button class="quick-die" data-dice="4d6kh3">4d6kh3</button>
+                    <button class="quick-die" data-dice="8d6">8d6</button>
+                    <button class="quick-die" data-dice="1d100">1d100</button>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2>Simulation & Target Parameters</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="target-dc">Target DC / Armor Class (AC)</label>
+                        <input type="number" id="target-dc" value="15" min="1" max="100">
+                    </div>
+                    <div class="form-group">
+                        <label for="sim-iterations">Simulation Iterations</label>
+                        <select id="sim-iterations">
+                            <option value="1000">1,000 (Fast)</option>
+                            <option value="10000" selected>10,000 (Balanced)</option>
+                            <option value="50000">50,000 (High Precision)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="crit-mode">Critical Hit Rule</label>
+                        <select id="crit-mode">
+                            <option value="natural20">Natural 20 (Double Dice)</option>
+                            <option value="maxplus">Natural 20 (Max + Roll)</option>
+                            <option value="none">None / Standard</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="crit-multiplier">Crit Multiplier</label>
+                        <input type="number" id="crit-multiplier" value="2" min="1" max="5">
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2>Saved Workspace Presets</h2>
+                <div class="preset-list" id="preset-list">
+                    <!-- Dynamically populated presets -->
+                </div>
+                <div class="input-row" style="margin-top: 12px;">
+                    <input type="text" id="new-preset-name" placeholder="Preset Name (e.g. Fireball Level 3)">
+                    <button id="btn-save-preset" class="btn btn-secondary">Save</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Visualizer & Results Panel -->
+        <section class="results-panel">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-label">Success Probability</span>
+                    <span class="stat-value" id="stat-success-rate">--%</span>
+                    <span class="stat-sub" id="stat-target-label">vs AC 15</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Average Roll / Damage</span>
+                    <span class="stat-value" id="stat-mean">--</span>
+                    <span class="stat-sub" id="stat-range">Min: -- | Max: --</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Median Roll (50th %)</span>
+                    <span class="stat-value" id="stat-median">--</span>
+                    <span class="stat-sub" id="stat-iqr">IQR: --</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Crit Success Rate</span>
+                    <span class="stat-value" id="stat-crit-rate">--%</span>
+                    <span class="stat-sub" id="stat-crit-mean">Avg Crit: --</span>
+                </div>
+            </div>
+
+            <div class="panel-card chart-card">
+                <div class="chart-header">
+                    <h3>Probability Distribution Curve</h3>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="legend-dot success"></span> Success Zone</span>
+                        <span class="legend-item"><span class="legend-dot fail"></span> Failure Zone</span>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="dist-canvas"></canvas>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3>Roll Value Frequency Table</h3>
+                <div class="table-container">
+                    <table id="freq-table">
+                        <thead>
+                            <tr>
+                                <th>Roll Total</th>
+                                <th>Exact Count</th>
+                                <th>Probability (%)</th>
+                                <th>Cumulative (%)</th>
+                                <th>Visual Distribution</th>
+                            </tr>
+                        </thead>
+                        <tbody id="freq-tbody">
+                            <tr><td colspan="5" class="text-center">Run simulation to generate probability data.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Preset Modal / Dialog -->
+    <div class="modal-backdrop" id="preset-modal">
+        <div class="modal">
+            <h3>Load Built-in TTRPG Preset</h3>
+            <div class="preset-grid" id="modal-preset-grid">
+                <!-- Populated via JS -->
+            </div>
+            <div class="modal-footer">
+                <button id="btn-close-modal" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="app-footer">
+        <p>AuraForge TTRPG Probability Workbench &bull; Client-Side Monte Carlo & Combinatorial Engine</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
