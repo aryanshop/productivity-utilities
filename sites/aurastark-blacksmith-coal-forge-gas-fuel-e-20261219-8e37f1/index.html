@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraStark: Blacksmith Coal & Forge Gas Fuel Estimation Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="brand">
+                <span class="logo-icon">⚒</span>
+                <h1>AuraStark</h1>
+            </div>
+            <p class="tagline">Blacksmith Coal &amp; Forge Gas Fuel Estimation Laboratory</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <section class="control-panel">
+            <h2>Forge Configuration</h2>
+            
+            <div class="form-group">
+                <label for="forgeType">Forge Type</label>
+                <select id="forgeType">
+                    <option value="coal">Coal / Coke (Traditional Hearth)</option>
+                    <option value="propane">Gas / Propane (Atmospheric Venturi)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="stockMetal">Metal Type</label>
+                <select id="stockMetal">
+                    <option value="mild">Mild Steel (1018 / A36)</option>
+                    <option value="highcarbon">High Carbon Steel (1095 / 1084)</option>
+                    <option value="alloy">Alloy / Tool Steel (O1 / 5160)</option>
+                    <option value="damascus">Damascus Billet (Multi-layer)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="heatTarget">Target Heat &amp; Color</label>
+                <select id="heatTarget">
+                    <option value="red">Cherry Red (approx. 1275°F / 690°C)</option>
+                    <option value="orange" selected>Bright Orange (approx. 1725°F / 940°C)</option>
+                    <option value="yellow">Lemon Yellow (approx. 2000°F / 1090°C)</option>
+                    <option value="welding">Welding Heat (approx. 2350°F / 1285°C)</option>
+                </select>
+            </div>
+
+            <fieldset class="dimensions-box">
+                <legend>Stock Dimensions</legend>
+                <div class="input-row">
+                    <div class="form-group">
+                        <label for="stockThickness">Thickness (in)</label>
+                        <input type="number" id="stockThickness" value="0.5" step="0.0625" min="0.0625" max="4">
+                    </div>
+                    <div class="form-group">
+                        <label for="stockWidth">Width (in)</label>
+                        <input type="number" id="stockWidth" value="1.5" step="0.125" min="0.125" max="6">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="stockLength">Length in Fire / Heat Zone (in)</label>
+                    <input type="number" id="stockLength" value="6" step="0.5" min="1" max="24">
+                </div>
+            </fieldset>
+
+            <div class="form-group">
+                <label for="sessionHours">Expected Session Duration (Hours)</label>
+                <input type="number" id="sessionHours" value="3" step="0.5" min="0.5" max="12">
+            </div>
+
+            <div class="form-group">
+                <label for="fuelCost">Local Fuel Unit Cost ($)</label>
+                <div class="cost-input-wrap">
+                    <span id="costLabelPrefix">$</span>
+                    <input type="number" id="fuelCost" value="25" step="0.5" min="1">
+                    <span id="costLabelSuffix">/ 50lb bag</span>
+                </div>
+            </div>
+
+            <button id="calcBtn" class="primary-btn">Calculate Fuel &amp; Thermal Output</button>
+        </section>
+
+        <section class="results-panel">
+            <h2>Laboratory Analysis</h2>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <span class="metric-title" id="primaryFuelTitle">Estimated Fuel Burn Rate</span>
+                    <span class="metric-value" id="burnRateVal">4.2</span>
+                    <span class="metric-unit" id="burnRateUnit">lbs / hour</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-title">Total Session Fuel</span>
+                    <span class="metric-value" id="totalFuelVal">12.6</span>
+                    <span class="metric-unit" id="totalFuelUnit">lbs</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-title">Estimated Session Cost</span>
+                    <span class="metric-value" id="sessionCostVal">$6.30</span>
+                    <span class="metric-unit">USD</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-title">Thermal Power Req.</span>
+                    <span class="metric-value" id="btuVal">115,000</span>
+                    <span class="metric-unit">BTU / hr</span>
+                </div>
+            </div>
+
+            <div class="details-card">
+                <h3>Thermal &amp; Operational Breakdown</h3>
+                <ul class="specs-list">
+                    <li><strong>Time to Operating Temp:</strong> <span id="specHeatTime">15 minutes</span></li>
+                    <li><strong>Stock Mass Volume:</strong> <span id="specMass">0.84 lbs (381g)</span></li>
+                    <li><strong>Estimated Blower / Air PSI:</strong> <span id="specAir">65 CFM / 12 PSI</span></li>
+                    <li><strong>Efficiency Index:</strong> <span id="specEfficiency">Moderate (Standard Refractory Lining)</span></li>
+                </ul>
+            </div>
+
+            <div class="chart-container">
+                <h3>Fuel Consumption Progression (Hours)</h3>
+                <canvas id="burnChart" width="500" height="200"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraStark Blacksmithing Laboratory &bull; Local calculation engine &bull; No data transmitted</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
