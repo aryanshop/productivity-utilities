@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraChord: Harmonic Pentatonic & Chakra Soundscape Generator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+          </svg>
+        </div>
+        <div>
+          <h1>AuraChord</h1>
+          <p class="subtitle">Acoustic Frequency & Binaural Soundscape Synthesizer</p>
+        </div>
+      </div>
+      <div class="master-controls">
+        <button id="master-power-btn" class="btn btn-primary" aria-label="Toggle Soundscape">
+          <svg id="power-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          <span id="power-text">Start Soundscape</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Left Column: Controls & Generators -->
+      <div class="control-panel">
+        <!-- Presets Section -->
+        <section class="card">
+          <h2>Harmonic Presets</h2>
+          <div class="preset-grid">
+            <button class="btn btn-preset active" data-preset="432">432Hz Root</button>
+            <button class="btn btn-preset" data-preset="528">528Hz DNA</button>
+            <button class="btn btn-preset" data-preset="639">639Hz Connect</button>
+            <button class="btn btn-preset" data-preset="741">741Hz Intuition</button>
+            <button class="btn btn-preset" data-preset="174">174Hz Pain Reliever</button>
+            <button class="btn btn-preset" data-preset="theta">Deep Theta Flow</button>
+          </div>
+        </section>
+
+        <!-- Fundamental Tone -->
+        <section class="card">
+          <h2>Fundamental Tone</h2>
+          <div class="control-group">
+            <div class="slider-header">
+              <label for="base-freq">Base Frequency</label>
+              <span id="base-freq-val">432.0 Hz</span>
+            </div>
+            <input type="range" id="base-freq" min="100" max="900" step="0.5" value="432">
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <label for="tone-waveform">Waveform</label>
+              <span id="waveform-val">Sine</span>
+            </div>
+            <select id="tone-waveform" class="select-input">
+              <option value="sine" selected>Sine (Pure & Smooth)</option>
+              <option value="triangle">Triangle (Soft Harmonic)</option>
+              <option value="sawtooth">Sawtooth (Rich Overtones)</option>
+              <option value="square">Square (Deep Hollow)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <label for="tone-vol">Fundamental Volume</label>
+              <span id="tone-vol-val">70%</span>
+            </div>
+            <input type="range" id="tone-vol" min="0" max="1" step="0.01" value="0.7">
+          </div>
+        </section>
+
+        <!-- Binaural Beat Entrainment -->
+        <section class="card">
+          <h2>Binaural Entrainment</h2>
+          <div class="toggle-row">
+            <label class="switch">
+              <input type="checkbox" id="binaural-toggle">
+              <span class="slider-round"></span>
+            </label>
+            <span>Enable Binaural Beat Offset</span>
+          </div>
+
+          <div id="binaural-controls" class="disabled-section">
+            <div class="control-group">
+              <div class="slider-header">
+                <label for="brainwave-target">Brainwave State</label>
+                <span id="brainwave-name">Alpha (Relaxed Focus)</span>
+              </div>
+              <select id="brainwave-target" class="select-input">
+                <option value="2">Delta (2Hz - Deep Sleep)</option>
+                <option value="6" selected>Theta (6Hz - Meditation)</option>
+                <option value="10">Alpha (10Hz - Calm Focus)</option>
+                <option value="18">Beta (18Hz - Active Work)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="slider-header">
+                <label for="binaural-vol">Beat Modulation Volume</label>
+                <span id="binaural-vol-val">40%</span>
+              </div>
+              <input type="range" id="binaural-vol" min="0" max="1" step="0.01" value="0.4">
+            </div>
+          </div>
+        </section>
+
+        <!-- Ambient Noise & Overtones -->
+        <section class="card">
+          <h2>Ambient Noise & Harmonics</h2>
+          
+          <div class="control-group">
+            <div class="slider-header">
+              <label for="noise-type">Ambient Background</label>
+              <span id="noise-name">Pink Noise</span>
+            </div>
+            <select id="noise-type" class="select-input">
+              <option value="none">None</option>
+              <option value="pink" selected>Pink Noise (Balanced Waterfall)</option>
+              <option value="brown">Brown Noise (Deep Ocean Rumble)</option>
+              <option value="white">White Noise (Crisp Static)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <label for="noise-vol">Ambient Noise Volume</label>
+              <span id="noise-vol-val">25%</span>
+            </div>
+            <input type="range" id="noise-vol" min="0" max="1" step="0.01" value="0.25">
+          </div>
+
+          <div class="control-group">
+            <div class="slider-header">
+              <label for="overtone-vol">Harmonic Overtone (Octave)</label>
+              <span id="overtone-vol-val">15%</span>
+            </div>
+            <input type="range" id="overtone-vol" min="0" max="1" step="0.01" value="0.15">
+          </div>
+        </section>
+
+        <!-- Timer & Session -->
+        <section class="card">
+          <h2>Session Timer</h2>
+          <div class="timer-config">
+            <button class="btn btn-timer" data-time="0">Continuous</button>
+            <button class="btn btn-timer" data-time="15">15 Min</button>
+            <button class="btn btn-timer active" data-time="30">30 Min</button>
+            <button class="btn btn-timer" data-time="60">60 Min</button>
+          </div>
+          <div class="timer-display-box">
+            <span id="timer-countdown">30:00</span>
+            <span id="timer-status">Timer Idle / Ready</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Visualizer & Info -->
+      <div class="display-panel">
+        <section class="card visualizer-card">
+          <h2>Live Frequency Visualizer</h2>
+          <div class="canvas-container">
+            <canvas id="audio-canvas" width="600" height="300"></canvas>
+            <div id="visualizer-overlay">
+              <div class="pulse-ring"></div>
+              <div class="pulse-ring delay"></div>
+              <div class="core-badge" id="core-status-badge">Ready to Synthesize</div>
+            </div>
+          </div>
+          <div class="spectrum-metrics">
+            <div class="metric">
+              <span class="metric-label">Primary Frequency</span>
+              <span class="metric-value" id="metric-fund">432.0 Hz</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Harmonic Interval</span>
+              <span class="metric-value" id="metric-harm">864.0 Hz</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">Binaural Offset</span>
+              <span class="metric-value" id="metric-beat">6.0 Hz</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card info-card">
+          <h2>Acoustic & Solfeggio Reference</h2>
+          <div class="info-grid">
+            <div class="info-item">
+              <h3>432 Hz</h3>
+              <p>Known as 'Verdi's A', aligned with natural harmonic resonance and deep relaxation.</p>
+            </div>
+            <div class="info-item">
+              <h3>528 Hz</h3>
+              <p>The 'Transformation Frequency', often associated with cellular repair and vitality.</p>
+            </div>
+            <div class="info-item">
+              <h3>639 Hz</h3>
+              <p>Fosters harmonious interpersonal connections, understanding, and tolerance.</p>
+            </div>
+            <div class="info-item">
+              <h3>Binaural Beats</h3>
+              <p>Subtle frequency differences played in left and right ears to induce target brainwave states.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>AuraChord Soundscape Laboratory &bull; Client-Side Web Audio API Synthesizer &bull; Zero External Dependencies</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
