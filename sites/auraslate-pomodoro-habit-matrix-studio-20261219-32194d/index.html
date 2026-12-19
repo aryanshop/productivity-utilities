@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraSlate: Pomodoro & Habit Matrix Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header & Navigation -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1>AuraSlate</h1>
+          <p class="subtitle">Focus Studio & Task Matrix</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="export-btn" class="btn btn-secondary" title="Export Workspace JSON">Export Data</button>
+        <button id="import-btn" class="btn btn-secondary" title="Import Workspace JSON">Import Data</button>
+        <input type="file" id="import-file" accept=".json" style="display: none;">
+      </div>
+    </header>
+
+    <!-- Main Grid Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Focus Timer & Habits -->
+      <section class="left-column">
+        <!-- Timer Card -->
+        <div class="card timer-card">
+          <div class="card-header">
+            <h2>Focus Session</h2>
+            <div class="timer-modes">
+              <button class="mode-btn active" data-mode="pomodoro">Pomodoro</button>
+              <button class="mode-btn" data-mode="shortBreak">Short Break</button>
+              <button class="mode-btn" data-mode="longBreak">Long Break</button>
+            </div>
+          </div>
+          <div class="timer-display-container">
+            <div class="timer-ring">
+              <svg class="progress-ring" width="220" height="220">
+                <circle class="progress-ring__circle-bg" cx="110" cy="110" r="98" />
+                <circle class="progress-ring__circle" cx="110" cy="110" r="98" id="timer-progress" />
+              </svg>
+              <div class="timer-time" id="timer-time">25:00</div>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <button id="timer-start" class="btn btn-primary btn-lg">Start Focus</button>
+            <button id="timer-reset" class="btn btn-icon" title="Reset Timer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.73-5.73"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Habit Streak Tracker -->
+        <div class="card habit-card">
+          <div class="card-header">
+            <h2>Daily Habits</h2>
+            <button id="add-habit-btn" class="btn btn-sm btn-primary">+ New Habit</button>
+          </div>
+          <div class="habit-list" id="habit-list">
+            <!-- Habits injected here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Eisenhower Matrix -->
+      <section class="right-column">
+        <div class="matrix-header">
+          <h2>Eisenhower Priority Matrix</h2>
+          <button id="add-task-btn" class="btn btn-primary">+ Add Task</button>
+        </div>
+
+        <div class="matrix-grid">
+          <!-- Quadrant 1: Urgent & Important -->
+          <div class="matrix-quadrant q1" data-quadrant="q1">
+            <div class="quadrant-title">
+              <h3>Do First</h3>
+              <span>Urgent & Important</span>
+            </div>
+            <div class="quadrant-tasks" id="tasks-q1"></div>
+          </div>
+
+          <!-- Quadrant 2: Not Urgent & Important -->
+          <div class="matrix-quadrant q2" data-quadrant="q2">
+            <div class="quadrant-title">
+              <h3>Schedule</h3>
+              <span>Important, Not Urgent</span>
+            </div>
+            <div class="quadrant-tasks" id="tasks-q2"></div>
+          </div>
+
+          <!-- Quadrant 3: Urgent & Not Important -->
+          <div class="matrix-quadrant q3" data-quadrant="q3">
+            <div class="quadrant-title">
+              <h3>Delegate</h3>
+              <span>Urgent, Not Important</span>
+            </div>
+            <div class="quadrant-tasks" id="tasks-q3"></div>
+          </div>
+
+          <!-- Quadrant 4: Not Urgent & Not Important -->
+          <div class="matrix-quadrant q4" data-quadrant="q4">
+            <div class="quadrant-title">
+              <h3>Eliminate</h3>
+              <span>Not Urgent & Not Important</span>
+            </div>
+            <div class="quadrant-tasks" id="tasks-q4"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal for Adding/Editing Task -->
+  <div class="modal-overlay" id="task-modal">
+    <div class="modal">
+      <h3 id="modal-task-title">Create New Task</h3>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <div class="form-group">
+          <label for="task-title-input">Task Description</label>
+          <input type="text" id="task-title-input" placeholder="e.g., Finish quarterly review report" required>
+        </div>
+        <div class="form-group">
+          <label for="task-quadrant-select">Matrix Quadrant</label>
+          <select id="task-quadrant-select">
+            <option value="q1">Do First (Urgent & Important)</option>
+            <option value="q2">Schedule (Important, Not Urgent)</option>
+            <option value="q3">Delegate (Urgent, Not Important)</option>
+            <option value="q4">Eliminate (Not Urgent, Not Important)</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-task-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal for Adding Habit -->
+  <div class="modal-overlay" id="habit-modal">
+    <div class="modal">
+      <h3>Create Daily Habit</h3>
+      <form id="habit-form">
+        <div class="form-group">
+          <label for="habit-title-input">Habit Name</label>
+          <input type="text" id="habit-title-input" placeholder="e.g., Read 30 minutes, 10k steps" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="modal-habit-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Habit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
