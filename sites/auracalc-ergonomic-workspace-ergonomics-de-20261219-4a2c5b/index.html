@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCalc: Ergonomic Workspace Ergonomics & Desk Height Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20M12 2v20M18 6l-6 6-6-6M18 18l-6-6-6 6"/></svg>
+                <span>AuraCalc Ergonomics Lab</span>
+            </div>
+            <p class="subtitle">Precision workstation geometry, posture alignment, and musculoskeletal risk analysis</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="panel-header">
+                <h2>Workstation Parameters</h2>
+                <div class="preset-buttons">
+                    <button type="button" class="btn-preset" data-preset="sitting">Sit-Down Standard</button>
+                    <button type="button" class="btn-preset" data-preset="standing">Standing Desk</button>
+                    <button type="button" class="btn-preset" data-preset="tall">Tall User (190cm)</button>
+                </div>
+            </div>
+
+            <form id="ergonomicsForm" class="form-grid">
+                <div class="input-group">
+                    <label for="userHeight">User Height (cm)</label>
+                    <input type="number" id="userHeight" value="175" min="120" max="220" step="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="deskHeight">Current Desk Height (cm)</label>
+                    <input type="number" id="deskHeight" value="73" min="50" max="130" step="0.5">
+                </div>
+
+                <div class="input-group">
+                    <label for="seatHeight">Chair Seat Height (cm)</label>
+                    <input type="number" id="seatHeight" value="46" min="35" max="65" step="0.5">
+                </div>
+
+                <div class="input-group">
+                    <label for="monitorDist">Monitor Distance (cm)</label>
+                    <input type="number" id="monitorDist" value="65" min="35" max="120" step="1">
+                </div>
+
+                <div class="input-group">
+                    <label for="armrestHeight">Armrest Height (cm)</label>
+                    <input type="number" id="armrestHeight" value="24" min="15" max="35" step="0.5">
+                </div>
+
+                <div class="input-group">
+                    <label for="viewingAngle">Screen Eye-Level Offset (°)</label>
+                    <select id="viewingAngle">
+                        <option value="0">Top third of screen at eye level (Ideal)</option>
+                        <option value="-15">Center of screen at eye level</option>
+                        <option value="-30" selected>Looking down steeply (-30°)</option>
+                        <option value="10">Looking upward (+10°)</option>
+                    </select>
+                </div>
+            </form>
+        </section>
+
+        <!-- Visualization & Metrics Display -->
+        <section class="results-dashboard">
+            <!-- Ergonomic Score Card -->
+            <div class="card score-card">
+                <div class="score-header">
+                    <h3>Ergonomic Alignment Score</h3>
+                    <span id="scoreBadge" class="badge">Calculating...</span>
+                </div>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="scoreValue">0</span>
+                        <span class="score-max">/100</span>
+                    </div>
+                    <p id="scoreSummary" class="score-summary">Adjust parameters to evaluate your workstation posture.</p>
+                </div>
+            </div>
+
+            <!-- Recommended vs Current Specs -->
+            <div class="card metrics-card">
+                <h3>Target vs. Current Geometry</h3>
+                <div class="table-responsive">
+                    <table class="metrics-table">
+                        <thead>
+                            <tr>
+                                <th>Measurement</th>
+                                <th>Your Setup</th>
+                                <th>Optimal Target</th>
+                                <th>Variance / Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="metricsTableBody">
+                            <!-- Populated via script -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Interactive Posture & Setup Preview Canvas -->
+            <div class="card canvas-card">
+                <div class="canvas-header">
+                    <h3>Workstation Geometry Schematic</h3>
+                    <span class="canvas-note">Visual scale representation</span>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="ergonomicsCanvas" width="600" height="320"></canvas>
+                </div>
+            </div>
+
+            <!-- Ergonomic Risk Audit & Recommendations -->
+            <div class="card audit-card">
+                <h3>Musculoskeletal Risk Audit</h3>
+                <ul id="auditList" class="audit-list">
+                    <!-- Populated via script -->
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraCalc Ergonomics Lab &bull; Client-side BIFMA/OSHA standard approximation &bull; No data transmitted</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
