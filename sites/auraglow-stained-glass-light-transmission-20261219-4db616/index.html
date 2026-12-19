@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGlow: Stained Glass Light Transmission & Focal Matrix Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="logo-icon">✦</span>
+                <h1>AuraGlow</h1>
+                <span class="badge">Glass Lab</span>
+            </div>
+            <p class="subtitle">Stained Glass Light Transmission, Material Estimation & Geometric Layout Studio</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Sidebar: Controls & Configurator -->
+            <section class="control-panel">
+                <div class="panel-section">
+                    <h2>Project Dimensions</h2>
+                    <div class="input-group">
+                        <label for="projWidth">Panel Width (inches)</label>
+                        <input type="number" id="projWidth" value="16" min="4" max="72" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="projHeight">Panel Height (inches)</label>
+                        <input type="number" id="projHeight" value="24" min="4" max="72" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="wasteFactor">Scrap Waste Allowance (%)</label>
+                        <input type="number" id="wasteFactor" value="15" min="5" max="40" step="1">
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Assembly Technique</h2>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="assemblyType" value="foil" checked>
+                            <span>Copper Foil (7/32" standard)</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="assemblyType" value="came">
+                            <span>Lead Came (H-Profile 1/4")</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Active Glass Palette</h2>
+                    <div class="palette-selector" id="paletteSelector">
+                        <button class="palette-btn active" data-color="#818cf8" data-name="Cobalt Cathedral" data-trans="78" data-type="cathedral">Cobalt (78%)</button>
+                        <button class="palette-btn" data-color="#34d399" data-name="Emerald Opal" data-trans="35" data-type="opal">Emerald (35%)</button>
+                        <button class="palette-btn" data-color="#f472b6" data-name="Rose Streaky" data-trans="55" data-type="streaky">Rose (55%)</button>
+                        <button class="palette-btn" data-color="#fbbf24" data-name="Amber Opalescent" data-trans="20" data-type="opalescent">Amber (20%)</button>
+                        <button class="palette-btn" data-color="#38bdf8" data-name="Sky Cathedral" data-trans="85" data-type="cathedral">Sky (85%)</button>
+                        <button class="palette-btn" data-color="#fb7185" data-name="Ruby Cathedral" data-trans="65" data-type="cathedral">Ruby (65%)</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Canvas Tools</h2>
+                    <div class="tool-buttons">
+                        <button id="toolDraw" class="btn active">Paint Cell</button>
+                        <button id="toolSplit" class="btn">Split Cell</button>
+                        <button id="btnClear" class="btn btn-secondary">Reset Panel</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <button id="btnSaveProject" class="btn btn-primary btn-full">Save Project to Storage</button>
+                </div>
+            </section>
+
+            <!-- Center: Interactive Canvas Studio -->
+            <section class="canvas-studio">
+                <div class="canvas-toolbar">
+                    <div class="stat-pill">
+                        <span>Total Area:</span>
+                        <strong id="statArea">384 sq in</strong>
+                    </div>
+                    <div class="stat-pill">
+                        <span>Est. Weight:</span>
+                        <strong id="statWeight">6.4 lbs</strong>
+                    </div>
+                    <div class="stat-pill">
+                        <span>Avg Light Transmission:</span>
+                        <strong id="statLight">56%</strong>
+                    </div>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <canvas id="glassCanvas" width="500" height="700"></canvas>
+                </div>
+                <p class="canvas-hint">Click cells on the panel grid to paint with the active glass color. Use Split Cell to subdivide modules.</p>
+            </section>
+
+            <!-- Right Sidebar: Material Estimation & Specifications -->
+            <section class="specs-panel">
+                <h2>Material Estimator</h2>
+                <div class="spec-card">
+                    <div class="spec-row">
+                        <span>Glass Surface Area (Net)</span>
+                        <strong id="specNetArea">384.0 sq in</strong>
+                    </div>
+                    <div class="spec-row">
+                        <span>Glass with Waste Allowance</span>
+                        <strong id="specGrossArea">441.6 sq in</strong>
+                    </div>
+                    <div class="spec-row">
+                        <span>Estimated Glass Weight</span>
+                        <strong id="specGlassWeight">4.1 lbs</strong>
+                    </div>
+                </div>
+
+                <h2>Assembly Requirements</h2>
+                <div class="spec-card">
+                    <div class="spec-row" id="rowCameFoil">
+                        <span>Copper Foil Length</span>
+                        <strong id="specFoilLength">142 ft</strong>
+                    </div>
+                    <div class="spec-row">
+                        <span>Solder Required (60/40)</span>
+                        <strong id="specSolderWeight">1.2 lbs</strong>
+                    </div>
+                    <div class="spec-row">
+                        <span>Patina / Flux Est.</span>
+                        <strong id="specPatina">2.5 oz</strong>
+                    </div>
+                </div>
+
+                <h2>Optical Profile</h2>
+                <div class="spec-card">
+                    <div class="spec-row">
+                        <span>Avg Light Transmission</span>
+                        <strong id="specLightTrans">56.4%</strong>
+                    </div>
+                    <div class="spec-row">
+                        <span>Privacy Index</span>
+                        <strong id="specPrivacy">High (Diffused)</strong>
+                    </div>
+                    <div class="spec-row">
+                        <span>UV Block Estimated</span>
+                        <strong id="specUV">92.5%</strong>
+                    </div>
+                </div>
+
+                <div class="saved-projects">
+                    <h3>Saved Projects</h3>
+                    <div id="savedProjectsList" class="saved-list">
+                        <p class="empty-text">No saved projects yet.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraGlow Stained Glass Laboratory • Built with Vanilla HTML5 Canvas & CSS • Client-Side Local Storage</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
