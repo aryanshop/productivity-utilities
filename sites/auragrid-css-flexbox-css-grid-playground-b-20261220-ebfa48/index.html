@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGrid: CSS Flexbox & Grid Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="control-panel">
+            <div class="brand">
+                <h1>Aura<span>Grid</span></h1>
+                <p class="subtitle">Layout Laboratory & Code Generator</p>
+            </div>
+
+            <!-- Mode Switcher -->
+            <div class="mode-switcher">
+                <button class="mode-btn active" data-mode="grid">CSS Grid</button>
+                <button class="mode-btn" data-mode="flex">Flexbox</button>
+            </div>
+
+            <!-- Grid Controls -->
+            <div class="panel-section grid-controls active-controls">
+                <h2>Grid Properties</h2>
+                
+                <div class="control-group">
+                    <label for="grid-template-columns">Columns Template</label>
+                    <input type="text" id="grid-template-columns" value="repeat(3, 1fr)">
+                </div>
+
+                <div class="control-group">
+                    <label for="grid-template-rows">Rows Template</label>
+                    <input type="text" id="grid-template-rows" value="auto">
+                </div>
+
+                <div class="control-group">
+                    <label for="grid-gap">Grid Gap: <span id="grid-gap-val">16</span>px</label>
+                    <input type="range" id="grid-gap" min="0" max="48" value="16">
+                </div>
+
+                <div class="control-group">
+                    <label for="grid-justify">Justify Items</label>
+                    <select id="grid-justify">
+                        <option value="stretch">stretch</option>
+                        <option value="start">start</option>
+                        <option value="center">center</option>
+                        <option value="end">end</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="grid-align">Align Items</label>
+                    <select id="grid-align">
+                        <option value="stretch">stretch</option>
+                        <option value="start">start</option>
+                        <option value="center">center</option>
+                        <option value="end">end</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Flexbox Controls -->
+            <div class="panel-section flex-controls">
+                <h2>Flexbox Properties</h2>
+
+                <div class="control-group">
+                    <label for="flex-direction">Flex Direction</label>
+                    <select id="flex-direction">
+                        <option value="row">row</option>
+                        <option value="column">column</option>
+                        <option value="row-reverse">row-reverse</option>
+                        <option value="column-reverse">column-reverse</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="flex-wrap">Flex Wrap</label>
+                    <select id="flex-wrap">
+                        <option value="wrap">wrap</option>
+                        <option value="nowrap">nowrap</option>
+                        <option value="wrap-reverse">wrap-reverse</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="flex-justify">Justify Content</label>
+                    <select id="flex-justify">
+                        <option value="flex-start">flex-start</option>
+                        <option value="center">center</option>
+                        <option value="flex-end">flex-end</option>
+                        <option value="space-between">space-between</option>
+                        <option value="space-around">space-around</option>
+                        <option value="space-evenly">space-evenly</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="flex-align">Align Items</label>
+                    <select id="flex-align">
+                        <option value="stretch">stretch</option>
+                        <option value="flex-start">flex-start</option>
+                        <option value="center">center</option>
+                        <option value="flex-end">flex-end</option>
+                        <option value="baseline">baseline</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="flex-gap">Gap: <span id="flex-gap-val">16</span>px</label>
+                    <input type="range" id="flex-gap" min="0" max="48" value="16">
+                </div>
+            </div>
+
+            <!-- Item Management -->
+            <div class="panel-section">
+                <h2>Container Items</h2>
+                <div class="item-actions">
+                    <button id="add-item-btn" class="btn secondary-btn">+ Add Item</button>
+                    <button id="remove-item-btn" class="btn danger-btn">- Remove Item</button>
+                </div>
+            </div>
+
+            <!-- Presets -->
+            <div class="panel-section">
+                <h2>Presets</h2>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="card-grid">Card Grid</button>
+                    <button class="preset-btn" data-preset="sidebar-layout">Sidebar App</button>
+                    <button class="preset-btn" data-preset="hero-flex">Hero Flex</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <header class="workspace-header">
+                <div class="workspace-title">
+                    <h3>Live Preview Canvas</h3>
+                    <span id="item-count-badge">6 Items</span>
+                </div>
+                <div class="workspace-actions">
+                    <button id="reset-btn" class="btn outline-btn" title="Reset Layout">Reset</button>
+                    <button id="toggle-blueprint" class="btn outline-btn" title="Toggle Blueprint Gridlines">Blueprint Mode</button>
+                </div>
+            </header>
+
+            <!-- Interactive Stage -->
+            <div class="stage-container">
+                <div id="preview-container" class="layout-container grid-mode">
+                    <div class="layout-item" contenteditable="true">Item 1</div>
+                    <div class="layout-item" contenteditable="true">Item 2</div>
+                    <div class="layout-item" contenteditable="true">Item 3</div>
+                    <div class="layout-item" contenteditable="true">Item 4</div>
+                    <div class="layout-item" contenteditable="true">Item 5</div>
+                    <div class="layout-item" contenteditable="true">Item 6</div>
+                </div>
+            </div>
+
+            <!-- Code Output Drawer -->
+            <section class="code-drawer">
+                <div class="code-header">
+                    <h4>Generated Code</h4>
+                    <button id="copy-code-btn" class="btn primary-btn">Copy Code</button>
+                </div>
+                <div class="code-outputs">
+                    <div class="code-box">
+                        <span class="code-lang">CSS</span>
+                        <pre><code id="css-code-output">/* CSS Output will appear here */</code></pre>
+                    </div>
+                    <div class="code-box">
+                        <span class="code-lang">HTML</span>
+                        <pre><code id="html-code-output">&lt;div class="container"&gt;
+  &lt;div class="item"&gt;Item 1&lt;/div&gt;
+  ...
+&lt;/div&gt;</code></pre>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">Code copied to clipboard!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
