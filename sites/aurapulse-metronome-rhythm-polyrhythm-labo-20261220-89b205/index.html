@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPulse: Metronome Rhythm & Polyrhythm Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">♫</span>
+                <h1>AuraPulse</h1>
+            </div>
+            <p class="tagline">Precision Metronome & Polyrhythm Laboratory for Musicians</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Controls & Transport -->
+            <section class="panel transport-panel">
+                <h2>Tempo & Meter</h2>
+                
+                <div class="bpm-display-box">
+                    <div class="bpm-readout">
+                        <span id="bpmValue">120</span>
+                        <span class="bpm-label">BPM</span>
+                    </div>
+                    <div class="tempo-category" id="tempoCategory">Allegro</div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-header">
+                        <label for="bpmSlider">Adjust Tempo</label>
+                        <span id="bpmSliderVal">120</span>
+                    </div>
+                    <input type="range" id="bpmSlider" min="30" max="300" value="120">
+                </div>
+
+                <div class="tap-tempo-row">
+                    <button id="tapBtn" class="btn btn-secondary">Tap Tempo</button>
+                    <button id="tapResetBtn" class="btn btn-text" title="Reset Tap">Reset</button>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-group">
+                        <label for="timeSigTop">Beats per Measure</label>
+                        <select id="timeSigTop">
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4" selected>4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="9">9</option>
+                            <option value="12">12</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="timeSigBottom">Beat Unit</label>
+                        <select id="timeSigBottom">
+                            <option value="4" selected>4 (Quarter)</option>
+                            <option value="8">8 (Eighth)</option>
+                            <option value="2">2 (Half)</option>
+                            <option value="16">16 (Sixteenth)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-group">
+                        <label for="soundProfile">Click Sound</label>
+                        <select id="soundProfile">
+                            <option value="woodblock" selected>Woodblock</option>
+                            <option value="cowbell">Cowbell</option>
+                            <option value="beep">Digital Beep</option>
+                            <option value="rimshot">Rimshot</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="subdivision">Subdivision</label>
+                        <select id="subdivision">
+                            <option value="1" selected>Quarter (1)</option>
+                            <option value="2">Eighth (2)</option>
+                            <option value="3">Triplet (3)</option>
+                            <option value="4">Sixteenth (4)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="startBtn" class="btn btn-primary btn-large">Start Metronome</button>
+                </div>
+            </section>
+
+            <!-- Right Column: Visuals & Polyrhythm / Trainer -->
+            <div class="right-column">
+                <!-- Visual Metronome Panel -->
+                <section class="panel visual-panel">
+                    <h2>Visual Beat Matrix</h2>
+                    <div class="pendulum-container" id="pendulumContainer">
+                        <div class="pendulum-track">
+                            <div class="pendulum-bob" id="pendulumBob"></div>
+                        </div>
+                    </div>
+                    <div class="beat-dots-container" id="beatDotsContainer">
+                        <!-- Dynamic beat indicators -->
+                    </div>
+                </section>
+
+                <!-- Polyrhythm & Trainer Lab -->
+                <section class="panel lab-panel">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="polyrhythmTab">Polyrhythm Lab</button>
+                        <button class="tab-btn" data-tab="trainerTab">Endurance Trainer</button>
+                    </div>
+
+                    <!-- Polyrhythm Tab Content -->
+                    <div class="tab-content active" id="polyrhythmTab">
+                        <p class="section-desc">Practice cross-rhythms (e.g., 3 against 4) simultaneously.</p>
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label for="polyPrimary">Primary Beat (A)</label>
+                                <select id="polyPrimary">
+                                    <option value="2">2</option>
+                                    <option value="3" selected>3</option>
+                                    <option value="4">4</option>
+                                    <option value="5">5</option>
+                                </select>
+                            </div>
+                            <div class="control-group">
+                                <label for="polySecondary">Secondary Beat (B)</label>
+                                <select id="polySecondary">
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="4" selected>4</option>
+                                    <option value="5">5</option>
+                                    <option value="7">7</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="poly-toggle-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="polyEnable">
+                                Enable Polyrhythm Engine
+                            </label>
+                        </div>
+                        <div class="poly-visual" id="polyVisual">
+                            <div class="poly-row" id="polyRow1">Primary: 3</div>
+                            <div class="poly-row" id="polyRow2">Secondary: 4</div>
+                        </div>
+                    </div>
+
+                    <!-- Trainer Tab Content -->
+                    <div class="tab-content" id="trainerTab">
+                        <p class="section-desc">Speed Trainer: Automatically increase BPM after a set number of bars.</p>
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label for="trainerStartBpm">Start BPM</label>
+                                <input type="number" id="trainerStartBpm" value="80" min="30" max="300">
+                            </div>
+                            <div class="control-group">
+                                <label for="trainerTargetBpm">Target BPM</label>
+                                <input type="number" id="trainerTargetBpm" value="140" min="30" max="300">
+                            </div>
+                        </div>
+                        <div class="control-row">
+                            <div class="control-group">
+                                <label for="trainerStep">Increase By (BPM)</label>
+                                <input type="number" id="trainerStep" value="5" min="1" max="20">
+                            </div>
+                            <div class="control-group">
+                                <label for="trainerBars">Every X Bars</label>
+                                <input type="number" id="trainerBars" value="4" min="1" max="32">
+                            </div>
+                        </div>
+                        <div class="poly-toggle-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="trainerEnable">
+                                Enable Speed Trainer Mode
+                            </label>
+                        </div>
+                        <div class="trainer-status" id="trainerStatus">
+                            Trainer Status: Inactive
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Session Stats Footer -->
+        <footer class="session-footer">
+            <div class="stats-box">
+                <span>Beats Played: <strong id="statBeats">0</strong></span>
+                <span>Time Practiced: <strong id="statTime">00:00</strong></span>
+                <span>Current Session: <strong id="statStatus">Ready</strong></span>
+            </div>
+            <button id="resetStatsBtn" class="btn btn-text">Reset Stats</button>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
