@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraBrew: Specialty Coffee Brew Ratio & Extraction Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+                    <line x1="6" y1="1" x2="6" y2="4"></line>
+                    <line x1="10" y1="1" x2="10" y2="4"></line>
+                    <line x1="14" y1="1" x2="14" y2="4"></line>
+                </svg>
+            </div>
+            <div>
+                <h1>AuraBrew</h1>
+                <p class="subtitle">Precision Coffee Extraction & Brew Ratio Laboratory</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-export" class="btn secondary-btn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Export Brew Logs
+            </button>
+            <button id="btn-reset" class="btn danger-btn">
+                Reset Laboratory
+            </button>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Left Control Panel -->
+        <section class="control-panel">
+            <div class="panel-card">
+                <h2>Brew Method & Parameters</h2>
+                
+                <div class="input-group">
+                    <label for="brew-method">Brew Method</label>
+                    <select id="brew-method">
+                        <option value="v60">Pour Over (V60 / Kalita) - 1:16</option>
+                        <option value="chemex">Chemex - 1:17</option>
+                        <option value="frenchpress">French Press - 1:15</option>
+                        <option value="aeropress">AeroPress - 1:12</option>
+                        <option value="espresso">Espresso (Yield Ratio) - 1:2</option>
+                        <option value="custom">Custom Ratio</option>
+                    </select>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="coffee-dose">Coffee Dose (g)</label>
+                        <input type="number" id="coffee-dose" value="20" min="5" max="100" step="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label for="ratio-val">Ratio (1 : X)</label>
+                        <input type="number" id="ratio-val" value="16" min="1" max="30" step="0.5">
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="water-temp">Water Temp (°C)</label>
+                        <input type="number" id="water-temp" value="93" min="80" max="100" step="1">
+                    </div>
+                    <div class="input-group">
+                        <label for="target-tds">Target TDS (%)</label>
+                        <input type="number" id="target-tds" value="1.35" min="0.8" max="2.5" step="0.05">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="extraction-note">Coffee Origin / Bean Name</label>
+                    <input type="text" id="extraction-note" placeholder="e.g., Ethiopia Yirgacheffe Wash">
+                </div>
+
+                <button id="btn-save-log" class="btn primary-btn full-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Save Brew to Notebook
+                </button>
+            </div>
+
+            <!-- Water Mineral Hardness Modeler -->
+            <div class="panel-card">
+                <h2>Water Mineral Profiler (SCA Spec)</h2>
+                <p class="hint-text">Simulate mineral additions for pure/RO water.</p>
+
+                <div class="input-group">
+                    <label for="total-alkalinity">Target Alkalinity (CaCO3 mg/L)</label>
+                    <input type="range" id="total-alkalinity" min="10" max="80" value="40" step="5">
+                    <span class="range-val" id="alkalinity-display">40 mg/L</span>
+                </div>
+
+                <div class="input-group">
+                    <label for="calcium-hardness">Target Calcium Hardness (mg/L)</label>
+                    <input type="range" id="calcium-hardness" min="10" max="120" value="68" step="2">
+                    <span class="range-val" id="hardness-display">68 mg/L</span>
+                </div>
+
+                <div class="mineral-result-box">
+                    <div class="mineral-item">
+                        <span>Magnesium Sulfate (Epsom):</span>
+                        <strong id="mg-sulfate">0.14 g</strong>
+                    </div>
+                    <div class="mineral-item">
+                        <span>Sodium Bicarbonate (Buffer):</span>
+                        <strong id="na-bicarb">0.08 g</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Analytics & Results Studio -->
+        <section class="analytics-section">
+            <!-- Top Metric Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card highlight">
+                    <span class="metric-label">Required Water Mass</span>
+                    <div class="metric-value" id="res-water-mass">320.0 g</div>
+                    <span class="metric-sub" id="res-water-vol">320 ml</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Ext. Yield (EY %)</span>
+                    <div class="metric-value" id="res-ey">19.8%</div>
+                    <span class="metric-sub" id="res-ey-status">Optimal Extraction</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Brew Strength (TDS)</span>
+                    <div class="metric-value" id="res-tds">1.35%</div>
+                    <span class="metric-sub">Standard Filter Range</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Total Solubles Extracted</span>
+                    <div class="metric-value" id="res-solubles">3.96 g</div>
+                    <span class="metric-sub">out of 20g dry grounds</span>
+                </div>
+            </div>
+
+            <!-- Interactive Extraction Chart Canvas -->
+            <div class="panel-card chart-card">
+                <div class="chart-header">
+                    <h2>SCA Brewing Control Chart Matrix</h2>
+                    <span class="chart-badge">Interactive Plot</span>
+                </div>
+                <p class="hint-text">Plotting your extraction yield (%) vs brew strength (TDS %). Green zone represents SCA ideal extraction balance.</p>
+                <div class="canvas-container">
+                    <canvas id="extractionCanvas" width="600" height="320"></canvas>
+                </div>
+            </div>
+
+            <!-- Brew Log History Table -->
+            <div class="panel-card">
+                <div class="chart-header">
+                    <h2>Saved Brew Laboratory Logs</h2>
+                    <span class="chart-badge" id="log-count">0 entries</span>
+                </div>
+                <div class="table-responsive">
+                    <table id="brew-log-table">
+                        <thead>
+                            <tr>
+                                <th>Bean / Note</th>
+                                <th>Method</th>
+                                <th>Dose</th>
+                                <th>Water</th>
+                                <th>Ratio</th>
+                                <th>EY %</th>
+                                <th>TDS %</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-table-body">
+                            <tr class="empty-row">
+                                <td colspan="8">No brew sessions logged yet. Configure parameters and click 'Save Brew'.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraBrew Laboratory &bull; Client-Side Specialty Coffee & Water Chemistry Toolkit</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
