@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraKnit: Knitting Gauge & Yarn Yardage Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <h1>AuraKnit</h1>
+            <p class="subtitle">Precision Knitting Gauge, Yardage & Project Scaling Laboratory</p>
+        </div>
+        <div class="header-actions">
+            <button id="btn-reset" class="btn btn-outline" aria-label="Reset all fields">Reset Defaults</button>
+            <button id="btn-save" class="btn btn-primary" aria-label="Save project to local storage">Save Project</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <section class="panel input-panel">
+            <h2>Project Parameters</h2>
+            
+            <div class="form-group">
+                <label for="project-type">Project Type</label>
+                <select id="project-type">
+                    <option value="sweater">Custom Sweater (Torso & Sleeves)</option>
+                    <option value="hat">Beanie / Hat (Circumference)</option>
+                    <option value="scarf">Scarf / Blanket (Flat Panel)</option>
+                    <option value="socks">Socks / Tubular (Circumference)</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="target-width">Target Width / Circumference (in)</label>
+                    <input type="number" id="target-width" value="38" min="1" max="120" step="0.5">
+                </div>
+                <div class="form-group">
+                    <label for="target-length">Target Length (in)</label>
+                    <input type="number" id="target-length" value="24" min="1" max="120" step="0.5">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="ease-percent">Desired Ease (%)</label>
+                <input type="range" id="ease-percent" min="-15" max="30" value="5" step="1">
+                <div class="range-value"><span id="ease-val">5</span>% (Positive ease)</div>
+            </div>
+
+            <hr class="divider">
+            
+            <h3>Swatch Gauge (Per 4" / 10cm)</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="swatch-stitches">Stitches in 4"</label>
+                    <input type="number" id="swatch-stitches" value="20" min="1" max="100" step="0.5">
+                </div>
+                <div class="form-group">
+                    <label for="swatch-rows">Rows in 4"</label>
+                    <input type="number" id="swatch-rows" value="28" min="1" max="100" step="0.5">
+                </div>
+            </div>
+
+            <hr class="divider">
+
+            <h3>Yarn & Skein Specifications</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="skein-yards">Yards per Skein</label>
+                    <input type="number" id="skein-yards" value="220" min="10" max="2000" step="5">
+                </div>
+                <div class="form-group">
+                    <label for="skein-grams">Grams per Skein (g)</label>
+                    <input type="number" id="skein-grams" value="100" min="1" max="500" step="5">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="waste-factor">Waste & Swatch Allowance (%)</label>
+                    <input type="number" id="waste-factor" value="10" min="0" max="30" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="needle-size">Recommended Needle Size</label>
+                    <select id="needle-size">
+                        <option value="US 1 / 2.25mm">US 1 (2.25 mm)</option>
+                        <option value="US 2 / 2.75mm">US 2 (2.75 mm)</option>
+                        <option value="US 3 / 3.25mm">US 3 (3.25 mm)</option>
+                        <option value="US 4 / 3.50mm">US 4 (3.50 mm)</option>
+                        <option value="US 5 / 3.75mm">US 5 (3.75 mm)</option>
+                        <option value="US 6 / 4.00mm" selected>US 6 (4.00 mm)</option>
+                        <option value="US 7 / 4.50mm">US 7 (4.50 mm)</option>
+                        <option value="US 8 / 5.00mm">US 8 (5.00 mm)</option>
+                        <option value="US 9 / 5.50mm">US 9 (5.50 mm)</option>
+                        <option value="US 10 / 6.00mm">US 10 (6.00 mm)</option>
+                        <option value="US 10.5 / 6.5mm">US 10.5 (6.50 mm)</option>
+                        <option value="US 11 / 8.00mm">US 11 (8.00 mm)</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel output-panel">
+            <h2>Calculated Project Metrics</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Adjusted Width / Circ.</span>
+                    <span class="metric-value" id="res-adj-width">39.9 in</span>
+                    <span class="metric-sub" id="res-adj-cm">101.3 cm</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Total Cast-On Stitches</span>
+                    <span class="metric-value" id="res-stitches">200</span>
+                    <span class="metric-sub" id="res-stitches-note">Stitch count required</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Total Row Count</span>
+                    <span class="metric-value" id="res-rows">168</span>
+                    <span class="metric-sub" id="res-rows-note">Rows for target length</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Estimated Yardage</span>
+                    <span class="metric-value" id="res-yards">1,420 yd</span>
+                    <span class="metric-sub" id="res-meters">1,298 m</span>
+                </div>
+            </div>
+
+            <div class="results-highlight">
+                <div class="highlight-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </div>
+                <div class="highlight-text">
+                    <h3>Skein Requirement</h3>
+                    <p><strong id="res-skeins">7</strong> skeins required (<span id="res-total-grams">680</span>g total weight, including waste factor).</p>
+                </div>
+            </div>
+
+            <div class="saved-projects-section">
+                <h3>Saved Projects</h3>
+                <div id="saved-list" class="saved-list">
+                    <p class="empty-msg">No saved projects yet. Configure parameters and click 'Save Project'.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraKnit Laboratory &bull; Local-First Fiber & Yarn Calculator</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
