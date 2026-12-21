@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGrit: Abrasive Grit Size & Sandblasting Media Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-brand">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                </div>
+                <div>
+                    <h1>AuraGrit</h1>
+                    <p class="subtitle">Abrasive Grit & Surface Profile Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-save-preset" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+                    Save Preset
+                </button>
+                <button id="btn-load-preset" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>
+                    Load Preset (<span id="preset-count">0</span>)
+                </button>
+                <button id="btn-reset" class="btn btn-outline">Reset Defaults</button>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="workspace">
+            <!-- Left Column: Controls & Configurations -->
+            <section class="control-panel card">
+                <h2>Project & Equipment Parameters</h2>
+                
+                <!-- Material & Objective -->
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="workpiece-material">Workpiece Material</label>
+                        <select id="workpiece-material">
+                            <option value="mild-steel">Mild Steel / Iron</option>
+                            <option value="stainless-steel">Stainless Steel</option>
+                            <option value="aluminum">Aluminum / Alloys</option>
+                            <option value="cast-iron">Cast Iron (Engine Block)</option>
+                            <option value="hardwood">Hardwood / Timber</option>
+                            <option value="delicate">Glass / Thin Sheet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="blasting-objective">Blasting Objective</label>
+                        <select id="blasting-objective">
+                            <option value="heavy-rust">Heavy Rust & Scale Removal</option>
+                            <option value="paint-strip">Paint / Coating Stripping</option>
+                            <option value="surface-prep">Surface Prep / Coating Adhesion</option>
+                            <option value="deburr">Deburring / Edge Blending</option>
+                            <option value="carbon-clean">Carbon & Engine Deposit Cleaning</option>
+                            <option value="delicate-etch">Light Etch / Satin Finish</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Media Type & Mesh Size -->
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="media-type">Blasting Media Type</label>
+                        <select id="media-type">
+                            <option value="aluminum-oxide">Aluminum Oxide (Aggressive / Recyclable)</option>
+                            <option value="glass-beads">Glass Beads (Satin / Peening)</option>
+                            <option value="walnut-shells">Crushed Walnut Shells (Soft / Stripping)</option>
+                            <option value="steel-grit">Steel Grit (Heavy Industrial)</option>
+                            <option value="silicon-carbide">Silicon Carbide (Hardest / Fast Cutting)</option>
+                            <option value="plastic-media">Plastic Media (Paint Stripping / Aerospace)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mesh-size">Grit Mesh / Particle Size</label>
+                        <select id="mesh-size">
+                            <option value="coarse">Coarse (16 - 36 Mesh / Heavy Cut)</option>
+                            <option value="medium">Medium (40 - 80 Mesh / General Purpose)</option>
+                            <option value="fine">Fine (100 - 180 Mesh / Smooth Finish)</option>
+                            <option value="micro">Micro (220+ Mesh / Polishing & Etching)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Equipment Specs -->
+                <div class="form-group-row">
+                    <div class="form-group">
+                        <label for="nozzle-psi">Nozzle Pressure (PSI): <span id="val-psi">80</span> PSI</label>
+                        <input type="range" id="nozzle-psi" min="30" max="125" step="5" value="80">
+                    </div>
+                    <div class="form-group">
+                        <label for="nozzle-orifice">Nozzle Orifice Size</label>
+                        <select id="nozzle-orifice">
+                            <option value="2">No. 2 (1/8" - 3.2mm)</option>
+                            <option value="3">No. 3 (3/16" - 4.8mm)</option>
+                            <option value="4" selected>No. 4 (1/4" - 6.4mm)</option>
+                            <option value="5">No. 5 (5/16" - 7.9mm)</option>
+                            <option value="6">No. 6 (3/8" - 9.5mm)</option>
+                            <option value="8">No. 8 (1/2" - 12.7mm)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Surface Area -->
+                <div class="form-group">
+                    <label for="surface-area">Total Workpiece Surface Area: <span id="val-area">25</span> sq. ft.</label>
+                    <input type="range" id="surface-area" min="1" max="200" step="1" value="25">
+                </div>
+            </section>
+
+            <!-- Right Column: Results & Analytics -->
+            <section class="results-panel">
+                <!-- Key Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card card">
+                        <span class="metric-label">Estimated Media Consumption</span>
+                        <span class="metric-value" id="res-consumption">0</span>
+                        <span class="metric-unit">lbs total</span>
+                    </div>
+                    <div class="metric-card card">
+                        <span class="metric-label">Air Flow Requirement</span>
+                        <span class="metric-value" id="res-cfm">0</span>
+                        <span class="metric-unit">CFM @ PSI</span>
+                    </div>
+                    <div class="metric-card card">
+                        <span class="metric-label">Surface Anchor Profile</span>
+                        <span class="metric-value" id="res-profile">0</span>
+                        <span class="metric-unit">mils (microns)</span>
+                    </div>
+                    <div class="metric-card card">
+                        <span class="metric-label">Estimated Blasting Time</span>
+                        <span class="metric-value" id="res-time">0</span>
+                        <span class="metric-unit">minutes</span>
+                    </div>
+                </div>
+
+                <!-- Detailed Laboratory Report Card -->
+                <div class="card report-card">
+                    <h3>Abrasive & Process Analysis</h3>
+                    <div class="report-items">
+                        <div class="report-row">
+                            <span class="report-key">Recommended Media Mohs Hardness:</span>
+                            <span class="report-val" id="rep-hardness">--</span>
+                        </div>
+                        <div class="report-row">
+                            <span class="report-key">Substrate Risk Assessment:</span>
+                            <span class="report-val" id="rep-risk">--</span>
+                        </div>
+                        <div class="report-row">
+                            <span class="report-key">Reclaim / Reuse Potential:</span>
+                            <span class="report-val" id="rep-recycle">--</span>
+                        </div>
+                        <div class="report-row">
+                            <span class="report-key">Minimum PPE Requirements:</span>
+                            <span class="report-val" id="rep-ppe">--</span>
+                        </div>
+                    </div>
+
+                    <div class="safety-banner" id="safety-banner">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                        <span id="safety-text">Always wear a NIOSH-approved supplied-air respirator and heavy leather blast gloves.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Preset Modal Dialog -->
+        <div id="preset-modal" class="modal-backdrop hidden">
+            <div class="modal card">
+                <div class="modal-header">
+                    <h3>Saved Laboratory Presets</h3>
+                    <button id="btn-close-modal" class="btn-icon">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="preset-list" class="preset-list">
+                        <p class="empty-msg">No saved presets found in local storage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
