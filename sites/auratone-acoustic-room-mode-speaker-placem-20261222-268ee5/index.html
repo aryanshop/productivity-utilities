@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraTone: Acoustic Room Mode & Speaker Placement Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+                <h1>AuraTone</h1>
+            </div>
+            <p class="tagline">Acoustic Room Mode, Standing Wave & Speaker Placement Laboratory</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Left Control Panel -->
+        <section class="control-panel" aria-label="Room Configuration">
+            <h2>Room & Speaker Parameters</h2>
+            
+            <div class="input-group">
+                <label for="roomUnit">Measurement Unit</label>
+                <select id="roomUnit">
+                    <option value="ft" selected>Feet (ft)</option>
+                    <option value="m">Meters (m)</option>
+                </select>
+            </div>
+
+            <div class="dimension-grid">
+                <div class="input-group">
+                    <label for="roomLength">Room Length ($L$)</label>
+                    <input type="number" id="roomLength" value="18.0" min="5" max="100" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label for="roomWidth">Room Width ($W$)</label>
+                    <input type="number" id="roomWidth" value="14.0" min="5" max="100" step="0.5">
+                </div>
+                <div class="input-group">
+                    <label for="roomHeight">Ceiling Height ($H$)</label>
+                    <input type="number" id="roomHeight" value="8.5" min="6" max="30" step="0.5">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="constructionType">Boundary Construction</label>
+                <select id="constructionType">
+                    <option value="drywall">Standard Drywall on Studs (More Bass Absorption)</option>
+                    <option value="concrete" selected>Concrete / Masonry (High Reflection)</option>
+                    <option value="wood">Wood Paneling / Lath & Plaster</option>
+                    <option value="glass">Large Glass Windows / Open Plan</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="listenerDist">Listening Position Distance from Front Wall</label>
+                <input type="range" id="listenerDist" min="2" max="16" value="6.8" step="0.1">
+                <span class="range-value"><span id="listenerDistVal">6.8</span> <span class="unit-lbl">ft</span></span>
+            </div>
+
+            <div class="action-buttons">
+                <button id="calcBtn" class="btn primary">Compute Acoustic Map</button>
+                <button id="goldenRatioBtn" class="btn secondary">Apply Golden Ratio (38%)</button>
+            </div>
+
+            <div class="preset-box">
+                <h3>Studio Presets</h3>
+                <div class="preset-buttons">
+                    <button class="btn preset" data-l="12" data-w="10" data-h="8">Small Bedroom (12x10)</button>
+                    <button class="btn preset" data-l="18" data-w="14" data-h="8.5">Project Studio (18x14)</button>
+                    <button class="btn preset" data-l="24" data-w="18" data-h="10">Master Control (24x18)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Visualizer & Results Panel -->
+        <section class="results-panel" aria-label="Acoustic Analysis">
+            <!-- Summary Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Schroeder Frequency ($f_s$)</span>
+                    <span class="metric-value" id="schroederVal">184 Hz</span>
+                    <span class="metric-desc">Transition between modal & statistical diffusion</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Optimal Speaker Spread</span>
+                    <span class="metric-value" id="speakerSpreadVal">5.6 ft</span>
+                    <span class="metric-desc">Equilateral listening triangle base</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Primary Axial Mode ($L$)</span>
+                    <span class="metric-value" id="primaryModeVal">31.4 Hz</span>
+                    <span class="metric-desc">Fundamental low-end resonance</span>
+                </div>
+            </div>
+
+            <!-- Interactive Visualizations Tabs -->
+            <div class="visualizer-container">
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="mapTab">Top-Down Room & Speaker Layout</button>
+                    <button class="tab-btn" data-tab="modesTab">Axial Room Modes Spectrum</button>
+                    <button class="tab-btn" data-tab="treatmentsTab">Bass Trap & Treatment Prescriptions</button>
+                </div>
+
+                <!-- Tab 1: Map Canvas -->
+                <div id="mapTab" class="tab-content active">
+                    <div class="canvas-wrapper">
+                        <canvas id="roomCanvas" width="600" height="400"></canvas>
+                        <div class="canvas-legend">
+                            <span class="legend-item"><i class="dot speaker"></i> Monitors</span>
+                            <span class="legend-item"><i class="dot listener"></i> Sweet Spot</span>
+                            <span class="legend-item"><i class="dot reflection"></i> First Reflection Points</span>
+                        </div>
+                    </div>
+                    <p class="canvas-instruction">Displays recommended monitor placement along the 38% room length rule, equilateral 60-degree toe-in alignment, and mirror-point reflection zones.</p>
+                </div>
+
+                <!-- Tab 2: Modes Spectrum -->
+                <div id="modesTab" class="tab-content">
+                    <div class="modes-table-wrapper">
+                        <table id="modesTable">
+                            <thead>
+                                <tr>
+                                    <th>Axis</th>
+                                    <th>Harmonic ($n$)</th>
+                                    <th>Frequency (Hz)</th>
+                                    <th>Resonance Type</th>
+                                    <th>Severity / Risk</th>
+                                </tr>
+                            </thead>
+                            <tbody id="modesTableBody">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Treatments -->
+                <div id="treatmentsTab" class="tab-content">
+                    <div class="treatment-cards" id="treatmentContainer">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraTone Studio Laboratory &bull; Local Client-Side Acoustic Calculations &bull; Speed of sound: 1,125 ft/s ($343$ m/s)</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
