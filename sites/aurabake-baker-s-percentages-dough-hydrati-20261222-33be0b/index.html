@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraBake: Baker's Percentages & Dough Hydration Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span>AuraBake Studio</span>
+            </div>
+            <h1>Baker's Percentages & Dough Hydration Laboratory</h1>
+            <p class="subtitle">Precision formula scaling, levain adjustments, water temperature control, and local recipe management.</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Left Column: Controls & Ingredients -->
+        <section class="control-panel">
+            <div class="panel-card">
+                <h2>Recipe Base & Target</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="recipeName">Recipe Title</label>
+                        <input type="text" id="recipeName" value="Artisan Country Sourdough" />
+                    </div>
+                    <div class="input-group">
+                        <label for="calcMode">Calculation Basis</label>
+                        <select id="calcMode">
+                            <option value="flour">Total Flour = 100%</option>
+                            <option value="dough">Total Dough Weight</option>
+                        </select>
+                    </div>
+                    <div class="input-group" id="baseAmountGroup">
+                        <label for="baseAmount">Total Flour Weight (g)</label>
+                        <input type="number" id="baseAmount" value="1000" min="100" max="50000" step="50" />
+                    </div>
+                    <div class="input-group">
+                        <label for="targetHydration">Target Hydration (%)</label>
+                        <input type="number" id="targetHydration" value="75" min="50" max="120" step="0.5" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2>Levain / Pre-ferment</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="levainPercent">Levain (% of Flour)</label>
+                        <input type="number" id="levainPercent" value="20" min="0" max="100" step="1" />
+                    </div>
+                    <div class="input-group">
+                        <label for="levainHydration">Levain Hydration (%)</label>
+                        <input type="number" id="levainHydration" value="100" min="50" max="200" step="1" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2>Core Ingredients (% of Flour)</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="saltPercent">Salt (%)</label>
+                        <input type="number" id="saltPercent" value="2.0" min="0" max="5" step="0.1" />
+                    </div>
+                    <div class="input-group">
+                        <label for="sugarPercent">Sugar / Honey (%)</label>
+                        <input type="number" id="sugarPercent" value="0" min="0" max="30" step="0.5" />
+                    </div>
+                    <div class="input-group">
+                        <label for="fatPercent">Fat / Butter / Oil (%)</label>
+                        <input type="number" id="fatPercent" value="0" min="0" max="50" step="0.5" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2>Water Temperature Calculator (FDT)</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="targetFDT">Target Dough Temp (°C)</label>
+                        <input type="number" id="targetFDT" value="24" min="15" max="32" step="0.5" />
+                    </div>
+                    <div class="input-group">
+                        <label for="roomTemp">Room Temp (°C)</label>
+                        <input type="number" id="roomTemp" value="22" min="0" max="40" step="0.5" />
+                    </div>
+                    <div class="input-group">
+                        <label for="flourTemp">Flour Temp (°C)</label>
+                        <input type="number" id="flourTemp" value="21" min="0" max="40" step="0.5" />
+                    </div>
+                    <div class="input-group">
+                        <label for="frictionFactor">Friction Factor (°C)</label>
+                        <input type="number" id="frictionFactor" value="3" min="0" max="15" step="0.5" />
+                    </div>
+                </div>
+                <div class="computed-result-box" id="waterTempResult">
+                    <span>Recommended Water Temp: <strong>-- °C</strong></span>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2>Batch & Scaling</h2>
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="loafCount">Number of Loaves / Pieces</label>
+                        <input type="number" id="loafCount" value="2" min="1" max="100" step="1" />
+                    </div>
+                </div>
+                <div class="computed-result-box" id="scalingResult">
+                    <span>Weight per piece: <strong>-- g</strong></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column: Results Table & Recipe Manager -->
+        <section class="output-panel">
+            <div class="panel-card output-card">
+                <div class="output-header">
+                    <h2>Formula Breakdown</h2>
+                    <div class="action-buttons">
+                        <button id="saveRecipeBtn" class="btn secondary-btn">Save Recipe</button>
+                        <button id="exportJsonBtn" class="btn secondary-btn">Export JSON</button>
+                        <button id="resetBtn" class="btn danger-btn">Reset</button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table id="formulaTable">
+                        <thead>
+                            <tr>
+                                <th>Ingredient</th>
+                                <th>Baker's %</th>
+                                <th>Weight (g)</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="formulaTableBody">
+                            <!-- Dynamic Rows -->
+                        </tbody>
+                        <tfoot>
+                            <tr class="total-row">
+                                <td>Total Dough</td>
+                                <td id="totalPercentCell">--%</td>
+                                <td id="totalWeightCell">-- g</td>
+                                <td>100% Hydration Ratio</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h2>Saved Recipes (Local Storage)</h2>
+                <div class="recipe-list-container">
+                    <ul id="recipeList" class="recipe-list">
+                        <li class="empty-notice">No saved recipes yet. Configure and save your formulas!</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraBake Laboratory &bull; Local-first artisan baking calculations. No external servers required.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
