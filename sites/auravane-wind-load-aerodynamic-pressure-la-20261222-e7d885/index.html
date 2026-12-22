@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVane: Wind Load & Aerodynamic Pressure Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <svg class="vane-icon" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <h1>AuraVane</h1>
+            </div>
+            <p class="subtitle">Wind Load, Aerodynamic Pressure & Structural Stability Laboratory</p>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <div class="workspace">
+            <!-- Left Panel: Controls & Inputs -->
+            <section class="control-panel">
+                <h2>Structure & Wind Parameters</h2>
+                
+                <div class="input-group">
+                    <label for="structureType">Structure Type</label>
+                    <select id="structureType">
+                        <option value="solar">Rooftop Solar Array / Flat Mount</option>
+                        <option value="greenhouse">Freestanding Greenhouse / Shed</option>
+                        <option value="signage">Outdoor Billboard / Signage</option>
+                        <option value="deck">Patio Cover / Pergola</option>
+                    </select>
+                </div>
+
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label for="windSpeed">Basic Wind Speed</label>
+                        <div class="input-with-unit">
+                            <input type="number" id="windSpeed" value="90" min="30" max="200" step="1">
+                            <span class="unit-label" id="windSpeedUnitLabel">MPH</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="unitSystem">Unit System</label>
+                        <select id="unitSystem">
+                            <option value="imperial">Imperial (ft, lbs, MPH)</option>
+                            <option value="metric">Metric (m, kg, km/h)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <fieldset class="fieldset">
+                    <legend>Dimensions</legend>
+                    <div class="grid-3">
+                        <div class="input-group">
+                            <label for="dimWidth" id="labelWidth">Width (ft)</label>
+                            <input type="number" id="dimWidth" value="20" min="1" max="500" step="0.5">
+                        </div>
+                        <div class="input-group">
+                            <label for="dimLength" id="labelLength">Length (ft)</label>
+                            <input type="number" id="dimLength" value="30" min="1" max="500" step="0.5">
+                        </div>
+                        <div class="input-group">
+                            <label for="dimHeight" id="labelHeight">Mean Height (ft)</label>
+                            <input type="number" id="dimHeight" value="15" min="1" max="200" step="0.5">
+                        </div>
+                    </div>
+                    <div class="input-group" style="margin-top: 10px;">
+                        <label for="roofPitch">Roof Pitch / Slope Angle (Degrees)</label>
+                        <div class="slider-group">
+                            <input type="range" id="roofPitch" value="15" min="0" max="60" step="1">
+                            <span id="roofPitchVal">15&deg;</span>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="fieldset">
+                    <legend>Site & Terrain Exposure</legend>
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label for="terrainCat">Terrain Category</label>
+                            <select id="terrainCat">
+                                <option value="B">Exposure B (Urban, Suburban, Wooded)</option>
+                                <option value="C" selected>Exposure C (Open Terrain, Grasslands)</option>
+                                <option value="D">Exposure D (Flat, Unobstructed Water/Coast)</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="importanceClass">Risk Category</label>
+                            <select id="importanceClass">
+                                <option value="I">Category I (Low Risk / Agricultural)</option>
+                                <option value="II" selected>Category II (Standard Residential/Commercial)</option>
+                                <option value="III">Category III (Public Assembly / Essential)</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="action-row">
+                    <button id="btnCalculate" class="btn btn-primary">Compute Wind Loads</button>
+                    <button id="btnReset" class="btn btn-secondary">Reset Defaults</button>
+                </div>
+            </section>
+
+            <!-- Right Panel: Results & Visualization -->
+            <section class="results-panel">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="tab-summary">Pressure & Load Summary</button>
+                    <button class="tab-btn" data-tab="tab-diagram">Visual Diagram</button>
+                    <button class="tab-btn" data-tab="tab-recommendations">Engineering Recommendations</button>
+                </div>
+
+                <!-- Tab 1: Summary -->
+                <div id="tab-summary" class="tab-content active">
+                    <div class="metric-cards">
+                        <div class="metric-card">
+                            <span class="metric-title">Velocity Pressure (qz)</span>
+                            <span class="metric-value" id="resVelocityPressure">18.4</span>
+                            <span class="metric-unit" id="unitPressure1">psf</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-title">Design Wind Load</span>
+                            <span class="metric-value highlight" id="resDesignLoad">27.6</span>
+                            <span class="metric-unit" id="unitPressure2">psf</span>
+                        </div>
+                        <div class="metric-card">
+                            <span class="metric-title">Total Uplift Force</span>
+                            <span class="metric-value" id="resTotalUplift">16,560</span>
+                            <span class="metric-unit" id="unitForce">lbs</span>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-table-container">
+                        <h3>Force Distribution Breakdown</h3>
+                        <table class="data-table">
+                            <thead>
+                               <tr>
+                                   <th>Surface Zone</th>
+                                   <th>Pressure Coefficient (Cp)</th>
+                                   <th>Design Pressure</th>
+                                   <th>Total Force</th>
+                               </tr>
+                            </thead>
+                            <tbody id="breakdownBody">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Diagram -->
+                <div id="tab-diagram" class="tab-content">
+                    <div class="canvas-container">
+                        <canvas id="structureCanvas" width="500" height="320"></canvas>
+                        <div class="canvas-legend">
+                            <span class="legend-item"><span class="dot wind-arrow"></span> Wind Vector</span>
+                            <span class="legend-item"><span class="dot pressure-zone"></span> High Pressure / Push</span>
+                            <span class="legend-item"><span class="dot suction-zone"></span> Low Pressure / Suction</span>
+                        </div>
+                    </div>
+                    <p class="canvas-caption">Schematic side-elevation showing directional aerodynamic pressure zones based on current geometry and roof pitch.</p>
+                </div>
+
+                <!-- Tab 3: Recommendations -->
+                <div id="tab-recommendations" class="tab-content">
+                    <div class="rec-container" id="recList">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraVane Wind Load Laboratory &bull; Client-side engineering calculator for structural preliminary estimates.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
