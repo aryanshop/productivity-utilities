@@ -1,0 +1,159 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraChord: Resonant Frequency & Interval Tuning Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="logo-icon">♫</div>
+            <div>
+                <h1>AuraChord</h1>
+                <p class="subtitle">Resonant Frequency & Interval Tuning Laboratory</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="master-mute-btn" class="btn btn-secondary" aria-label="Mute Audio">🔊 Audio Active</button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Control Panel -->
+        <section class="panel controls-panel">
+            <h2>Fundamental & Temperament</h2>
+            <div class="control-grid">
+                <div class="input-group">
+                    <label for="root-note">Root Note</label>
+                    <select id="root-note">
+                        <option value="C4">C4 (261.63 Hz)</option>
+                        <option value="C#4">C#4 (277.18 Hz)</option>
+                        <option value="D4">D4 (293.66 Hz)</option>
+                        <option value="D#4">D#4 (311.13 Hz)</option>
+                        <option value="E4">E4 (329.63 Hz)</option>
+                        <option value="F4">F4 (349.23 Hz)</option>
+                        <option value="F#4">F#4 (369.99 Hz)</option>
+                        <option value="G4" selected>G4 (392.00 Hz)</option>
+                        <option value="G#4">G#4 (415.30 Hz)</option>
+                        <option value="A4">A4 (440.00 Hz)</option>
+                        <option value="A#4">A#4 (466.16 Hz)</option>
+                        <option value="B4">B4 (493.88 Hz)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="custom-freq">Root Frequency (Hz)</label>
+                    <input type="number" id="custom-freq" value="392.00" min="20" max="2000" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="temperament">Tuning System</label>
+                    <select id="temperament">
+                        <option value="eq">12-TET (Equal Temperament)</option>
+                        <option value="just">Just Intonation (Ptolemaic)</option>
+                        <option value="pyth">Pythagorean Tuning</option>
+                        <option value="mean">1/4 Comma Meantone</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="waveform">Oscillator Waveform</label>
+                    <select id="waveform">
+                        <option value="sine">Sine (Pure Tone)</option>
+                        <option value="triangle" selected>Triangle (Warm)</option>
+                        <option value="sawtooth">Sawtooth (Bright)</option>
+                        <option value="square">Square (Hollow)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button id="play-root-btn" class="btn btn-primary">▶ Play Root Tone</button>
+                <button id="stop-all-btn" class="btn btn-danger">⏹ Stop All Audio</button>
+            </div>
+        </section>
+
+        <!-- Interval Workbench -->
+        <section class="panel interval-panel">
+            <h2>Harmonic Interval Analyzer</h2>
+            <div class="interval-selector-row">
+                <button class="interval-chip active" data-interval="unison">Unison (1:1)</button>
+                <button class="interval-chip" data-interval="m2">m2 Minor 2nd (16:15)</button>
+                <button class="interval-chip" data-interval="M2">M2 Major 2nd (9:8)</button>
+                <button class="interval-chip" data-interval="m3">m3 Minor 3rd (6:5)</button>
+                <button class="interval-chip" data-interval="M3">M3 Major 3rd (5:4)</button>
+                <button class="interval-chip" data-interval="P4">P4 Perfect 4th (4:3)</button>
+                <button class="interval-chip" data-interval="tritone">Tritone (45:32)</button>
+                <button class="interval-chip" data-interval="P5">P5 Perfect 5th (3:2)</button>
+                <button class="interval-chip" data-interval="m6">m6 Minor 6th (8:5)</button>
+                <button class="interval-chip" data-interval="M6">M6 Major 6th (5:3)</button>
+                <button class="interval-chip" data-interval="m7">m7 Minor 7th (16:9)</button>
+                <button class="interval-chip" data-interval="M7">M7 Major 7th (15:8)</button>
+                <button class="interval-chip" data-interval="octave">Octave (2:1)</button>
+            </div>
+
+            <div class="results-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Target Frequency</span>
+                    <span class="metric-value" id="res-target-freq">588.00 Hz</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Exact Ratio</span>
+                    <span class="metric-value" id="res-ratio">3 : 2</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Cent Deviation</span>
+                    <span class="metric-value" id="res-cents">+0.00 ct</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Beat Frequency</span>
+                    <span class="metric-value" id="res-beats">0.00 Hz</span>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button id="play-interval-btn" class="btn btn-primary">▶ Play Root + Interval Binaural</button>
+                <button id="save-preset-btn" class="btn btn-secondary">💾 Save to Workbench</button>
+            </div>
+        </section>
+
+        <!-- Visual Wave / Spectrum Canvas -->
+        <section class="panel canvas-panel">
+            <h2>Harmonic Wave & Interference Visualizer</h2>
+            <div class="canvas-wrap">
+                <canvas id="wave-canvas" width="800" height="220"></canvas>
+            </div>
+            <p class="canvas-caption">Visualizing wave superposition and beat interference patterns between root and selected interval frequencies.</p>
+        </section>
+
+        <!-- Saved Presets / Log -->
+        <section class="panel presets-panel">
+            <h2>Saved Interval Log</h2>
+            <div class="table-responsive">
+                <table id="preset-table">
+                    <thead>
+                        <tr>
+                            <th>Root (Hz)</th>
+                            <th>Interval</th>
+                            <th>Target (Hz)</th>
+                            <th>Temperament</th>
+                            <th>Cents</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="preset-tbody">
+                        <tr class="empty-row">
+                            <td colspan="6">No saved interval notes yet. Click 'Save to Workbench' to log configurations.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraChord Laboratory &bull; Client-side Acoustic & Web Audio API Studio</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
