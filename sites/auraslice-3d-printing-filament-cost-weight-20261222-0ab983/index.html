@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraSlice: 3D Printing Filament Cost & Print Time Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <span class="logo-icon">⚡</span>
+        <h1>AuraSlice</h1>
+      </div>
+      <p class="subtitle">Precision 3D Printing Cost, Filament Usage & Print Economics Laboratory</p>
+    </div>
+    <nav class="header-actions">
+      <button id="btn-export" class="btn secondary" title="Export saved print jobs to JSON">Export JSON</button>
+      <label class="btn secondary" title="Import print jobs from JSON">
+        Import JSON <input type="file" id="file-import" accept=".json" style="display: none;">
+      </label>
+      <button id="btn-reset" class="btn danger" title="Reset form to defaults">Reset Form</button>
+    </nav>
+  </header>
+
+  <main class="app-container">
+    <!-- Left Column: Inputs & Configuration -->
+    <section class="panel input-panel">
+      <h2>🖨️ Print Job & Spool Configuration</h2>
+      
+      <form id="print-form">
+        <div class="form-group">
+          <label for="job-name">Print Job Title / Model Name</label>
+          <input type="text" id="job-name" value="Modular Gear Box Assembly" required>
+        </div>
+
+        <fieldset class="fieldset">
+          <legend>Filament Spool Specifications</legend>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="spool-weight">Spool Net Weight (g)</label>
+              <input type="number" id="spool-weight" value="1000" min="10" max="10000" step="10" required>
+            </div>
+            <div class="form-group">
+              <label for="spool-price">Spool Price ($)</label>
+              <input type="number" id="spool-price" value="24.99" min="0.01" max="500" step="0.01" required>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="filament-type">Material Type</label>
+              <select id="filament-type">
+                <option value="pla" selected>PLA (Polyactic Acid)</option>
+                <option value="petg">PETG</option>
+                <option value="abs">ABS / ASA</option>
+                <option value="tpu">TPU (Flexible)</option>
+                <option value="nylon">Nylon</option>
+                <option value="resin">SLA Resin (per liter)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="filament-diameter">Diameter (mm)</label>
+              <select id="filament-diameter">
+                <option value="1.75" selected>1.75 mm</option>
+                <option value="2.85">2.85 mm</option>
+              </select>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Print Parameters (Slicer Data)</legend>
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="gram-usage">Filament Used (grams)</label>
+              <input type="number" id="gram-usage" value="145.5" min="0.1" max="10000" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="print-hours">Print Duration (Hours)</label>
+              <input type="number" id="print-hours" value="6" min="0" max="1000" step="0.25" required>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="printer-watts">Printer Power Draw (Watts)</label>
+              <input type="number" id="printer-watts" value="150" min="10" max="2000" step="5" required>
+            </div>
+            <div class="form-group">
+              <label for="electricity-cost">Electricity Rate ($/kWh)</label>
+              <input type="number" id="electricity-cost" value="0.15" min="0.01" max="2.00" step="0.01" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Overhead, Failure Risk & Markup</legend>
+          <div class="grid-3">
+            <div class="form-group">
+              <label for="failure-risk">Failure Buffer (%)</label>
+              <input type="number" id="failure-risk" value="10" min="0" max="100" step="1" title="Margin to cover failed prints">
+            </div>
+            <div class="form-group">
+              <label for="labor-rate">Post-Processing ($/hr)</label>
+              <input type="number" id="labor-rate" value="15.00" min="0" max="200" step="0.50">
+            </div>
+            <div class="form-group">
+              <label for="labor-time">Labor Time (Mins)</label>
+              <input type="number" id="labor-time" value="15" min="0" max="300" step="1">
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="profit-margin">Target Profit Margin (%)</label>
+              <input type="number" id="profit-margin" value="50" min="0" max="500" step="5">
+            </div>
+            <div class="form-group">
+              <label for="depreciation">Printer Wear / Depr. ($)</label>
+              <input type="number" id="depreciation" value="0.50" min="0" max="20" step="0.10">
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button type="submit" id="btn-save-job" class="btn primary full-width">💾 Save Print Job to Ledger</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right Column: Results Dashboard & Saved Ledger -->
+    <div class="results-column">
+      <!-- Live Calculation Dashboard -->
+      <section class="panel results-panel">
+        <h2>📊 Cost & Pricing Breakdown</h2>
+        
+        <div class="metric-hero">
+          <div class="hero-card primary">
+            <span class="hero-label">Suggested Retail Price</span>
+            <span id="res-retail-price" class="hero-value">$14.28</span>
+            <span id="res-margin-note" class="hero-sub">50% markup over total cost</span>
+          </div>
+          <div class="hero-card">
+            <span class="hero-label">Total Direct Cost</span>
+            <span id="res-total-cost" class="hero-value">$9.52</span>
+            <span id="res-cost-per-g" class="hero-sub">$0.025 / gram</span>
+          </div>
+        </div>
+
+        <div class="breakdown-grid">
+          <div class="breakdown-item">
+            <span class="b-label">Filament Material Cost</span>
+            <span id="res-filament-cost" class="b-value">$3.64</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="b-label">Electricity Consumption</span>
+            <span id="res-electric-cost" class="b-value">$0.14</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="b-label">Failure Risk Buffer</span>
+            <span id="res-failure-cost" class="b-value">$0.38</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="b-label">Labor & Post-Processing</span>
+            <span id="res-labor-cost" class="b-value">$3.75</span>
+          </div>
+          <div class="breakdown-item">
+            <span class="b-label">Printer Wear & Depr.</span>
+            <span id="res-depr-cost" class="b-value">$0.50</span>
+          </div>
+          <div class="breakdown-item highlight">
+            <span class="b-label">Net Profit Estimate</span>
+            <span id="res-profit-amount" class="b-value">$4.76</span>
+          </div>
+        </div>
+
+        <!-- Visual Cost Breakdown Bar -->
+        <div class="cost-bar-container">
+          <div class="cost-bar-legend">
+            <span>Cost Composition Ratio</span>
+          </div>
+          <div id="cost-progress-bar" class="cost-progress-bar">
+            <div id="bar-filament" class="bar-segment" style="width: 40%" title="Filament"></div>
+            <div id="bar-electric" class="bar-segment" style="width: 5%" title="Electricity"></div>
+            <div id="bar-failure" class="bar-segment" style="width: 5%" title="Failure Risk"></div>
+            <div id="bar-labor" class="bar-segment" style="width: 40%" title="Labor"></div>
+            <div id="bar-depr" class="bar-segment" style="width: 10%" title="Depreciation"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved Print Jobs Ledger -->
+      <section class="panel ledger-panel">
+        <div class="ledger-header">
+          <h2>📁 Saved Print Job Ledger</h2>
+          <button id="btn-clear-ledger" class="btn secondary small">Clear All</button>
+        </div>
+
+        <div class="table-responsive">
+          <table id="ledger-table">
+            <thead>
+              <tr>
+                <th>Job Name</th>
+                <th>Material</th>
+                <th>Weight</th>
+                <th>Time</th>
+                <th>Total Cost</th>
+                <th>Retail</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody">
+              <!-- Populated dynamically via JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <p>AuraSlice Lab • Local-First 3D Printing Economics & Filament Estimator • No server transmission.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
