@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraType: Responsive CSS Clamp & Fluid Typography Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="4 7 4 4 20 4 20 7"></polyline>
+                    <line x1="9" y1="20" x2="15" y2="20"></line>
+                    <line x1="12" y1="4" x2="12" y2="20"></line>
+                </svg>
+            </div>
+            <div>
+                <h1>AuraType</h1>
+                <p class="subtitle">Precision Fluid Typography & CSS Clamp Generator</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-reset" class="btn btn-outline" title="Reset to defaults">Reset Defaults</button>
+            <button id="btn-export" class="btn btn-primary" title="Export CSS stylesheet">Export CSS File</button>
+        </div>
+    </header>
+
+    <main class="app-layout">
+        <!-- Control Panel -->
+        <aside class="control-panel">
+            <section class="panel-section">
+                <h2>Viewport Range</h2>
+                <div class="control-grid">
+                    <div class="input-group">
+                        <label for="min-vw">Min Viewport (px)</label>
+                        <input type="number" id="min-vw" value="320" min="200" max="1000" step="10">
+                    </div>
+                    <div class="input-group">
+                        <label for="max-vw">Max Viewport (px)</label>
+                        <input type="number" id="max-vw" value="1440" min="800" max="3000" step="10">
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>Base & Scale</h2>
+                <div class="input-group">
+                    <label for="base-font">Base Font Size (px)</label>
+                    <input type="number" id="base-font" value="16" min="12" max="24" step="1">
+                </div>
+                <div class="input-group">
+                    <label for="scale-ratio">Modular Scale Ratio</label>
+                    <select id="scale-ratio">
+                        <option value="1.067">Minor Second (1.067)</option>
+                        <option value="1.125">Major Second (1.125)</option>
+                        <option value="1.200">Minor Third (1.200)</option>
+                        <option value="1.250" selected>Major Third (1.250)</option>
+                        <option value="1.333">Perfect Fourth (1.333)</option>
+                        <option value="1.414">Augmented Fourth (1.414)</option>
+                        <option value="1.500">Perfect Fifth (1.500)</option>
+                        <option value="1.618">Golden Ratio (1.618)</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>Scale Multiplier</h2>
+                <p class="section-hint">Fine-tune how rapidly sizes grow across tiers.</p>
+                <div class="input-group">
+                    <label for="growth-factor">Fluid Scaling Multiplier</label>
+                    <input type="range" id="growth-factor" value="1.2" min="1.0" max="1.8" step="0.05">
+                    <div class="range-value"><span id="growth-val">1.20</span>x</div>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>Typography Settings</h2>
+                <div class="input-group">
+                    <label for="body-line-height">Body Line Height</label>
+                    <input type="number" id="body-line-height" value="1.5" min="1.1" max="2.2" step="0.05">
+                </div>
+                <div class="input-group">
+                    <label for="heading-line-height">Heading Line Height</label>
+                    <input type="number" id="heading-line-height" value="1.2" min="1.0" max="1.8" step="0.05">
+                </div>
+            </section>
+        </aside>
+
+        <!-- Main Workspace -->
+        <section class="workspace">
+            <div class="tab-bar">
+                <button class="tab-btn active" data-tab="preview">Live Typography Preview</button>
+                <button class="tab-btn" data-tab="code">Generated CSS Code</button>
+                <button class="tab-btn" data-tab="calculator">Viewport Simulator</button>
+            </div>
+
+            <!-- Preview Tab -->
+            <div id="tab-preview" class="tab-content active">
+                <div class="preview-toolbar">
+                    <div class="preview-font-selector">
+                        <label for="preview-font-family">Font Family:</label>
+                        <select id="preview-font-family">
+                            <option value="system-ui, -apple-system, sans-serif">System Sans-Serif</option>
+                            <option value="Georgia, Cambria, serif">Classic Serif</option>
+                            <option value="'Courier New', Courier, monospace">Monospace Code</option>
+                            <option value="Impact, Charcoal, sans-serif">Heavy Impact</option>
+                        </select>
+                    </div>
+                    <div class="preview-theme-toggle">
+                        <button id="btn-theme" class="btn btn-outline btn-sm">Toggle Dark Preview</button>
+                    </div>
+                </div>
+
+                <div id="typography-preview-card" class="preview-canvas">
+                    <div class="preview-inner">
+                        <span class="tier-tag">Display / Hero (clamp-6)</span>
+                        <h1 class="type-display editable-text" contenteditable="true" spellcheck="false">Crafting Immersive Digital Experiences</h1>
+
+                        <span class="tier-tag">Heading 1 (clamp-5)</span>
+                        <h2 class="type-h1 editable-text" contenteditable="true" spellcheck="false">Responsive Fluid Type Scales Without Media Queries</h2>
+
+                        <span class="tier-tag">Heading 2 (clamp-4)</span>
+                        <h3 class="type-h2 editable-text" contenteditable="true" spellcheck="false">Designed for modern UI systems and readable viewports</h3>
+
+                        <span class="tier-tag">Heading 3 (clamp-3)</span>
+                        <h4 class="type-h3 editable-text" contenteditable="true" spellcheck="false">Fluid modular scale calculation made effortless</h4>
+
+                        <span class="tier-tag">Body Regular (clamp-2)</span>
+                        <p class="type-body editable-text" contenteditable="true" spellcheck="false">
+                            Typography is the foundation of digital hierarchy. By harnessing CSS <code>clamp()</code> functions calculated smoothly between defined minimum and maximum viewport boundaries, web interfaces remain perfectly proportioned on miniature smartphone screens and expansive ultra-wide desktop monitors alike.
+                        </p>
+
+                        <span class="tier-tag">Small / Caption (clamp-1)</span>
+                        <p class="type-small editable-text" contenteditable="true" spellcheck="false">Published by AuraType Fluid Engine • Local CSS Calculation Studio</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Code Tab -->
+            <div id="tab-code" class="tab-content">
+                <div class="code-header">
+                    <div class="code-info">
+                        <h3>CSS Custom Properties & Utility Classes</h3>
+                        <p>Copy and paste directly into your project's stylesheet.</p>
+                    </div>
+                    <button id="btn-copy-code" class="btn btn-primary btn-sm">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        Copy CSS Code
+                    </button>
+                </div>
+                <pre class="code-output-box"><code id="css-code-display">/* Generating CSS... */</code></pre>
+            </div>
+
+            <!-- Calculator Table Tab -->
+            <div id="tab-calculator" class="tab-content">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Scale Breakdown & Calculated Values</h3>
+                        <p>Detailed breakdown of font sizes across all 6 tiers.</p>
+                    </div>
+                    <table class="type-breakdown-table">
+                        <thead>
+                            <tr>
+                                <th>Tier</th>
+                                <th>Name</th>
+                                <th>Min Size (Mobile)</th>
+                                <th>Max Size (Desktop)</th>
+                                <th>Calculated Clamp() Formula</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="breakdown-table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="toast" class="toast hidden">CSS code copied to clipboard successfully!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
