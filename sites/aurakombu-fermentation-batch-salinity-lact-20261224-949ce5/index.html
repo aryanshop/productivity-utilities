@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraKombu: Fermentation Batch Salinity & Lacto-Fermentation Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <span class="logo-icon">🏺</span>
+        <h1>AuraKombu</h1>
+      </div>
+      <p class="subtitle">Precision Lacto-Fermentation Brine & Salinity Laboratory</p>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Left Panel: Calculator Controls -->
+    <section class="panel control-panel">
+      <h2>Batch Parameters</h2>
+      
+      <div class="form-group">
+        <label for="calcMethod">Calculation Method</label>
+        <select id="calcMethod">
+          <option value="total">Total Weight Brine (% of Veg + Water)</option>
+          <option value="brine">Brine-Only (% of Water Weight)</option>
+          <option value="dry">Dry Salting (% of Vegetable Weight)</option>
+        </select>
+        <small id="methodDesc" class="help-text">Calculates salt based on total combined mass of vegetables and water.</small>
+      </div>
+
+      <div class="input-grid">
+        <div class="form-group">
+          <label for="vegWeight">Vegetable Weight (<span id="vegUnitLabel">g</span>)</label>
+          <input type="number" id="vegWeight" value="1000" min="1" step="1">
+        </div>
+        <div class="form-group" id="waterWeightGroup">
+          <label for="waterWeight">Water Volume (<span id="waterUnitLabel">ml</span>)</label>
+          <input type="number" id="waterWeight" value="600" min="0" step="1">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="label-with-value">
+          <label for="salinityTarget">Target Salinity (%)</label>
+          <span id="salinityValDisplay" class="badge">2.5%</span>
+        </div>
+        <input type="range" id="salinityTarget" min="1.0" max="6.0" step="0.1" value="2.5">
+        <div class="range-ticks">
+          <span>1.0% (Mild)</span>
+          <span>2.5% (Standard)</span>
+          <span>4.0% (Hot Sauce)</span>
+          <span>6.0% (Heavy)</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="saltType">Salt Density / Type</label>
+        <select id="saltType">
+          <option value="1.0">Fine Sea Salt / Table Salt (100% density)</option>
+          <option value="1.25">Kosher Salt - Diamond Crystal (~1.25x vol)</option>
+          <option value="0.85">Kosher Salt - Morton (~0.85x vol)</option>
+          <option value="1.1">Coarse Sea Salt (~1.1x vol)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="fermentStyle">Ferment Profile Preset</label>
+        <select id="fermentStyle">
+          <option value="custom">Custom Blend</option>
+          <option value="kraut">Classic Sauerkraut (Dry Salting, 2.0%)</option>
+          <option value="kimchi">Traditional Kimchi Paste (3.0%)</option>
+          <option value="pickle">Whole Cucumber Pickles (Brine, 3.5%)</option>
+          <option value="hotsauce">Fermented Hot Pepper Mash (2.5%)</option>
+          <option value="garlic">Lacto Honey Garlic (2.0%)</option>
+        </select>
+      </div>
+
+      <div class="action-row">
+        <button id="btnSaveLog" class="btn btn-primary">+ Save to Ferment Log</button>
+        <button id="btnReset" class="btn btn-secondary">Reset Defaults</button>
+      </div>
+    </section>
+
+    <!-- Right Panel: Results & Analytics -->
+    <section class="panel output-panel">
+      <h2>Formula Breakdown</h2>
+      
+      <div class="metrics-grid">
+        <div class="metric-card highlight">
+          <span class="metric-label">Exact Salt Required</span>
+          <span class="metric-value" id="resSaltGrams">40.0 g</span>
+          <span class="metric-sub" id="resSaltVolume">~2.8 tbsp fine salt</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Total Batch Weight</span>
+          <span class="metric-value" id="resTotalMass">1,640 g</span>
+          <span class="metric-sub" id="resTotalVolume">~1.64 L volume</span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Calculated Salinity</span>
+          <span class="metric-value" id="resActualSalinity">2.5%</span>
+          <span class="metric-sub" id="resSafetyStatus">Safe Lacto Zone</span>
+        </div>
+      </div>
+
+      <div class="breakdown-details">
+        <h3>Proportion Analysis</h3>
+        <div class="progress-bar-container">
+          <div id="ratioBarVeg" class="bar-segment veg" style="width: 62.5%">Veg (62.5%)</div>
+          <div id="ratioBarWater" class="bar-segment water" style="width: 35.0%">Water (35%)</div>
+          <div id="ratioBarSalt" class="bar-segment salt" style="width: 2.5%">Salt</div>
+        </div>
+        
+        <ul class="specs-list">
+          <li><strong>Water-to-Vegetable Ratio:</strong> <span id="resRatio">0.60 : 1</span></li>
+          <li><strong>Estimated Mason Jar Size Needed:</strong> <span id="resJarSize">1.5 Quart / 1.5 Liter Jar</span></li>
+          <li><strong>Microbial Safety Profile:</strong> <span id="resSafetyNote">Optimal range for halting putrefactive bacteria while encouraging lactic acid bacteria (L. plantarum).</span></li>
+        </ul>
+      </div>
+
+      <!-- Fermentation Log Section -->
+      <div class="log-section">
+        <div class="log-header">
+          <h3>Active Ferment Log (<span id="logCount">0</span>)</h3>
+          <button id="btnClearLogs" class="btn btn-text">Clear All</button>
+        </div>
+        <div id="logContainer" class="log-container">
+          <p class="empty-state">No active ferments logged yet. Configure your recipe and click "Save to Ferment Log".</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>AuraKombu Laboratory &bull; Client-Side Lacto-Fermentation Calculator &bull; Keep Your Microbes Happy</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
