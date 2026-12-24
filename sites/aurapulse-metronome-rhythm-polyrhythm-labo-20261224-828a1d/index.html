@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPulse: Metronome Rhythm & Polyrhythm Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon"></div>
+                <h1>Aura<span>Pulse</span></h1>
+            </div>
+            <p class="subtitle">Precision Metronome & Polyrhythm Laboratory</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Control Panel -->
+            <section class="panel control-panel">
+                <h2>Tempo & Meter</h2>
+                
+                <!-- Tempo Display & Control -->
+                <div class="tempo-box">
+                    <div class="tempo-readout">
+                        <span id="tempo-value">120</span>
+                        <span class="tempo-unit">BPM</span>
+                    </div>
+                    <div class="tempo-slider-group">
+                        <button class="btn-stepper" id="btn-minus">-</button>
+                        <input type="range" id="tempo-slider" min="30" max="300" value="120">
+                        <button class="btn-stepper" id="btn-plus">+</button>
+                    </div>
+                    <div class="tempo-tags">
+                        <button class="tag-btn" data-tempo="60">Largo (60)</button>
+                        <button class="tag-btn" data-tempo="90">Andante (90)</button>
+                        <button class="tag-btn" data-tempo="120" class="active">Allegro (120)</button>
+                        <button class="tag-btn" data-tempo="160">Presto (160)</button>
+                    </div>
+                </div>
+
+                <!-- Tap Tempo -->
+                <button class="btn-tap" id="btn-tap">TAP TEMPO</button>
+
+                <!-- Time Signature & Subdivision -->
+                <div class="settings-row">
+                    <div class="control-group">
+                        <label for="time-sig">Time Signature</label>
+                        <select id="time-sig">
+                            <option value="4/4" selected>4/4 (Common)</option>
+                            <option value="3/4">3/4 (Waltz)</option>
+                            <option value="2/4">2/4 (March)</option>
+                            <option value="6/8">6/8 (Compound)</option>
+                            <option value="5/4">5/4 (Asymmetric)</option>
+                            <option value="7/8">7/8 (Asymmetric)</option>
+                            <option value="1/4">1/4 (Single)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="subdivision">Subdivision</label>
+                        <select id="subdivision">
+                            <option value="1" selected>Quarter Notes (1)</option>
+                            <option value="2">Eighth Notes (2)</option>
+                            <option value="3">Triplets (3)</option>
+                            <option value="4">Sixteenth Notes (4)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Sound & Tone Profile -->
+                <div class="settings-row">
+                    <div class="control-group">
+                        <label for="sound-profile">Sound Profile</label>
+                        <select id="sound-profile">
+                            <option value="woodblock" selected>Woodblock</option>
+                            <option value="cowbell">Cowbell</option>
+                            <option value="beep">Digital Beep</option>
+                            <option value="rimshot">Rimshot</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="volume-slider">Master Volume</label>
+                        <input type="range" id="volume-slider" min="0" max="100" value="80">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Visual & Polyrhythm Workspace -->
+            <section class="workspace">
+                <!-- Main Transport & Visual Beat Display -->
+                <div class="transport-card">
+                    <div class="visual-display">
+                        <div class="pendulum-track">
+                            <div class="pendulum-bob" id="pendulum-bob"></div>
+                        </div>
+                        <div class="beat-dots-container" id="beat-dots">
+                            <!-- Dynamically populated beat nodes -->
+                        </div>
+                    </div>
+
+                    <div class="transport-actions">
+                        <button class="btn-primary" id="btn-start">START PLAYBACK</button>
+                        <button class="btn-secondary" id="btn-reset">RESET</button>
+                    </div>
+                </div>
+
+                <!-- Polyrhythm Laboratory Card -->
+                <div class="poly-card">
+                    <div class="card-header">
+                        <h3>Polyrhythm Laboratory</h3>
+                        <label class="switch-label">
+                            <input type="checkbox" id="poly-toggle">
+                            <span class="slider-switch"></span> Enable Poly
+                        </label>
+                    </div>
+                    <div class="poly-controls" id="poly-controls-area">
+                        <div class="control-group">
+                            <label for="poly-primary">Primary Beat (A)</label>
+                            <select id="poly-primary">
+                                <option value="2">2 Beats</option>
+                                <option value="3" selected>3 Beats</option>
+                                <option value="4">4 Beats</option>
+                                <option value="5">5 Beats</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label for="poly-secondary">Against (B)</label>
+                            <select id="poly-secondary">
+                                <option value="3">3 Beats</option>
+                                <option value="4" selected>4 Beats</option>
+                                <option value="5">5 Beats</option>
+                                <option value="7">7 Beats</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="poly-visual" id="poly-visual">
+                        <div class="poly-track-label">Layer A: <span id="lbl-poly-a">3</span></div>
+                        <div class="poly-nodes" id="poly-nodes-a"></div>
+                        <div class="poly-track-label">Layer B: <span id="lbl-poly-b">4</span></div>
+                        <div class="poly-nodes" id="poly-nodes-b"></div>
+                    </div>
+                </div>
+
+                <!-- Rhythm Stats & Session Log -->
+                <div class="stats-card">
+                    <div class="stat-box">
+                        <span class="stat-label">Elapsed Time</span>
+                        <span class="stat-value" id="stat-time">00:00</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Beats Rendered</span>
+                        <span class="stat-value" id="stat-beats">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Bars Completed</span>
+                        <span class="stat-value" id="stat-bars">0</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraPulse Metronome Laboratory &bull; Built with Vanilla Web Audio API & CSS</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
