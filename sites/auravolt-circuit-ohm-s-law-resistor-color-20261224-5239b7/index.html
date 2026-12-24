@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVolt: Circuit Ohm's Law & Resistor Color Code Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">⚡</span>
+                <div>
+                    <h1>AuraVolt</h1>
+                    <p class="subtitle">Circuit Ohm's Law & Resistor Color Code Laboratory</p>
+                </div>
+            </div>
+            <div class="tab-navigation" role="tablist">
+                <button class="tab-btn active" data-tab="ohms" role="tab" aria-selected="true">Ohm's Law & Power</button>
+                <button class="tab-btn" data-tab="resistor" role="tab" aria-selected="false">Resistor Decoder</button>
+                <button class="tab-btn" data-tab="led" role="tab" aria-selected="false">LED Resistor Calc</button>
+                <button class="tab-btn" data-tab="network" role="tab" aria-selected="false">Series / Parallel</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- TAB 1: OHM'S LAW -->
+            <section id="ohms-tab" class="lab-section active" role="tabpanel">
+                <div class="section-header">
+                    <h2>Ohm's Law & Power Calculator</h2>
+                    <p>Enter any two known values to automatically compute the remaining electrical properties.</p>
+                </div>
+
+                <div class="grid-2col">
+                    <div class="card">
+                        <h3>Variables Input</h3>
+                        <div class="input-group">
+                            <label for="volt-input">Voltage (V)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="volt-input" placeholder="e.g. 12" step="any">
+                                <span class="unit">Volts</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="curr-input">Current (I)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="curr-input" placeholder="e.g. 0.5" step="any">
+                                <span class="unit">Amps</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="res-input">Resistance (R)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="res-input" placeholder="e.g. 24" step="any">
+                                <span class="unit">Ohms (Ω)</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="pow-input">Power (P)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="pow-input" placeholder="e.g. 6" step="any">
+                                <span class="unit">Watts (W)</span>
+                            </div>
+                        </div>
+                        <div class="button-row">
+                            <button id="clear-ohms" class="btn secondary">Reset Values</button>
+                            <button id="save-ohms" class="btn primary">Save to Log</button>
+                        </div>
+                    </div>
+
+                    <div class="card output-card">
+                        <h3>Computed Results & Formula Wheel</h3>
+                        <div class="results-display" id="ohms-results">
+                            <div class="result-item">
+                                <span class="r-label">Voltage (V)</span>
+                                <span class="r-value" id="res-v">—</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="r-label">Current (I)</span>
+                                <span class="r-value" id="res-i">—</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="r-label">Resistance (R)</span>
+                                <span class="r-value" id="res-r">—</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="r-label">Power Dissipation (P)</span>
+                                <span class="r-value" id="res-p">—</span>
+                            </div>
+                        </div>
+                        <div class="formula-box">
+                            <h4>Active Relationship</h4>
+                            <p id="formula-desc">Enter two parameters above to calculate the missing electrical values.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: RESISTOR COLOR CODE -->
+            <section id="resistor-tab" class="lab-section" role="tabpanel" hidden>
+                <div class="section-header">
+                    <h2>Resistor Color Code Decoder</h2>
+                    <p>Select the color bands to decode the resistance value, tolerance, and temperature coefficient.</p>
+                </div>
+
+                <div class="card resistor-visual-card">
+                    <div class="resistor-body">
+                        <div class="lead left"></div>
+                        <div class="body-cylinder">
+                            <div class="color-band" id="band1-preview" style="background-color: #8B4513;"></div>
+                            <div class="color-band" id="band2-preview" style="background-color: #000000;"></div>
+                            <div class="color-band" id="band3-preview" style="background-color: #FF0000;"></div>
+                            <div class="color-band" id="band4-preview" style="background-color: #D4AF37;"></div>
+                            <div class="color-band" id="band5-preview" style="background-color: #808080;" hidden></div>
+                        </div>
+                        <div class="lead right"></div>
+                    </div>
+                    <div class="resistor-output-banner">
+                        <div>
+                            <span class="label">Decoded Value</span>
+                            <h2 id="decoded-ohm-value">1 kΩ</h2>
+                        </div>
+                        <div>
+                            <span class="label">Tolerance & Temp</span>
+                            <h3 id="decoded-tolerance">±5%</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="band-selectors-grid">
+                        <div class="selector-col">
+                            <label for="band1-select">Band 1 (First Digit)</label>
+                            <select id="band1-select">
+                                <option value="0">Black (0)</option>
+                                <option value="1" selected>Brown (1)</option>
+                                <option value="2">Red (2)</option>
+                                <option value="3">Orange (3)</option>
+                                <option value="4">Yellow (4)</option>
+                                <option value="5">Green (5)</option>
+                                <option value="6">Blue (6)</option>
+                                <option value="7">Violet (7)</option>
+                                <option value="8">Grey (8)</option>
+                                <option value="9">White (9)</option>
+                            </select>
+                        </div>
+                        <div class="selector-col">
+                            <label for="band2-select">Band 2 (Second Digit)</label>
+                            <select id="band2-select">
+                                <option value="0" selected>Black (0)</option>
+                                <option value="1">Brown (1)</option>
+                                <option value="2">Red (2)</option>
+                                <option value="3">Orange (3)</option>
+                                <option value="4">Yellow (4)</option>
+                                <option value="5">Green (5)</option>
+                                <option value="6">Blue (6)</option>
+                                <option value="7">Violet (7)</option>
+                                <option value="8">Grey (8)</option>
+                                <option value="9">White (9)</option>
+                            </select>
+                        </div>
+                        <div class="selector-col" id="band3-col">
+                            <label for="band3-select">Band 3 (Multiplier / Digit)</label>
+                            <select id="band3-select">
+                                <option value="0">Black (1Ω)</option>
+                                <option value="1">Brown (10Ω)</option>
+                                <option value="2" selected>Red (100Ω)</option>
+                                <option value="3">Orange (1kΩ)</option>
+                                <option value="4">Yellow (10kΩ)</option>
+                                <option value="5">Green (100kΩ)</option>
+                                <option value="6">Blue (1MΩ)</option>
+                                <option value="7">Violet (10MΩ)</option>
+                                <option value="-1">Gold (0.1Ω)</option>
+                                <option value="-2">Silver (0.01Ω)</option>
+                            </select>
+                        </div>
+                        <div class="selector-col">
+                            <label for="band-tol-select">Tolerance Band</label>
+                            <select id="band-tol-select">
+                                <option value="1">Brown (±1%)</option>
+                                <option value="2">Red (±2%)</option>
+                                <option value="0.5">Green (±0.5%)</option>
+                                <option value="0.25">Blue (±0.25%)</option>
+                                <option value="0.1">Violet (±0.1%)</option>
+                                <option value="5" selected>Gold (±5%)</option>
+                                <option value="10">Silver (±10%)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: LED RESISTOR -->
+            <section id="led-tab" class="lab-section" role="tabpanel" hidden>
+                <div class="section-header">
+                    <h2>LED Series Resistor Calculator</h2>
+                    <p>Calculate exact series resistance and power rating required to safely drive an LED.</p>
+                </div>
+
+                <div class="grid-2col">
+                    <div class="card">
+                        <h3>LED & Supply Parameters</h3>
+                        <div class="input-group">
+                            <label for="led-source-v">Source Voltage (Vs)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="led-source-v" value="12" step="any">
+                                <span class="unit">Volts</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="led-forward-v">LED Forward Voltage (Vf)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="led-forward-v" value="2.1" step="any">
+                                <span class="unit">Volts</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="led-current-ma">LED Forward Current (If)</label>
+                            <div class="input-with-unit">
+                                <input type="number" id="led-current-ma" value="20" step="any">
+                                <span class="unit">mA</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="led-count">Number of LEDs in Series</label>
+                            <input type="number" id="led-count" value="1" min="1" max="10">
+                        </div>
+                    </div>
+
+                    <div class="card output-card">
+                        <h3>Recommended Resistor Specs</h3>
+                        <div class="results-display">
+                            <div class="result-item">
+                                <span class="r-label">Exact Resistance</span>
+                                <span class="r-value" id="led-res-exact">495 Ω</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="r-label">Standard E24/E12 Value</span>
+                                <span class="r-value highlight" id="led-res-std">510 Ω</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="r-label">Resistor Power Dissipation</span>
+                                <span class="r-value" id="led-res-power">0.20 W</span>
+                            </div>
+                            <div class="result-item">
+                                <span class="r-label">Minimum Rating Recommendation</span>
+                                <span class="r-value" id="led-res-rating">1/4 Watt (0.25W) or higher</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: SERIES / PARALLEL -->
+            <section id="network-tab" class="lab-section" role="tabpanel" hidden>
+                <div class="section-header">
+                    <h2>Series & Parallel Resistor Networks</h2>
+                    <p>Calculate equivalent resistance for multiple resistors connected in series or parallel.</p>
+                </div>
+
+                <div class="card">
+                    <div class="flex-row-header">
+                        <h3>Resistor List (Ohms)</h3>
+                        <div class="network-mode-toggle">
+                            <button class="mode-btn active" data-mode="series">Series</button>
+                            <button class="mode-btn" data-mode="parallel">Parallel</button>
+                        </div>
+                    </div>
+                    
+                    <div class="resistors-input-wrapper">
+                        <div class="resistor-row-inputs" id="resistor-rows">
+                            <div class="res-input-row">
+                                <input type="number" class="net-res-val" value="100" step="any">
+                                <span class="unit">Ω</span>
+                                <button class="btn-icon remove-row" title="Remove Resistor">×</button>
+                            </div>
+                            <div class="res-input-row">
+                                <input type="number" class="net-res-val" value="220" step="any">
+                                <span class="unit">Ω</span>
+                                <button class="btn-icon remove-row" title="Remove Resistor">×</button>
+                            </div>
+                            <div class="res-input-row">
+                                <input type="number" class="net-res-val" value="470" step="any">
+                                <span class="unit">Ω</span>
+                                <button class="btn-icon remove-row" title="Remove Resistor">×</button>
+                            </div>
+                        </div>
+                        <button id="add-res-row-btn" class="btn secondary mt-12">+ Add Resistor</button>
+                    </div>
+
+                    <div class="network-result-box">
+                        <span class="label">Equivalent Resistance (R<sub>eq</sub>)</span>
+                        <h2 id="network-eq-val">790 Ω</h2>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SAVED LOGS DRAWER -->
+            <div class="card mt-24">
+                <div class="flex-row-header">
+                    <h3>Session Calculation Log</h3>
+                    <button id="clear-log" class="btn secondary">Clear Log</button>
+                </div>
+                <div class="table-responsive">
+                    <table id="log-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Voltage (V)</th>
+                                <th>Current (I)</th>
+                                <th>Resistance (R)</th>
+                                <th>Power (P)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-tbody">
+                            <tr class="empty-row">
+                                <td colspan="5">No saved calculations yet. Use the Ohm's Law tab to log calculations.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraVolt Electrical Laboratory • Client-side Engineering Utility • No data leaves your browser.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
