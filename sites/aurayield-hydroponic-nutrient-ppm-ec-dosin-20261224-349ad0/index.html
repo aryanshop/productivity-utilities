@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraYield: Hydroponic Nutrient PPM, EC & Dosing Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="brand">
+                <span class="logo-icon">⚛</span>
+                <h1>AuraYield</h1>
+            </div>
+            <p class="subtitle">Hydroponic Nutrient PPM, EC & Dosing Laboratory</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Control Panels Grid -->
+        <div class="control-grid">
+            
+            <!-- Section 1: Reservoir Setup -->
+            <section class="panel">
+                <h2>1. Reservoir Parameters</h2>
+                <div class="form-group">
+                    <label for="reservoirSize">Reservoir Capacity</label>
+                    <div class="input-row">
+                        <input type="number" id="reservoirSize" value="50" min="1" max="1000" step="1">
+                        <select id="volumeUnit">
+                            <option value="gal" selected>Gallons (US)</option>
+                            <option value="L">Liters (L)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cropPreset">Target Crop Profile</label>
+                    <select id="cropPreset">
+                        <option value="leafy">Leafy Greens (Lettuce, Spinach) - EC 1.0 - 1.4</option>
+                        <option value="herbs">Culinary Herbs (Basil, Mint) - EC 1.2 - 1.6</option>
+                        <option value="fruiting" selected>Fruiting Crops (Tomatoes, Peppers) - EC 2.0 - 2.8</option>
+                        <option value="berries">Strawberries & Berries - EC 1.4 - 1.8</option>
+                        <option value="custom">Custom Target Profile</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="targetEcMin">Target EC Min (mS/cm)</label>
+                        <input type="number" id="targetEcMin" value="2.0" min="0.2" max="5.0" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label for="targetEcMax">Target EC Max (mS/cm)</label>
+                        <input type="number" id="targetEcMax" value="2.6" min="0.2" max="5.0" step="0.1">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="baseEc">Source Water EC</label>
+                        <input type="number" id="baseEc" value="0.2" min="0.0" max="1.5" step="0.05">
+                    </div>
+                    <div class="form-group">
+                        <label for="ppmScale">PPM Conversion Scale</label>
+                        <select id="ppmScale">
+                            <option value="500" selected>500 Scale (NaCl)</option>
+                            <option value="700">700 Scale (442 / KCl)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Nutrient Formula Selection -->
+            <section class="panel">
+                <h2>2. Nutrient Formula & Additives</h2>
+                <div class="form-group">
+                    <label for="formulaType">Nutrient Line / Formula</label>
+                    <select id="formulaType">
+                        <option value="general_hydroponics" selected>General Hydroponics FloraSeries (3-Part)</option>
+                        <option value="masterblend">Masterblend Tomato 4-18-38 (Dry + Epsom + Calcinit)</option>
+                        <option value="canna">Canna Aqua Vega & Flores (2-Part)</option>
+                        <option value="advanced">Advanced Nutrients Sensi (2-Part)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dilutionRatio">Concentration Strength Multiplier</label>
+                    <div class="slider-group">
+                        <input type="range" id="dilutionRatio" min="0.2" max="1.5" step="0.05" value="1.0">
+                        <span id="dilutionRatioVal">100% (Standard)</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Optional Additives / Supplements</label>
+                    <div class="checkbox-grid">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addCalMag" checked>
+                            <span>Cal-Mag Supplement (+0.3 EC)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addSilica">
+                            <span>Liquid Silica (pH Up / Stalks)</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addRootInoculant" checked>
+                            <span>Beneficial Microbes / Mycorrhizae</span>
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="addBloomBooster">
+                            <span>PK Bloom Booster (Mid/Late Flower)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="btnCalculate" class="btn btn-primary">Calculate Dosing Mix</button>
+                    <button id="btnSaveRecipe" class="btn btn-secondary">Save to Local Profiles</button>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Results Dashboard -->
+        <section class="dashboard-section">
+            <h2>3. Solution Metrics & Dosing Schedule</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Calculated EC</span>
+                    <span class="metric-value" id="resEc">2.4</span>
+                    <span class="metric-sub">mS/cm</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Calculated PPM</span>
+                    <span class="metric-value" id="resPpm">1200</span>
+                    <span class="metric-sub" id="resPpmLabel">PPM (500 Scale)</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Target Range Match</span>
+                    <span class="metric-value badge-optimal" id="resMatch">Optimal</span>
+                    <span class="metric-sub" id="resMatchSub">Within 2.0 - 2.6 EC</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Water Volume</span>
+                    <span class="metric-value" id="resVolMetric">50 gal</span>
+                    <span class="metric-sub" id="resVolMetricL">189.27 Liters</span>
+                </div>
+            </div>
+
+            <!-- Dosing Breakdown Table -->
+            <div class="table-container">
+                <h3>Precise Dosing Amounts for Reservoir</h3>
+                <table id="dosingTable">
+                    <thead>
+                        <tr>
+                            <th>Component / Nutrient</th>
+                            <th>Role / Function</th>
+                            <th>Dose Rate</th>
+                            <th>Total Amount Required</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dosingTableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Water Quality & Tips -->
+            <div class="info-grid">
+                <div class="info-box">
+                    <h4>pH & Environment Guidelines</h4>
+                    <ul>
+                        <li><strong>Optimal pH Range:</strong> 5.5 - 6.5 (5.8 is ideal for most hydroponic crops).</li>
+                        <li><strong>Water Temperature:</strong> Keep reservoir between 18°C - 21°C (65°F - 70°F) to ensure maximum dissolved oxygen.</li>
+                        <li><strong>Mixing Order:</strong> Always add Micro first, mix thoroughly, then Grow and Bloom. Never mix concentrated nutrients together directly.</li>
+                    </ul>
+                </div>
+                <div class="info-box">
+                    <h4>Saved Local Recipes</h4>
+                    <div id="savedRecipesList" class="saved-list">
+                        <p class="empty-msg">No saved custom profiles yet. Click 'Save to Local Profiles' to store your mix.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraYield Hydroponic Laboratory &bull; Client-side utility with local storage persistence.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
