@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPulse: Ergonomic Breathing & Vagus Nerve Regulation Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="pulse-dot"></div>
+                <h1>AuraPulse</h1>
+            </div>
+            <p class="subtitle">Vagus Nerve Regulation & Breathwork Laboratory</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Control Panel -->
+            <section class="panel control-panel" aria-label="Control Panel">
+                <h2>Pattern Architecture</h2>
+                <div class="form-group">
+                    <label for="patternSelect">Select Breathing Technique</label>
+                    <select id="patternSelect">
+                        <option value="box">Box Breathing (4-4-4-4) - Focus & Calm</option>
+                        <option value="relax478">Relaxation (4-7-8) - Sleep & Anxiety</option>
+                        <option value="coherent">Coherent Resonance (5-5) - Heart Rate Variability</option>
+                        <option value="energize">Energizing (6-2-4-2) - Alertness</option>
+                        <option value="custom">Custom Pattern</option>
+                    </select>
+                </div>
+
+                <div id="customControls" class="custom-controls hidden">
+                    <div class="timing-inputs">
+                        <div class="time-input">
+                            <label for="inhaleTime">Inhale (s)</label>
+                            <input type="number" id="inhaleTime" min="1" max="20" value="4">
+                        </div>
+                        <div class="time-input">
+                            <label for="hold1Time">Hold 1 (s)</label>
+                            <input type="number" id="hold1Time" min="0" max="20" value="4">
+                        </div>
+                        <div class="time-input">
+                            <label for="exhaleTime">Exhale (s)</label>
+                            <input type="number" id="exhaleTime" min="1" max="20" value="4">
+                        </div>
+                        <div class="time-input">
+                            <label for="hold2Time">Hold 2 (s)</label>
+                            <input type="number" id="hold2Time" min="0" max="20" value="4">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sessionDuration">Session Duration</label>
+                        <select id="sessionDuration">
+                            <option value="1">1 Minute (Quick Reset)</option>
+                            <option value="3" selected>3 Minutes (Standard)</option>
+                            <option value="5">5 Minutes (Deep Focus)</option>
+                            <option value="10">10 Minutes (Extended)</option>
+                            <option value="0">Infinite / Unbounded</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="audioToggle">Audio Guidance</label>
+                        <select id="audioToggle">
+                            <option value="soft">Soft Chime Tone</option>
+                            <option value="drone">Harmonic Drone + Chime</option>
+                            <option value="mute">Mute (Visual Only)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="startBtn" class="btn btn-primary">Start Session</button>
+                    <button id="pauseBtn" class="btn btn-secondary" disabled>Pause</button>
+                    <button id="resetBtn" class="btn btn-outline">Reset</button>
+                </div>
+
+                <div class="stats-box">
+                    <div class="stat-item">
+                        <span class="stat-label">Completed Today</span>
+                        <span id="statSessions" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Minutes</span>
+                        <span id="statMinutes" class="stat-value">0m</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Current Streak</span>
+                        <span id="statStreak" class="stat-value">0 days</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualization Stage -->
+            <section class="panel stage-panel" aria-label="Breathing Visualization Stage">
+                <div class="stage-header">
+                    <div id="phaseIndicator" class="phase-indicator">Ready to Begin</div>
+                    <div id="countdownTimer" class="countdown-timer">03:00</div>
+                </div>
+
+                <div class="breathing-stage">
+                    <div class="breathing-ring" id="breathingRing">
+                        <div class="inner-orb" id="innerOrb">
+                            <span id="phaseText" class="phase-text">Press Start</span>
+                            <span id="phaseTimer" class="phase-timer"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stage-footer">
+                    <div class="ambient-indicator">
+                        <span class="dot-indicator" id="audioIndicator"></span>
+                        <span id="ambientStatus">Audio ready</span>
+                    </div>
+                    <button id="themeToggleBtn" class="btn-icon" title="Toggle High Contrast Theme">⚡</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Session Log & Science Guide -->
+        <section class="panel info-panel">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="scienceTab">Vagus Nerve Science</button>
+                <button class="tab-btn" data-tab="historyTab">Session History & Logs</button>
+            </div>
+
+            <div id="scienceTab" class="tab-content active">
+                <div class="science-grid">
+                    <div class="science-card">
+                        <h3>Parasympathetic Activation</h3>
+                        <p>Prolonged exhalations stimulate the vagus nerve, signaling the parasympathetic nervous system to lower heart rate, reduce cortisol, and calm the amygdala.</p>
+                    </div>
+                    <div class="science-card">
+                        <h3>Heart Rate Variability (HRV)</h3>
+                        <p>Coherent breathing (around 5 to 6 breaths per minute) maximizes HRV oscillations, enhancing cognitive flexibility, emotional regulation, and cardiovascular resilience.</p>
+                    </div>
+                    <div class="science-card">
+                        <h3>Box Breathing Protocol</h3>
+                        <p>Popularized by elite performers and Navy SEALs, equal-ratio pacing neutralizes acute stress responses and sharpens prefrontal cortex executive functioning.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="historyTab" class="tab-content">
+                <div class="history-header">
+                    <h3>Recent Mindfulness Sessions</h3>
+                    <button id="clearLogBtn" class="btn btn-sm btn-outline">Clear History</button>
+                </div>
+                <div class="table-responsive">
+                    <table id="historyTable">
+                        <thead>
+                            <tr>
+                                <th>Date & Time</th>
+                                <th>Technique</th>
+                                <th>Duration</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody">
+                            <tr>
+                                <td colspan="4" class="empty-row">No sessions recorded yet today. Begin your practice above.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>AuraPulse Studio &bull; Client-side autonomic regulation laboratory &bull; Local storage privacy first</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
