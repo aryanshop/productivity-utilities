@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCalc | Ergonomic Workspace & Desk Height Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">📐</span>
+                <div>
+                    <h1>AuraCalc</h1>
+                    <p class="subtitle">Ergonomic Workspace & Desk Height Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-presets" class="btn btn-secondary" aria-label="Load preset profiles">Presets</button>
+                <button id="btn-export" class="btn btn-secondary" aria-label="Export report as JSON">Export Data</button>
+                <button id="btn-reset" class="btn btn-danger" aria-label="Reset all settings">Reset</button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="workspace-grid">
+            <!-- Controls Column -->
+            <section class="panel controls-panel" aria-labelledby="controls-heading">
+                <h2 id="controls-heading" class="panel-title">Configuration Parameters</h2>
+                
+                <div class="tabs" role="tablist">
+                    <button class="tab-btn active" data-tab="anthropometry" role="tab" aria-selected="true">User Body</button>
+                    <button class="tab-btn" data-tab="furniture" role="tab" aria-selected="false">Desk & Chair</button>
+                    <button class="tab-btn" data-tab="monitor" role="tab" aria-selected="false">Displays</button>
+                </div>
+
+                <!-- Tab 1: Anthropometry -->
+                <div class="tab-content active" id="tab-anthropometry" role="tabpanel">
+                    <div class="form-group">
+                        <label for="user-height">Total Height (cm)</label>
+                        <div class="range-group">
+                            <input type="range" id="user-height-range" min="140" max="210" value="175" step="1">
+                            <input type="number" id="user-height" min="140" max="210" value="175">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="seated-eye">Seated Eye Height from Floor (cm)</label>
+                        <div class="range-group">
+                            <input type="range" id="seated-eye-range" min="100" max="150" value="115" step="1">
+                            <input type="number" id="seated-eye" min="100" max="150" value="115">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="elbow-height">Seated Elbow Height from Seat (cm)</label>
+                        <div class="range-group">
+                            <input type="range" id="elbow-height-range" min="15" max="35" value="24" step="0.5">
+                            <input type="number" id="elbow-height" min="15" max="35" value="24" step="0.5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="popliteal-height">Popliteal Height / Knee Height (cm)</label>
+                        <div class="range-group">
+                            <input type="range" id="popliteal-height-range" min="30" max="55" value="42" step="0.5">
+                            <input type="number" id="popliteal-height" min="30" max="55" value="42" step="0.5">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Furniture -->
+                <div class="tab-content" id="tab-furniture" role="tabpanel">
+                    <div class="form-group">
+                        <label for="current-desk">Current Desk Height (cm)</label>
+                        <div class="range-group">
+                            <input type="range" id="current-desk-range" min="60" max="90" value="73" step="0.5">
+                            <input type="number" id="current-desk" min="60" max="90" value="73" step="0.5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="current-seat">Current Seat Height (cm)</label>
+                        <div class="range-group">
+                            <input type="range" id="current-seat-range" min="35" max="60" value="45" step="0.5">
+                            <input type="number" id="current-seat" min="35" max="60" value="45" step="0.5">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="desk-type">Work Mode</label>
+                        <select id="desk-type" class="select-input">
+                            <option value="seated">Standard Seated Desk</option>
+                            <option value="standing">Sit-Stand Converter / Standing Desk</option>
+                            <option value="active">Active Seating / Ball Chair</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Monitor -->
+                <div class="tab-content" id="tab-monitor" role="tabpanel">
+                    <div class="form-group">
+                        <label for="monitor-size">Primary Monitor Size (inches)</label>
+                        <div class="range-group">
+                            <input type="range" id="monitor-size-range" min="20" max="49" value="27" step="1">
+                            <input type="number" id="monitor-size" min="20" max="49" value="27" step="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="viewing-dist">Viewing Distance (cm)</label>
+                        <div class="range-group">
+                            <input type="range" id="viewing-dist-range" min="40" max="100" value="65" step="1">
+                            <input type="number" id="viewing-dist" min="40" max="100" value="65" step="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="monitor-count">Monitor Configuration</label>
+                        <select id="monitor-count" class="select-input">
+                            <option value="single">Single Display</option>
+                            <option value="dual">Dual Side-by-Side Displays</option>
+                            <option value="ultrawide">Single Ultrawide / Curved</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualization & Results Column -->
+            <section class="panel viz-panel" aria-labelledby="viz-heading">
+                <h2 id="viz-heading" class="panel-title">Ergonomic Geometry Blueprint</h2>
+                
+                <div class="canvas-container">
+                    <canvas id="ergonomic-canvas" width="600" height="360" aria-label="Interactive ergonomic profile diagram"></canvas>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Optimal Desk Height</span>
+                        <span id="res-desk-height" class="metric-value">--</span>
+                        <span id="diff-desk" class="metric-diff">Target: 0 cm</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Optimal Seat Height</span>
+                        <span id="res-seat-height" class="metric-value">--</span>
+                        <span id="diff-seat" class="metric-diff">Target: 0 cm</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Monitor Eye Level Offset</span>
+                        <span id="res-monitor-top" class="metric-value">--</span>
+                        <span id="diff-monitor" class="metric-diff">Top 1/3 Screen</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Viewing Distance</span>
+                        <span id="res-view-dist" class="metric-value">--</span>
+                        <span id="diff-dist" class="metric-diff">Arm's Length</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Audit & Recommendations Column -->
+            <section class="panel audit-panel" aria-labelledby="audit-heading">
+                <div class="panel-header">
+                    <h2 id="audit-heading" class="panel-title">Ergonomic Health & Risk Audit</h2>
+                    <span id="audit-score-badge" class="score-badge score-good">Score: 85%</span>
+                </div>
+
+                <div id="recommendations-list" class="recommendations-list" role="region" aria-live="polite">
+                    <!-- Dynamically populated recommendations -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Presets Modal -->
+        <div id="presets-modal" class="modal" role="dialog" aria-hidden="true">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Select Ergonomic Profile Preset</h3>
+                    <button class="btn-close" id="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <button class="preset-card" data-preset="average-m">
+                        <h4>Standard Male (175 cm)</h4>
+                        <p>BIFMA standard percentile anthropometry for average male adult.</p>
+                    </button>
+                    <button class="preset-card" data-preset="average-f">
+                        <h4>Standard Female (162 cm)</h4>
+                        <p>BIFMA standard percentile anthropometry for average female adult.</p>
+                    </button>
+                    <button class="preset-card" data-preset="tall">
+                        <h4>Tall Stature (190 cm)</h4>
+                        <p>Optimized for long limbs, elevated desk and deep viewing setup.</p>
+                    </button>
+                    <button class="preset-card" data-preset="compact">
+                        <h4>Compact Stature (155 cm)</h4>
+                        <p>Adjusted for shorter reach, footrest requirement, and lower eye level.</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>AuraCalc Ergonomic Laboratory &bull; Client-side calculator adhering to OSHA & BIFMA G1 standards.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
