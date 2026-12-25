@@ -1,0 +1,205 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPace: Pacing & Split Time Calculator for Endurance Runners</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+            </div>
+            <div>
+                <h1>AuraPace</h1>
+                <p class="subtitle">Endurance Pacing, Split Matrix & Race Strategy Laboratory</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-save-plan" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                Save Plan
+            </button>
+            <button id="btn-export" class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Export CSV
+            </button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Configuration Sidebar -->
+        <section class="config-panel">
+            <h2>Race Parameters</h2>
+            
+            <div class="form-group">
+                <label for="race-distance">Race Distance</label>
+                <select id="race-distance">
+                    <option value="1">1 Kilometer</option>
+                    <option value="1.60934">1 Mile</option>
+                    <option value="5">5K (5 km)</option>
+                    <option value="10">10K (10 km)</option>
+                    <option value="21.0975">Half Marathon (21.1 km)</option>
+                    <option value="42.195" selected>Marathon (42.2 km)</option>
+                    <option value="50">Ultra (50 km)</option>
+                    <option value="custom">Custom Distance</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="custom-distance-group" style="display: none;">
+                <label for="custom-distance">Custom Distance Value</label>
+                <div class="input-with-unit">
+                    <input type="number" id="custom-distance" value="15" min="0.1" step="0.1">
+                    <span id="custom-unit-label">km</span>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="unit-system">Unit System</label>
+                <div class="segmented-control">
+                    <button type="button" class="seg-btn active" data-unit="km">Kilometers</button>
+                    <button type="button" class="seg-btn" data-unit="mi">Miles</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Input Calculation Mode</label>
+                <div class="segmented-control">
+                    <button type="button" class="seg-btn active" data-mode="time">Goal Time</button>
+                    <button type="button" class="seg-btn" data-mode="pace">Target Pace</button>
+                </div>
+            </div>
+
+            <!-- Goal Time Inputs -->
+            <div id="goal-time-inputs" class="form-group">
+                <label>Target Finish Time (HH:MM:SS)</label>
+                <div class="time-inputs-grid">
+                    <div class="time-input-box">
+                        <input type="number" id="goal-hours" value="3" min="0" max="24">
+                        <span>hr</span>
+                    </div>
+                    <div class="time-input-box">
+                        <input type="number" id="goal-minutes" value="30" min="0" max="59">
+                        <span>min</span>
+                    </div>
+                    <div class="time-input-box">
+                        <input type="number" id="goal-seconds" value="0" min="0" max="59">
+                        <span>sec</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Target Pace Inputs -->
+            <div id="target-pace-inputs" class="form-group" style="display: none;">
+                <label>Target Pace per <span class="pace-unit-label">km</span> (MM:SS)</label>
+                <div class="time-inputs-grid two-cols">
+                    <div class="time-input-box">
+                        <input type="number" id="pace-minutes" value="4" min="0" max="30">
+                        <span>min</span>
+                    </div>
+                    <div class="time-input-box">
+                        <input type="number" id="pace-seconds" value="58" min="0" max="59">
+                        <span>sec</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="strategy">Pacing Strategy</label>
+                <select id="strategy">
+                    <option value="even" selected>Even Split (Consistent Pace)</option>
+                    <option value="negative">Negative Split (Start Slower, Finish Faster [-5%])</option>
+                    <option value="positive">Positive Split (Conservative Finish [+5%])</option>
+                    <option value="hills">Hilly Profile (Adjusted for Elevation)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="runner-weight">Runner Weight (<span class="weight-unit">kg</span>)</label>
+                <input type="number" id="runner-weight" value="70" min="35" max="180">
+            </div>
+
+            <div class="form-group">
+                <label for="fueling-interval">Fueling & Hydration Checkpoint</label>
+                <select id="fueling-interval">
+                    <option value="5">Every 5 km / miles</option>
+                    <option value="10">Every 10 km / miles</option>
+                    <option value="half">Halfway Point</option>
+                    <option value="none">None</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Main Results & Split Table Workspace -->
+        <section class="workspace">
+            <!-- Summary Metric Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Average Pace</span>
+                    <div class="metric-value" id="res-avg-pace">--:--</div>
+                    <span class="metric-sub" id="res-speed-kmh">-- km/h</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Projected Finish Time</span>
+                    <div class="metric-value" id="res-finish-time">--:--:--</div>
+                    <span class="metric-sub" id="res-strategy-badge">Even Split</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Estimated Energy Burn</span>
+                    <div class="metric-value" id="res-calories">---</div>
+                    <span class="metric-sub">kcal approx.</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Est. Sweat Loss</span>
+                    <div class="metric-value" id="res-sweat">---</div>
+                    <span class="metric-sub">liters / fluid oz</span>
+                </div>
+            </div>
+
+            <!-- Split Table Container -->
+            <div class="table-container">
+                <div class="table-header-row">
+                    <h3>Split-by-Split Breakdown</h3>
+                    <span id="split-count-label" class="badge">0 splits</span>
+                </div>
+                <div class="table-scroll">
+                    <table id="splits-table">
+                        <thead>
+                            <tr>
+                                <th>Split</th>
+                                <th>Distance</th>
+                                <th>Split Pace</th>
+                                <th>Split Time</th>
+                                <th>Elapsed Time</th>
+                                <th>Checkpoint Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="splits-tbody">
+                            <!-- Dynamic rows injected via script -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Saved Plans Drawer / Section -->
+            <div class="saved-plans-section">
+                <div class="table-header-row">
+                    <h3>Saved Race Plans (<span id="saved-count">0</span>)</h3>
+                    <button id="btn-clear-saved" class="btn-text">Clear All</button>
+                </div>
+                <div id="saved-plans-container" class="saved-plans-grid">
+                    <p class="empty-notice">No saved race plans yet. Configure your race and click 'Save Plan'.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraPace Enduring Pacing Laboratory &bull; Local Storage Persistence &bull; Vanilla JS & CSS</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
