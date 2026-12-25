@@ -1,0 +1,118 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraStitch: Cross-Stitch Grid & Thread Palette Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">🧵</span>
+                <h1>AuraStitch</h1>
+            </div>
+            <p class="subtitle">Cross-Stitch Grid Designer & Floss Calculator</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Sidebar Controls -->
+            <aside class="control-panel card">
+                <h2>Project Specifications</h2>
+                
+                <div class="control-group">
+                    <label for="gridWidth">Grid Width (Stitches): <span id="widthVal">40</span></label>
+                    <input type="range" id="gridWidth" min="10" max="100" value="40" step="2">
+                </div>
+
+                <div class="control-group">
+                    <label for="gridHeight">Grid Height (Stitches): <span id="heightVal">40</span></label>
+                    <input type="range" id="gridHeight" min="10" max="100" value="40" step="2">
+                </div>
+
+                <div class="control-group">
+                    <label for="fabricCount">Fabric Count (Aida):</label>
+                    <select id="fabricCount">
+                        <option value="11">11 Count (Larger stitches)</option>
+                        <option value="14" selected>14 Count (Standard)</option>
+                        <option value="16">16 Count (Fine)</option>
+                        <option value="18">18 Count (Very Fine)</option>
+                        <option value="22">22 Count (Hardanger)</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label>Active Floss Color (DMC):</label>
+                    <div class="palette-selector" id="paletteSelector">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="clearBtn" class="btn secondary-btn">Clear Canvas</button>
+                    <button id="fillRandomBtn" class="btn secondary-btn">Randomize Art</button>
+                </div>
+            </aside>
+
+            <!-- Canvas & Workspace Area -->
+            <section class="workspace-section">
+                <div class="card canvas-card">
+                    <div class="canvas-toolbar">
+                        <h3>Interactive Stitch Canvas</h3>
+                        <div class="tool-hints">Click or drag on grid to paint stitches</div>
+                    </div>
+                    <div class="canvas-scroll-container">
+                        <div id="stitchCanvas" class="stitch-canvas"></div>
+                    </div>
+                </div>
+
+                <!-- Analytics & Calculations -->
+                <div class="metrics-grid">
+                    <div class="card metric-card">
+                        <h4>Finished Dimensions</h4>
+                        <div class="metric-value" id="finishedSize">--</div>
+                        <div class="metric-desc">Width × Height (inches / cm)</div>
+                    </div>
+                    <div class="card metric-card">
+                        <h4>Total Stitches</h4>
+                        <div class="metric-value" id="totalStitches">0</div>
+                        <div class="metric-desc">Full cross stitches</div>
+                    </div>
+                    <div class="card metric-card">
+                        <h4>Estimated Skeins</h4>
+                        <div class="metric-value" id="totalSkeins">0.0</div>
+                        <div class="metric-desc">Standard 8m DMC skeins (2 strands)</div>
+                    </div>
+                </div>
+
+                <!-- Floss Usage Breakdown -->
+                <div class="card breakdown-card">
+                    <h3>DMC Floss Usage Breakdown</h3>
+                    <div class="table-responsive">
+                        <table id="flossTable">
+                            <thead>
+                               <tr>
+                                   <th>Color Swatch</th>
+                                   <th>DMC Number</th>
+                                   <th>Color Name</th>
+                                   <th>Stitch Count</th>
+                                   <th>Est. Skeins</th>
+                               </tr>
+                            </thead>
+                            <tbody id="flossTableBody">
+                                <tr><td colspan="5" class="text-center">No stitches placed yet. Start drawing on the grid!</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; AuraStitch Laboratory &bull; Local-First Fiber Arts Toolkit</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
