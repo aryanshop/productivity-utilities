@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraTorch: Glassworking Torch Flame & Oxygen-Gas Ratio Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-badge">
+        <svg class="flame-icon" viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+          <path d="M12 2c0 4-4 7-4 11a4 4 0 0 0 8 0c0-4-4-7-4-11zm0 18a2 2 0 0 1-2-2c0-2 2-3.5 2-5.5 0 2 2 3.5 2 5.5a2 2 0 0 1-2 2z"/>
+        </svg>
+        <h1>Aura<span>Torch</span></h1>
+      </div>
+      <p class="subtitle">Glassworking Torch Flame Chemistry & Thermal Laboratory</p>
+    </div>
+    <div class="header-actions">
+      <button id="reset-btn" class="btn secondary">Reset Defaults</button>
+      <button id="save-preset-btn" class="btn primary">Save Configuration</button>
+    </div>
+  </header>
+
+  <main class="app-grid">
+    <!-- Left Column: Controls & Configuration -->
+    <section class="control-panel">
+      <div class="panel-card">
+        <h2>1. Torch & Gas Configuration</h2>
+        <div class="input-group">
+          <label for="torch-type">Torch Architecture</label>
+          <select id="torch-type">
+            <option value="surface-mix">Surface-Mix (Hand Torch / Entry Studio)</option>
+            <option value="premix-single" selected>Premix Single Center-Fire (Mid-Range)</option>
+            <option value="premix-triple">Premix Triple-Fire Studio Torch (Heavy Boro)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="fuel-gas">Fuel Gas Type</label>
+          <select id="fuel-gas">
+            <option value="propane" selected>Propane (C3H8) - Standard Lampworking</option>
+            <option value="natural-gas">Natural Gas (CH4) - Studio Line</option>
+            <option value="hydrogen">Hydrogen (H2) - Quartz / Ultra-Clean</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="flame-mode">Flame Atmosphere</label>
+          <select id="flame-mode">
+            <option value="neutral">Neutral Flame (Balanced Oxygen & Fuel)</option>
+            <option value="reducing" selected>Reducing Flame (Fuel-Rich / Silver Striking)</option>
+            <option value="oxidizing">Oxidizing Flame (Oxygen-Rich / Clear Seal)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>2. Pressure & Flow Parameters</h2>
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="propane-psi">Fuel Pressure (PSI)</label>
+            <span id="propane-psi-val">5.5 PSI</span>
+          </div>
+          <input type="range" id="propane-psi" min="1" max="20" step="0.5" value="5.5">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="oxygen-psi">Oxygen Pressure (PSI)</label>
+            <span id="oxygen-psi-val">18.0 PSI</span>
+          </div>
+          <input type="range" id="oxygen-psi" min="5" max="40" step="0.5" value="18">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-header">
+            <label for="rod-diameter">Glass Rod Diameter (mm)</label>
+            <span id="rod-diameter-val">9.5 mm</span>
+          </div>
+          <input type="range" id="rod-diameter" min="3" max="25" step="0.5" value="9.5">
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>3. Studio Ventilation & Safety</h2>
+        <div class="checkbox-group">
+          <label>
+            <input type="checkbox" id="hood-active" checked>
+            Exhaust Hood Active (Required for Lead Glass / Heavy Fuming)
+          </label>
+        </div>
+        <div class="input-group">
+          <label for="room-volume">Studio Room Volume (cu. ft.)</label>
+          <input type="number" id="room-volume" value="1200" min="200" max="10000" step="100">
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Visualizer & Metrics -->
+    <section class="output-panel">
+      <!-- Visual Flame Simulation -->
+      <div class="panel-card visualizer-card">
+        <div class="card-header-row">
+          <h2>Torch Flame & Thermal Zone Simulation</h2>
+          <span id="atmosphere-badge" class="badge reducing">Reducing Atmosphere</span>
+        </div>
+        
+        <div class="canvas-container">
+          <div id="torch-nozzle">
+            <div class="nozzle-tip"></div>
+          </div>
+          <div id="flame-wrapper">
+            <div id="outer-envelope" class="flame-zone">
+              <div id="inner-cone" class="flame-zone">
+                <div id="reduction-feather"></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-rod-preview" id="glass-rod-visual">
+            <div class="rod-shaft"></div>
+            <div class="molten-gather"></div>
+          </div>
+        </div>
+
+        <div class="flame-legend">
+          <span class="legend-item"><span class="dot outer"></span>Outer Envelope (Combustion)</span>
+          <span class="legend-item"><span class="dot inner"></span>Inner Cone (Max Heat ~2150°C)</span>
+          <span class="legend-item"><span class="dot feather"></span>Reduction Feather (Carbon Rich)</span>
+        </div>
+      </div>
+
+      <!-- Calculated Metrics Grid -->
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <span class="metric-label">Stoichiometric O₂:Fuel Ratio</span>
+          <span class="metric-value" id="res-ratio">3.28 : 1</span>
+          <span class="metric-sub" id="res-ratio-desc">Slight fuel rich envelope</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Estimated Flame Core Temp</span>
+          <span class="metric-value" id="res-temp">2,145 °C</span>
+          <span class="metric-sub" id="res-temp-f">3,893 °F (Borosilicate Softening)</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Thermal BTU Output</span>
+          <span class="metric-value" id="res-btu">14,250</span>
+          <span class="metric-sub">BTU / Hour continuous draw</span>
+        </div>
+
+        <div class="metric-card">
+          <span class="metric-label">Min. Exhaust Ventilation</span>
+          <span class="metric-value" id="res-cfm">350 CFM</span>
+          <span class="metric-sub" id="res-cfm-status">Safe air exchange rate</span>
+        </div>
+      </div>
+
+      <!-- Annealing & Working Guide -->
+      <div class="panel-card">
+        <h2>Glass Working & Annealing Guidance</h2>
+        <div class="guidance-grid">
+          <div class="guide-item">
+            <strong>Softening Point (Working Zone):</strong>
+            <p id="guide-softening">821 °C (1510 °F) - Ideal viscosity for shaping and attaching boro rod.</p>
+          </div>
+          <div class="guide-item">
+            <strong>Stress Relief / Annealing Point:</strong>
+            <p id="guide-anneal">565 °C (1050 °F) - Hold soak temp for 15-30 mins depending on wall thickness.</p>
+          </div>
+          <div class="guide-item">
+            <strong>Recommended Kiln Ramp:</strong>
+            <p id="guide-ramp">150 °C / hr down to 450 °C, then unassisted room cooling.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>AuraTorch Laboratory &bull; Designed for precision lampworking calculations &bull; Local session storage supported</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
