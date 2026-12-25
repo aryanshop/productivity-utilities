@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGrain: Analog Film Exposure & Zone System Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="brand-icon">🎞️</span>
+            <h1>AuraGrain</h1>
+            <span class="badge">Zone System Lab</span>
+        </div>
+        <p class="tagline">Precision exposure calculations, reciprocity compensation, and analog shoot journaling.</p>
+    </header>
+
+    <main class="container">
+        <!-- Top Dashboard Metrics -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <span class="metric-label">Calculated Shutter</span>
+                <span class="metric-value" id="resShutter">1/125s</span>
+                <span class="metric-sub" id="resReciprocity">No Reciprocity Shift</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Calculated Aperture</span>
+                <span class="metric-value" id="resAperture">f/8.0</span>
+                <span class="metric-sub" id="resEv">EV 12 @ ISO 400</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Zone Placement</span>
+                <span class="metric-value" id="resZone">Zone V (Midtone)</span>
+                <span class="metric-sub" id="resDevTime">Normal Dev (100%)</span>
+            </div>
+        </section>
+
+        <div class="workspace">
+            <!-- Control Panel -->
+            <div class="panel controls-panel">
+                <h2>Exposure Parameters</h2>
+
+                <div class="input-group">
+                    <label for="filmIso">Film ISO Rating</label>
+                    <select id="filmIso">
+                        <option value="25">ISO 25 (Slow Fine Grain)</option>
+                        <option value="50">ISO 50</option>
+                        <option value="100" selected>ISO 100 (Standard)</option>
+                        <option value="200">ISO 200</option>
+                        <option value="400">ISO 400 (Versatile)</option>
+                        <option value="800">ISO 800</option>
+                        <option value="1600">ISO 1600</option>
+                        <option value="3200">ISO 3200 (High Speed)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="baseShutter">Base Metered Shutter Speed</label>
+                    <select id="baseShutter">
+                        <option value="0.001">1/1000s</option>
+                        <option value="0.002">1/500s</option>
+                        <option value="0.004">1/250s</option>
+                        <option value="0.008" selected>1/125s</option>
+                        <option value="0.016">1/60s</option>
+                        <option value="0.033">1/30s</option>
+                        <option value="0.067">1/15s</option>
+                        <option value="0.125">1/8s</option>
+                        <option value="0.25">1/4s</option>
+                        <option value="0.5">1/2s</option>
+                        <option value="1">1s</option>
+                        <option value="2">2s</option>
+                        <option value="4">4s</option>
+                        <option value="8">8s</option>
+                        <option value="15">15s</option>
+                        <option value="30">30s</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="baseAperture">Base Metered Aperture</label>
+                    <select id="baseAperture">
+                        <option value="1.4">f/1.4</option>
+                        <option value="2">f/2.0</option>
+                        <option value="2.8">f/2.8</option>
+                        <option value="4">f/4.0</option>
+                        <option value="5.6">f/5.6</option>
+                        <option value="8" selected>f/8.0</option>
+                        <option value="11">f/11</option>
+                        <option value="16">f/16</option>
+                        <option value="22">f/22</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="filterFactor">Lens Filter Factor</label>
+                    <select id="filterFactor">
+                        <option value="1" selected>None (0 Stops)</option>
+                        <option value="2">Yellow 8 (1 Stop)</option>
+                        <option value="4">Orange 21 (2 Stops)</option>
+                        <option value="8">Red 25 (3 Stops)</option>
+                        <option value="2">Polarizer (1 Stop)</option>
+                        <option value="4">ND 0.6 (2 Stops)</option>
+                        <option value="8">ND 0.9 (3 Stops)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="reciprocityFilm">Reciprocity Failure Profile</label>
+                    <select id="reciprocityFilm">
+                        <option value="none" selected>None / Standard Film</option>
+                        <option value="hp5">Ilford HP5 Plus (p = 1.31)</option>
+                        <option value="tmax">Kodak T-Max 100 (p = 1.15)</option>
+                        <option value="acros">Fujifilm Acros II (p = 1.0)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Zone System Matrix & Visualizer -->
+            <div class="panel zone-panel">
+                <h2>Ansel Adams Zone System (0 - X)</h2>
+                <p class="section-desc">Click a zone to target shadow/highlight placement and calculate development adjustments.</p>
+                
+                <div class="zone-scale" id="zoneScale">
+                    <div class="zone-block" data-zone="0" style="background: #000000; color: #fff;"><span>0</span><small>Pure Black</small></div>
+                    <div class="zone-block" data-zone="1" style="background: #111111; color: #fff;"><span>I</span><small>Near Black</small></div>
+                    <div class="zone-block" data-zone="2" style="background: #262626; color: #fff;"><span>II</span><small>Shadow Detail</small></div>
+                    <div class="zone-block" data-zone="3" style="background: #404040; color: #fff;"><span>III</span><small>Dark Textures</small></div>
+                    <div class="zone-block" data-zone="4" style="background: #666666; color: #fff;"><span>IV</span><small>Dark Foliage</small></div>
+                    <div class="zone-block active" data-zone="5" style="background: #8c8c8c; color: #000;"><span>V</span><small>Midtone</small></div>
+                    <div class="zone-block" data-zone="6" style="background: #b3b3b3; color: #000;"><span>VI</span><small>Skin / Stone</small></div>
+                    <div class="zone-block" data-zone="7" style="background: #cccccc; color: #000;"><span>VII</span><small>Light Skin</small></div>
+                    <div class="zone-block" data-zone="8" style="background: #e6e6e6; color: #000;"><span>VIII</span><small>Highlights</small></div>
+                    <div class="zone-block" data-zone="9" style="background: #f2f2f2; color: #000;"><span>IX</span><small>High White</small></div>
+                    <div class="zone-block" data-zone="10" style="background: #ffffff; color: #000;"><span>X</span><small>Pure White</small></div>
+                </div>
+
+                <div class="zone-details" id="zoneDetails">
+                    <h3>Zone V: 18% Gray Midtone</h3>
+                    <p>The standard metered reference point. No expansion or contraction required. Normal development (N).</p>
+                </div>
+
+                <div class="action-row">
+                    <button id="btnSaveLog" class="btn btn-primary">💾 Save to Analog Shoot Log</button>
+                    <button id="btnClearLogs" class="btn btn-secondary">Clear Logs</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shoot Logs Section -->
+        <section class="panel logs-panel">
+            <div class="panel-header">
+                <h2>Saved Analog Shoot Log</h2>
+                <span id="logCount" class="badge">0 entries</span>
+            </div>
+            <div class="table-responsive">
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>ISO</th>
+                            <th>Shutter</th>
+                            <th>Aperture</th>
+                            <th>Filter</th>
+                            <th>Zone</th>
+                            <th>Dev Note</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody">
+                        <tr>
+                            <td colspan="8" class="empty-row">No shoot entries recorded yet. Configure parameters and save.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraGrain Analog Film Laboratory • Client-Side Local Storage Physics & Optics Engine</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
