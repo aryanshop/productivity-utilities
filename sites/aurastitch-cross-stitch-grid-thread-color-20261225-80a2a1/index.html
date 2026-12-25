@@ -1,0 +1,143 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraStitch - Cross-Stitch Grid & Thread Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">❏</span>
+                <h1>AuraStitch</h1>
+                <span class="badge">Fabric & Thread Lab</span>
+            </div>
+            <p class="subtitle">Precision cross-stitch grid sizing, thread skein calculations, and pattern design studio.</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Control Panel -->
+            <section class="panel controls-panel">
+                <h2>Project Specifications</h2>
+                
+                <div class="input-group">
+                    <label for="projectName">Project Title</label>
+                    <input type="text" id="projectName" value="Botanical Meadow Sampler">
+                </div>
+
+                <div class="row-inputs">
+                    <div class="input-group">
+                        <label for="fabricCount">Fabric Count (Aida)</label>
+                        <select id="fabricCount">
+                            <option value="11">11 Count (Large)</option>
+                            <option value="14" selected>14 Count (Standard)</option>
+                            <option value="16">16 Count (Fine)</option>
+                            <option value="18">18 Count (Expert)</option>
+                            <option value="22">22 Count (Hardanger)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="unitSelect">Measurement Unit</label>
+                        <select id="unitSelect">
+                            <option value="inches" selected>Inches</option>
+                            <option value="cm">Centimeters</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row-inputs">
+                    <div class="input-group">
+                        <label for="targetWidth">Target Width</label>
+                        <input type="number" id="targetWidth" value="6.0" min="1" max="30" step="0.5">
+                    </div>
+                    <div class="input-group">
+                        <label for="targetHeight">Target Height</label>
+                        <input type="number" id="targetHeight" value="6.0" min="1" max="30" step="0.5">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="strandsCount">Embroidery Floss Strands</label>
+                    <select id="strandsCount">
+                        <option value="2" selected>2 Strands (Standard coverage)</option>
+                        <option value="3">3 Strands (Full coverage)</option>
+                        <option value="1">1 Strand (Fine detail)</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="seamAllowance">Fabric Seam Allowance (each side)</label>
+                    <input type="number" id="seamAllowance" value="2.5" min="1" max="5" step="0.5">
+                    <span class="unit-label-sub">Recommended: 2 to 3 inches for framing/hooping</span>
+                </div>
+
+                <div class="action-row">
+                    <button id="recalcBtn" class="btn btn-primary">Calculate & Update Grid</button>
+                    <button id="resetGridBtn" class="btn btn-secondary">Clear Canvas</button>
+                </div>
+            </section>
+
+            <!-- Results & Output Panel -->
+            <section class="panel results-panel">
+                <h2>Calculation Results</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Total Grid Stitches</span>
+                        <span class="metric-value" id="resStitches">--</span>
+                        <span class="metric-sub" id="resStitchesSub">0 wide × 0 high</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Fabric Cut Size</span>
+                        <span class="metric-value" id="resFabricSize">--</span>
+                        <span class="metric-sub">Includes seam allowance</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Est. Floss Skeins (DMC)</span>
+                        <span class="metric-value" id="resSkeins">--</span>
+                        <span class="metric-sub">Based on 8m / skein</span>
+                    </div>
+                </div>
+
+                <div class="palette-section">
+                    <h3>Active DMC Palette</h3>
+                    <div id="paletteContainer" class="palette-container">
+                        <!-- Palette items generated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Pattern Canvas & Tools -->
+            <section class="panel canvas-panel">
+                <div class="canvas-toolbar">
+                    <h2>Pattern Design Studio</h2>
+                    <div class="tool-controls">
+                        <div class="active-color-indicator">
+                            <span class="color-dot" id="activeColorDot" style="background-color: #c93b2b;"></span>
+                            <span id="activeColorName">DMC 666 (Bright Red)</span>
+                        </div>
+                        <button id="zoomInBtn" class="btn-icon" title="Zoom In">+</button>
+                        <button id="zoomOutBtn" class="btn-icon" title="Zoom Out">−</button>
+                        <button id="exportJsonBtn" class="btn btn-secondary btn-sm">Export JSON</button>
+                        <button id="importJsonBtn" class="btn btn-secondary btn-sm">Import JSON</button>
+                        <input type="file" id="importFile" accept=".json" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="canvas-viewport" id="canvasViewport">
+                    <canvas id="stitchCanvas"></canvas>
+                </div>
+                <p class="hint">
+                    <em>Tip: Click and drag on the grid to paint stitches with the selected DMC thread color. Right-click or hold Shift+Click to erase.</em>
+                </p>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraStitch • Local-first crafting utility. No external telemetry or cloud servers required.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
