@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVault: Secure Password Strength & Entropy Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <h1>AuraVault</h1>
+            </div>
+            <p class="tagline">Client-Side Entropy & Brute-Force Defense Laboratory</p>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Input & Generator -->
+            <section class="card input-card">
+                <h2>Password Assessment</h2>
+                <div class="input-group">
+                    <div class="password-input-wrapper">
+                        <input type="password" id="passwordInput" placeholder="Enter or generate a password..." autocomplete="off">
+                        <button id="toggleVisibility" class="icon-btn" title="Toggle Password Visibility">
+                            <svg id="eyeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                        </button>
+                    </div>
+                    <div class="quick-actions">
+                        <button id="clearBtn" class="btn secondary">Clear</button>
+                        <button id="copyBtn" class="btn secondary">Copy Password</button>
+                    </div>
+                </div>
+
+                <div class="generator-section">
+                    <h3>Secure Passphrase / Password Generator</h3>
+                    <div class="gen-controls">
+                        <div class="control-row">
+                            <label for="genType">Type:</label>
+                            <select id="genType">
+                                <option value="passphrase">Diceware Passphrase</option>
+                                <option value="random">Random Characters</option>
+                            </select>
+                        </div>
+                        <div class="control-row" id="lengthRow">
+                            <label for="lengthSlider">Length / Words: <span id="lengthVal">4</span></label>
+                            <input type="range" id="lengthSlider" min="3" max="32" value="4">
+                        </div>
+                        <div class="checkbox-group" id="charOptions">
+                            <label><input type="checkbox" id="useUpper" checked> Uppercase (A-Z)</label>
+                            <label><input type="checkbox" id="useLower" checked> Lowercase (a-z)</label>
+                            <label><input type="checkbox" id="useNums" checked> Numbers (0-9)</label>
+                            <label><input type="checkbox" id="useSyms" checked> Symbols (!@#$)</label>
+                        </div>
+                        <button id="generateBtn" class="btn primary">Generate Secure Secret</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Metrics & Analysis -->
+            <div class="metrics-column">
+                <section class="card strength-card">
+                    <div class="strength-header">
+                        <h2>Security Score</h2>
+                        <div id="strengthBadge" class="badge warning">Moderate</div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div id="strengthBar" class="progress-bar" style="width: 40%"></div>
+                    </div>
+                    <div class="metrics-grid">
+                        <div class="metric-box">
+                            <span class="metric-label">Bit Entropy</span>
+                            <span class="metric-value" id="entropyVal">0 bits</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Character Set</span>
+                            <span class="metric-value" id="charsetVal">0</span>
+                        </div>
+                        <div class="metric-box">
+                            <span class="metric-label">Offline Crack Time</span>
+                            <span class="metric-value" id="crackTimeVal">&lt; 1 sec</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card analysis-card">
+                    <h2>Vulnerability & Compliance Analysis</h2>
+                    <ul id="checklist" class="checklist">
+                        <li id="checkLength" class="fail"><span class="bullet">✕</span> At least 12 characters recommended</li>
+                        <li id="checkUpper" class="fail"><span class="bullet">✕</span> Contains uppercase letters</li>
+                        <li id="checkLower" class="fail"><span class="bullet">✕</span> Contains lowercase letters</li>
+                        <li id="checkNums" class="fail"><span class="bullet">✕</span> Contains numbers</li>
+                        <li id="checkSyms" class="fail"><span class="bullet">✕</span> Contains symbols</li>
+                        <li id="checkPattern" class="pass"><span class="bullet">✓</span> No obvious keyboard patterns or sequences</li>
+                    </ul>
+                </section>
+
+                <section class="card tips-card">
+                    <h2>Hardening Advice</h2>
+                    <p id="adviceText">Enter a password or generate one above to evaluate its resistance against modern GPU brute-force attacks.</p>
+                </section>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraVault &bull; 100% Client-Side Privacy &bull; No Network Requests</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
