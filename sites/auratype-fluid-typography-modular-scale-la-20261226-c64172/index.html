@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraType: Fluid Typography & Modular Scale Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">A</span>
+      <h1>AuraType</h1>
+      <span class="badge">Fluid Lab</span>
+    </div>
+    <p class="subtitle">Precision CSS clamp() generator and modular typographic scale workstation for modern web interfaces.</p>
+  </header>
+
+  <main class="main-grid">
+    <!-- Controls Sidebar -->
+    <section class="control-panel" aria-label="Typography Controls">
+      <h2>Scale Parameters</h2>
+      
+      <div class="control-group">
+        <label for="scaleRatio">Modular Ratio</label>
+        <select id="scaleRatio">
+          <option value="1.067">Minor Second (1.067)</option>
+          <option value="1.125">Major Second (1.125)</option>
+          <option value="1.200">Minor Third (1.200)</option>
+          <option value="1.250" selected>Major Third (1.250)</option>
+          <option value="1.333">Perfect Fourth (1.333)</option>
+          <option value="1.414">Augmented Fourth (1.414)</option>
+          <option value="1.500">Perfect Fifth (1.500)</option>
+          <option value="1.618">Golden Ratio (1.618)</option>
+        </select>
+      </div>
+
+      <div class="control-row">
+        <div class="control-group">
+          <label for="minFontSize">Min Base (px)</label>
+          <input type="number" id="minFontSize" value="16" min="12" max="24">
+        </div>
+        <div class="control-group">
+          <label for="maxFontSize">Max Base (px)</label>
+          <input type="number" id="maxFontSize" value="18" min="14" max="32">
+        </div>
+      </div>
+
+      <div class="control-row">
+        <div class="control-group">
+          <label for="minVw">Min Viewport (px)</label>
+          <input type="number" id="minVw" value="320" min="280" max="768">
+        </div>
+        <div class="control-group">
+          <label for="maxVw">Max Viewport (px)</label>
+          <input type="number" id="maxVw" value="1440" min="960" max="2560">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="baseLineHeight">Base Line Height</label>
+        <input type="range" id="baseLineHeight" min="1.0" max="2.0" step="0.05" value="1.5">
+        <span class="range-val" id="baseLineHeightVal">1.5</span>
+      </div>
+
+      <div class="control-group">
+        <label for="fontFamily">Preview Font Family</label>
+        <select id="fontFamily">
+          <option value="system-ui, sans-serif">System UI (Sans)</option>
+          <option value="Georgia, serif">Georgia (Serif)</option>
+          <option value="'Courier New', monospace">Monospace</option>
+          <option value="Impact, sans-serif">Display (Impact)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <button id="resetDefaultsBtn" class="btn secondary">Reset Defaults</button>
+      </div>
+    </section>
+
+    <!-- Workspace & Preview -->
+    <section class="workspace">
+      <!-- Tabs -->
+      <div class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="preview" role="tab">Live Preview</button>
+        <button class="tab-btn" data-tab="css" role="tab">CSS Variables & Code</button>
+        <button class="tab-btn" data-tab="steps" role="tab">Scale Step Table</button>
+      </div>
+
+      <!-- Tab 1: Live Preview -->
+      <div class="tab-content active" id="preview-tab" role="tabpanel">
+        <div class="preview-toolbar">
+          <div class="viewport-slider-wrap">
+            <label for="previewVwRange">Simulated Viewport Width: <strong id="currentVwDisplay">1024px</strong></label>
+            <input type="range" id="previewVwRange" min="320" max="2000" value="1024">
+          </div>
+          <div class="preset-buttons">
+            <button class="btn-chip" data-width="375">Mobile (375)</button>
+            <button class="btn-chip" data-width="768">Tablet (768)</button>
+            <button class="btn-chip" data-width="1280">Laptop (1280)</button>
+            <button class="btn-chip" data-width="1920">Desktop (1920)</button>
+          </div>
+        </div>
+
+        <div class="preview-frame-container">
+          <div class="preview-sandbox" id="previewSandbox">
+            <div class="sample-article">
+              <span class="tag" data-step="step-0">Step 0 (Base)</span>
+              <h1 class="sample-title" data-step="step-4">Modular Architecture in Modern Interfaces</h1>
+              <p class="sample-lead" data-step="step-2">Fluid typography scaling bridges rigid device breakpoints by maintaining continuous proportional hierarchy across every viewport dimension.</p>
+              
+              <h2 class="sample-heading" data-step="step-3">The Anatomy of CSS Clamp()</h2>
+              <p class="sample-body" data-step="step-0">When building robust design systems, leveraging mathematical scale ratios guarantees harmonic rhythm. Every heading and lead paragraph scales smoothly without media query jolts, ensuring accessible and elegant text delivery.</p>
+              
+              <blockquote class="sample-quote" data-step="step-1">
+                "Proportion is the good relation between all the parts and the whole." — Leon Battista Alberti
+              </blockquote>
+
+              <p class="sample-small" data-step="-1">Generated by AuraType Laboratory. Local storage persistence enabled.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: CSS Code Export -->
+      <div class="tab-content" id="css-tab" role="tabpanel">
+        <div class="export-header">
+          <div>
+            <h3>Generated CSS Custom Properties</h3>
+            <p>Copy and paste into your project stylesheet.</p>
+          </div>
+          <button id="copyCssBtn" class="btn primary">Copy to Clipboard</button>
+        </div>
+        <pre class="code-block"><code id="cssCodeOutput">/* Loading CSS... */</code></pre>
+      </div>
+
+      <!-- Tab 3: Scale Step Table -->
+      <div class="tab-content" id="steps-tab" role="tabpanel">
+        <h3>Calculated Scale Steps (Step -2 to Step +5)</h3>
+        <div class="table-responsive">
+          <table class="scale-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Role</th>
+                <th>Min Size (px)</th>
+                <th>Max Size (px)</th>
+                <th>Calculated CSS Clamp()</th>
+              </tr>
+            </thead>
+            <tbody id="scaleTableBody">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>AuraType &mdash; Client-side fluid typography laboratory. No external fonts or network requests.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
