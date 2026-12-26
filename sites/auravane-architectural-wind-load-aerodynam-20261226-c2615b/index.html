@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVane: Wind Load & Aerodynamic Pressure Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-area">
+            <div class="logo-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19 12H2"/></svg>
+            </div>
+            <div>
+                <h1>AuraVane</h1>
+                <p class="subtitle">Aerodynamic Wind Pressure & Structural Load Laboratory</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-reset" class="btn btn-secondary" title="Reset all parameters">Reset Defaults</button>
+            <button id="btn-export" class="btn btn-primary" title="Export calculation report">Export PDF Report</button>
+        </div>
+    </header>
+
+    <main class="app-main">
+        <!-- Control Panel Section -->
+        <section class="control-panel">
+            <!-- Structure Geometry -->
+            <div class="card">
+                <h2>1. Structure Geometry</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="struct-type">Structure Type</label>
+                        <select id="struct-type">
+                            <option value="building" selected>Enclosed Building / Shed</option>
+                            <option value="solar">Solar Array / Racking</option>
+                            <option value="signage">Freestanding Billboard / Sign</option>
+                            <option value="greenhouse">Hoop House / Greenhouse</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="unit-system">Unit System</label>
+                        <select id="unit-system">
+                            <option value="imperial" selected>Imperial (ft, mph, PSF)</option>
+                            <option value="metric">Metric (m, km/h, kPa)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="width" id="lbl-width">Width (ft)</label>
+                        <input type="number" id="width" value="20" min="1" max="500" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="length" id="lbl-length">Length (ft)</label>
+                        <input type="number" id="length" value="30" min="1" max="500" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="height" id="lbl-height">Mean Roof Height (ft)</label>
+                        <input type="number" id="height" value="15" min="1" max="300" step="0.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="roof-pitch">Roof Pitch (degrees)</label>
+                        <input type="number" id="roof-pitch" value="20" min="0" max="75" step="1">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Environment & Wind Parameters -->
+            <div class="card">
+                <h2>2. Site & Wind Environment</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="wind-speed" id="lbl-wind-speed">Basic Wind Speed (mph)</label>
+                        <input type="number" id="wind-speed" value="115" min="50" max="250" step="1">
+                        <span class="hint">ASCE 7 benchmark risk category II</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="exposure-cat">Exposure Category</label>
+                        <select id="exposure-cat">
+                            <option value="B">Category B (Urban, suburban, wooded)</option>
+                            <option value="C" selected>Category C (Open terrain, grasslands)</option>
+                            <option value="D">Category D (Flat, unobstructed coastal areas)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="topo-factor">Topographic Factor ($K_{zt}$)</label>
+                        <select id="topo-factor">
+                            <option value="1.0" selected>1.0 (Flat terrain / Normal)</option>
+                            <option value="1.15">1.15 (Moderate hill / Escarpment)</option>
+                            <option value="1.30">1.30 (Steep ridge / Crest)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="importance-class">Risk / Importance Category</label>
+                        <select id="importance-class">
+                            <option value="0.87">Category I (Agricultural / Temporary)</option>
+                            <option value="1.00" selected>Category II (Standard Residential / Commercial)</option>
+                            <option value="1.15">Category III (Public Assembly / Schools)</option>
+                            <option value="1.25">Category IV (Essential Facilities / Hospitals)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aerodynamic Coefficients & Advanced -->
+            <div class="card">
+                <h2>3. Aerodynamic Adjustments</h2>
+                <div class="form-group-full">
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="drag-coeff">Drag Coefficient ($C_d$ shape factor)</label>
+                            <span id="drag-val">1.30</span>
+                        </div>
+                        <input type="range" id="drag-coeff" value="1.3" min="0.5" max="2.2" step="0.05">
+                    </div>
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="internal-pressure">Internal Pressure Coefficient ($GC_{pi}$)</label>
+                            <span id="internal-val">+0.18 / -0.18 (Partially Enclosed)</span>
+                        </div>
+                        <input type="range" id="internal-pressure" value="0.18" min="-0.55" max="0.55" step="0.01">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis & Visualization Dashboard -->
+        <section class="analysis-dashboard">
+            <!-- Live Interactive Visual Blueprint -->
+            <div class="card blueprint-card">
+                <h2>Structure Pressure Distribution Map</h2>
+                <div class="canvas-container">
+                    <canvas id="structure-canvas" width="500" height="300"></canvas>
+                </div>
+                <div class="blueprint-legend">
+                    <span class="legend-item"><span class="dot windward"></span> Windward Wall (+ Pressure)</span>
+                    <span class="legend-item"><span class="dot leeward"></span> Leeward Wall (- Suction)</span>
+                    <span class="legend-item"><span class="dot roof-uplift"></span> Roof Uplift Suction</span>
+                </div>
+            </div>
+
+            <!-- Results Summary Metrics -->
+            <div class="card metrics-card">
+                <h2>Computed Aerodynamic Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <span class="metric-label" id="lbl-vel-pressure">Velocity Pressure ($q_z$)</span>
+                        <span class="metric-value" id="res-qdz">24.8</span>
+                        <span class="metric-unit" id="unit-qdz">PSF</span>
+                    </div>
+                    <div class="metric-box highlight">
+                        <span class="metric-label">Max Roof Uplift Pressure</span>
+                        <span class="metric-value" id="res-uplift">-38.4</span>
+                        <span class="metric-unit" id="unit-uplift">PSF</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Windward Wall Pressure</span>
+                        <span class="metric-value" id="res-windward">19.2</span>
+                        <span class="metric-unit" id="unit-windward">PSF</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Total Overturning Moment</span>
+                        <span class="metric-value" id="res-moment">142,500</span>
+                        <span class="metric-unit" id="unit-moment">ft·lbs</span>
+                    </div>
+                </div>
+
+                <div class="surface-breakdown">
+<h3>Detailed Surface Pressure Matrix</h3>
+                    <div class="table-wrapper">
+                        <table id="pressure-table">
+                            <thead>
+                                <tr>
+                                    <th>Surface Zone</th>
+                                    <th>Pressure Coefficient ($Cp$)</th>
+                                    <th>Design Pressure (<span class="unit-tag-pressure">PSF</span>)</th>
+                                    <th>Total Force (<span class="unit-tag-force">lbs</span>)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Dynamically populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="compliance-box" id="compliance-status">
+                    <div class="status-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <div>
+                        <h4>Structural Viability Assessment</h4>
+                        <p id="compliance-text">Structure configuration is stable under standard ASCE 7-16 wind velocity parameters. Ensure proper anchor bolt embedment and roof-to-wall hurricane ties.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Structural Wind Load Calculation Report</h3>
+                <button id="btn-close-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body" id="report-content">
+                <!-- Generated report text -->
+            </div>
+            <div class="modal-footer">
+                <button id="btn-print-report" class="btn btn-primary">Print / Save PDF</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>AuraVane Laboratory &bull; Professional Building Science & Aerodynamic Estimator &bull; Local Client-Side Execution</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
