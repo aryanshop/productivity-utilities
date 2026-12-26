@@ -1,0 +1,172 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraCalc: Compound Interest & Wealth Independence Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <h1>AuraCalc</h1>
+            </div>
+            <p class="tagline">Compound Interest & Wealth Independence Laboratory</p>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <!-- Control Panel Sidebar -->
+        <aside class="control-panel">
+            <h2>Portfolio Parameters</h2>
+            
+            <div class="input-group">
+                <label for="initial-principal">
+                    Starting Principal
+                    <span class="tooltip" data-tooltip="Initial lump sum saved or invested today.">?</span>
+                </label>
+                <div class="input-with-prefix">
+                    <span class="prefix">$</span>
+                    <input type="number" id="initial-principal" value="10000" min="0" step="1000">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="monthly-contrib">
+                    Monthly Contribution
+                    <span class="tooltip" data-tooltip="Amount added to your investment portfolio every month.">?</span>
+                </label>
+                <div class="input-with-prefix">
+                    <span class="prefix">$</span>
+                    <input type="number" id="monthly-contrib" value="750" min="0" step="50">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="annual-return">
+                    Expected Annual Return (<span id="return-val">7.5</span>%)
+                    <span class="tooltip" data-tooltip="Estimated annual stock market or portfolio growth rate before inflation.">?</span>
+                </label>
+                <input type="range" id="annual-return" min="0" max="20" step="0.25" value="7.5">
+            </div>
+
+            <div class="input-group">
+                <label for="inflation-rate">
+                    Inflation Rate (<span id="inflation-val">2.5</span>%)
+                    <span class="tooltip" data-tooltip="Estimated annual reduction in purchasing power.">?</span>
+                </label>
+                <input type="range" id="inflation-rate" min="0" max="10" step="0.25" value="2.5">
+            </div>
+
+            <div class="input-group">
+                <label for="time-horizon">
+                    Time Horizon (<span id="horizon-val">25</span> Years)
+                    <span class="tooltip" data-tooltip="Total number of years to simulate compound growth.">?</span>
+                </label>
+                <input type="range" id="time-horizon" min="1" max="50" step="1" value="25">
+            </div>
+
+            <div class="input-group">
+                <label for="withdrawal-rate">
+                    Safe Withdrawal Rate (<span id="swr-val">4.0</span>%)
+                    <span class="tooltip" data-tooltip="Annual withdrawal percentage for financial independence (e.g., 4% rule).">?</span>
+                </label>
+                <input type="range" id="withdrawal-rate" min="2" max="8" step="0.25" value="4">
+            </div>
+
+            <div class="action-buttons">
+                <button id="reset-btn" class="btn secondary">Reset Defaults</button>
+                <button id="export-btn" class="btn primary">Export CSV Data</button>
+            </div>
+        </aside>
+
+        <!-- Main Analytics & Dashboard -->
+        <section class="dashboard">
+            <!-- Summary Metric Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Final Portfolio Value</span>
+                    <span class="metric-value" id="res-final-balance">$0</span>
+                    <span class="metric-sub" id="res-inflation-adj">Infl. Adj: $0</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Total Contributions</span>
+                    <span class="metric-value" id="res-total-contrib">$0</span>
+                    <span class="metric-sub" id="res-principal-pct">0% of portfolio</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Total Interest Earned</span>
+                    <span class="metric-value" id="res-total-interest">$0</span>
+                    <span class="metric-sub" id="res-interest-pct">0% of portfolio</span>
+                </div>
+                <div class="metric-card highlight">
+                    <span class="metric-label">Passive Annual Income</span>
+                    <span class="metric-value" id="res-passive-income">$0</span>
+                    <span class="metric-sub" id="res-monthly-passive">$0 / month</span>
+                </div>
+            </div>
+
+            <!-- Milestone Achievement Banner -->
+            <div class="milestones-banner">
+                <h3>Independence Milestones (Estimated Time to Reach)</h3>
+                <div class="milestone-chips" id="milestone-container">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- Visual Chart Container -->
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Portfolio Growth Trajectory</h3>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="dot balance"></span> Total Balance</span>
+                        <span class="legend-item"><span class="dot principal"></span> Principal Invested</span>
+                        <span class="legend-item"><span class="dot interest"></span> Interest Earned</span>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <svg id="growth-svg" viewBox="0 0 800 320" preserveAspectRatio="none">
+                        <!-- Dynamic SVG paths rendered via script.js -->
+                    </svg>
+                    <div id="chart-tooltip" class="chart-tooltip hidden"></div>
+                </div>
+            </div>
+
+            <!-- Amortization Table -->
+            <div class="table-card">
+                <div class="table-header">
+                    <h3>Year-by-Year Amortization Schedule</h3>
+                    <input type="text" id="table-search" placeholder="Filter years..." class="table-search">
+                </div>
+                <div class="table-responsive">
+                    <table id="amortization-table">
+                        <thead>
+                            <tr>
+                                <th>Year</th>
+                                <th>Starting Balance</th>
+                                <th>Contributions</th>
+                                <th>Interest Earned</th>
+                                <th>Ending Balance</th>
+                                <th>Purchasing Power (Infl.)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraCalc &bull; Privacy-First Local Wealth Calculator &bull; No Data Saved or Transmitted</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
