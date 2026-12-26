@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraVite: Soil Amendment & Nutrient Ratio Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-content">
+      <div class="logo-area">
+        <span class="logo-icon">🌱</span>
+        <h1>AuraVite</h1>
+      </div>
+      <p class="tagline">Precision Soil Amendment, Organic Fertilizer Blending & N-P-K Laboratory</p>
+    </div>
+    <div class="header-actions">
+      <button id="btn-reset" class="btn btn-outline">Reset Laboratory</button>
+      <button id="btn-export" class="btn btn-primary">Export Recipe JSON</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- Left Column: Bed Specs & Nutrient Builder -->
+    <div class="control-column">
+      
+      <!-- Section 1: Garden Bed Configuration -->
+      <section class="card">
+        <h2>1. Garden Bed Geometry</h2>
+        <p class="card-desc">Define your growing space dimensions to calculate total soil volume.</p>
+        
+        <div class="form-group">
+          <label for="bed-type">Bed Shape / Type</label>
+          <select id="bed-type" class="form-control">
+            <option value="rectangular">Rectangular Raised Bed</option>
+            <option value="circular">Circular Raised Bed / Planter</option>
+            <option value="container">Container Volume (Pots)</option>
+            <option value="inground">In-Ground Plot (Surface Area)</option>
+          </select>
+        </div>
+
+        <div id="dim-rect" class="dimension-group">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bed-length">Length (ft)</label>
+              <input type="number" id="bed-length" value="8" min="0.5" step="0.5" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="bed-width">Width (ft)</label>
+              <input type="number" id="bed-width" value="4" min="0.5" step="0.5" class="form-control">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="bed-depth">Soil Depth (inches)</label>
+            <input type="number" id="bed-depth" value="10" min="2" step="1" class="form-control">
+          </div>
+        </div>
+
+        <div id="dim-circle" class="dimension-group" style="display: none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="circle-diameter">Diameter (ft)</label>
+              <input type="number" id="circle-diameter" value="4" min="0.5" step="0.5" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="circle-depth">Soil Depth (inches)</label>
+              <input type="number" id="circle-depth" value="12" min="2" step="1" class="form-control">
+            </div>
+          </div>
+        </div>
+
+        <div id="dim-container" class="dimension-group" style="display: none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="container-count">Number of Pots</label>
+              <input type="number" id="container-count" value="5" min="1" step="1" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="container-gallons">Pot Volume (Gallons each)</label>
+              <input type="number" id="container-gallons" value="7" min="0.5" step="0.5" class="form-control">
+            </div>
+          </div>
+        </div>
+
+        <div id="dim-inground" class="dimension-group" style="display: none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inground-sqft">Plot Area (Sq Ft)</label>
+              <input type="number" id="inground-sqft" value="100" min="5" step="5" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="amendment-depth">Tilling Depth (inches)</label>
+              <input type="number" id="amendment-depth" value="6" min="2" step="1" class="form-control">
+            </div>
+          </div>
+        </div>
+
+        <div class="computed-stats-mini">
+          <div class="mini-stat">
+            <span class="stat-label">Total Soil Volume:</span>
+            <span id="val-soil-cuft" class="stat-value">10.67 cu ft</span>
+          </div>
+          <div class="mini-stat">
+            <span class="stat-label">Gallons:</span>
+            <span id="val-soil-gal" class="stat-value">79.8 gal</span>
+          </div>
+          <div class="mini-stat">
+            <span class="stat-label">Lititers:</span>
+            <span id="val-soil-L" class="stat-value">302 L</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Crop Target & Feeding Profile -->
+      <section class="card">
+        <h2>2. Target Crop Profile</h2>
+        <p class="card-desc">Select your primary crop goal to set ideal N-P-K ratio benchmarks.</p>
+        <div class="form-group">
+          <label for="crop-profile">Crop Target</label>
+          <select id="crop-profile" class="form-control">
+            <option value="leafy">Leafy Greens (Lettuce, Spinach, Kale) - High N</option>
+            <option value="fruiting">Fruiting & Tubers (Tomatoes, Peppers, Potatoes) - Balanced / High P-K</option>
+            <option value="root">Root Crops (Carrots, Beets, Radishes) - Low N, High P-K</option>
+            <option value="heavy">Heavy Feeders (Squash, Brassicas, Corn) - Very High N-P-K</option>
+            <option value="custom">Custom Target Ratios</option>
+          </select>
+        </div>
+        
+        <div id="custom-targets" class="custom-targets-box" style="display: none;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="target-n">Target N %</label>
+              <input type="number" id="target-n" value="5" min="0" max="20" step="0.5" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="target-p">Target P %</label>
+              <input type="number" id="target-p" value="5" min="0" max="20" step="0.5" class="form-control">
+            </div>
+            <div class="form-group">
+              <label for="target-k">Target K %</label>
+              <input type="number" id="target-k" value="5" min="0" max="20" step="0.5" class="form-control">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Organic Amendment Blending -->
+      <section class="card">
+        <h2>3. Amendment Inventory & Quantities</h2>
+        <p class="card-desc">Add organic amendments to your blend. Adjust weights in pounds or grams.</p>
+        
+        <div class="amendment-toolbar">
+          <select id="select-amendment-add" class="form-control">
+            <option value="" disabled selected>-- Select Amendment to Add --</option>
+            <!-- Populated via JS -->
+          </select>
+          <button id="btn-add-amendment" class="btn btn-secondary">Add to Blend</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="amendments-table" id="amendments-table">
+            <thead>
+              <tr>
+                <th>Amendment</th>
+                <th>N-P-K</th>
+                <th>Amount</th>
+                <th>Unit</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="amendments-tbody">
+              <!-- Rows added dynamically -->
+            </tbody>
+          </table>
+        </div>
+        <div id="empty-amendments" class="empty-state">
+          No amendments added yet. Select an ingredient above to begin crafting your soil recipe.
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Right Column: Analytics, N-P-K Balance & Schedule -->
+    <div class="analytics-column">
+      
+      <!-- N-P-K Laboratory Output Card -->
+      <section class="card highlight-card">
+        <h2>Laboratory Analysis: Blended N-P-K</h2>
+        
+        <div class="npk-bars-container">
+          <div class="npk-bar-wrapper">
+            <div class="npk-header-row">
+              <span class="npk-title nitrogen">Nitrogen (N)</span>
+              <span id="val-total-n-weight" class="npk-wt">0.00 lbs</span>
+            </div>
+            <div class="progress-track">
+              <div id="bar-n" class="progress-fill nitrogen" style="width: 0%;"></div>
+            </div>
+            <span id="val-n-pct" class="npk-sub">0.0% of total blend weight</span>
+          </div>
+
+          <div class="npk-bar-wrapper">
+            <div class="npk-header-row">
+              <span class="npk-title phosphorus">Phosphorus (P)</span>
+              <span id="val-total-p-weight" class="npk-wt">0.00 lbs</span>
+            </div>
+            <div class="progress-track">
+              <div id="bar-p" class="progress-fill phosphorus" style="width: 0%;"></div>
+            </div>
+            <span id="val-p-pct" class="npk-sub">0.0% of total blend weight</span>
+          </div>
+
+          <div class="npk-bar-wrapper">
+            <div class="npk-header-row">
+              <span class="npk-title potassium">Potassium (K)</span>
+              <span id="val-total-k-weight" class="npk-wt">0.00 lbs</span>
+            </div>
+            <div class="progress-track">
+              <div id="bar-k" class="progress-fill potassium" style="width: 0%;"></div>
+            </div>
+            <span id="val-k-pct" class="npk-sub">0.0% of total blend weight</span>
+          </div>
+        </div>
+
+        <div class="ratio-badge-box">
+          <div class="badge-title">Calculated N-P-K Ratio:</div>
+          <div id="val-npk-ratio" class="badge-value">0 : 0 : 0</div>
+          <div id="val-ratio-status" class="badge-status">Add amendments to evaluate balance</div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="m-label">Total Amendment Weight</span>
+            <span id="val-total-wt" class="m-val">0.00 lbs</span>
+          </div>
+          <div class="metric-box">
+            <span class="m-label">Application Rate</span>
+            <span id="val-rate-cuft" class="m-val">0.00 lbs / cu ft</span>
+          </div>
+          <div class="metric-box">
+            <span class="m-label">Estimated Soil pH Shift</span>
+            <span id="val-ph-shift" class="m-val">Neutral (0.0)</span>
+          </div>
+          <div class="metric-box">
+            <span class="m-label">Release Speed Profile</span>
+            <span id="val-release-speed" class="m-val">Balanced</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nutrient Release Timeline & Application Schedule -->
+      <section class="card">
+        <h2>Nutrient Timeline & Application Schedule</h2>
+        <p class="card-desc">Breakdown of fast-acting vs. slow-release availability for your soil bed.</p>
+        
+        <div class="timeline-container">
+          <div class="timeline-item">
+            <div class="timeline-marker fast"></div>
+            <div class="timeline-content">
+              <h4>Immediate Availability (Weeks 1 - 2)</h4>
+              <p id="timeline-fast">Add amendments to calculate initial soluble nutrient release.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker medium"></div>
+            <div class="timeline-content">
+              <h4>Mid-Season Mineralization (Weeks 3 - 8)</h4>
+              <p id="timeline-medium">Calculates microbial breakdown of organic meals.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker slow"></div>
+            <div class="timeline-content">
+              <h4>Long-Term Conditioning (Months 2 - 6+)</h4>
+              <p id="timeline-slow">Calculates rock dusts, bone meal, and slow carbon contributions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Presets -->
+      <section class="card">
+        <h2>Quick Laboratory Presets</h2>
+        <p class="card-desc">Instantly load pre-tested organic amendment formulas.</p>
+        <div class="preset-buttons">
+          <button class="btn btn-preset" data-preset="raised-bed-balanced">Balanced Raised Bed</button>
+          <button class="btn btn-preset" data-preset="heavy-feeder-veg">Heavy Feeder Tomato Mix</button>
+          <button class="btn btn-preset" data-preset="leafy-nitro-boost">Leafy Green Nitro Boost</button>
+          <button class="btn btn-preset" data-preset="root-crop-potash">Root Crop Potash Blend</button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Export Modal -->
+  <div id="export-modal" class="modal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Export Soil Recipe & Laboratory Report</h3>
+        <button id="btn-close-modal" class="btn-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Copy your recipe JSON or plain text summary for your garden journal:</p>
+        <textarea id="export-textarea" readonly class="form-control" rows="10"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button id="btn-copy-clipboard" class="btn btn-primary">Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>AuraVite Soil Laboratory &bull; Local-First Horticultural Calculations &bull; No Data Transmitted</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
