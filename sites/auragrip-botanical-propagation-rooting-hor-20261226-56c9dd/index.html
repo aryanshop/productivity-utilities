@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGrip: Botanical Propagation & Rooting Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">🌱</div>
+            <div>
+                <h1>AuraGrip</h1>
+                <p class="tagline">Botanical Propagation & Hormone Dilution Laboratory</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-export" class="btn secondary">Export Batch Log</button>
+            <button id="btn-reset" class="btn outline">Reset Form</button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <section class="control-panel">
+            <div class="card">
+                <h2>1. Propagation Spec & Cutting Type</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="plant-family">Plant Family / Group</label>
+                        <select id="plant-family">
+                            <option value="aroid">Tropical Aroid (Monstera, Philodendron, Pothos)</option>
+                            <option value="succulent">Succulent & Cacti (Echeveria, Sedum, Jade)</option>
+                            <option value="woody">Woody Shrub / Tree (Rose, Lavender, Ficus)</option>
+                            <option value="herbaceous">Herbaceous Perennial (Mint, Basil, Coleus)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="cutting-method">Propagation Method</label>
+                        <select id="cutting-method">
+                            <option value="stem">Stem Cutting (Node & Internode)</option>
+                            <option value="leaf">Leaf Petiole / Leaf Blade</option>
+                            <option value="air-layer">Air Layering (High Humidity Ring)</option>
+                            <option value="division">Crown / Root Division</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="substrate-type">Rooting Substrate</label>
+                        <select id="substrate-type">
+                            <option value="perlite-peat">50/50 Perlite & Peat Moss (Standard)</option>
+                            <option value="perlite-pure">100% Horticultural Perlite (High Aeration)</option>
+                            <option value="water">Clean Water Propagation (Aquatic)</option>
+                            <option value="sphagnum">Long-Fiber Sphagnum Moss (High Moisture)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>2. Hormone Dilution & Concentration (IBA)</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="hormone-type">Stimulant / Hormone Source</label>
+                        <select id="hormone-type">
+                            <option value="iba-powder">Commercial IBA Powder (0.8% - 8000 ppm)</option>
+                            <option value="iba-liquid">Concentrated Liquid IBA (1.0% - 10000 ppm)</option>
+                            <option value="willow-tea">Organic Willow Bark Tea (Natural Salicin)</option>
+                            <option value="aloe-honey">Raw Aloe Vera & Honey Solution</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="target-ppm">Target Concentration (PPM)</label>
+                        <input type="range" id="target-ppm" min="100" max="5000" step="100" value="1500">
+                        <div class="range-value"><span id="ppm-display">1500</span> PPM</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="batch-volume-ml">Preparation Volume (Milliliters)</label>
+                        <input type="number" id="batch-volume-ml" min="50" max="2000" step="50" value="250">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>3. Environmental Chamber Setup</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="ambient-temp">Chamber Temperature (°C)</label>
+                        <input type="number" id="ambient-temp" min="15" max="35" step="0.5" value="22.5">
+                    </div>
+                    <div class="form-group">
+                        <label for="humidity-target">Target Relative Humidity (%)</label>
+                        <input type="range" id="humidity-target" min="60" max="99" step="1" value="85">
+                        <div class="range-value"><span id="humidity-display">85</span>% RH</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="batch-name">Propagation Batch Identifier</label>
+                        <input type="text" id="batch-name" placeholder="e.g., Monstera Albo - Batch #4" value="Monstera Deliciosa Node Batch">
+                    </div>
+                </div>
+                <button id="btn-save-batch" class="btn primary full-width">Log & Initialize Batch Protocol</button>
+            </div>
+        </section>
+
+        <section class="results-panel">
+            <div class="card highlight-card">
+                <h2>Propagation Protocol & Dilution Matrix</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <span class="metric-label">Stock Solution Required</span>
+                        <span class="metric-value" id="res-stock-vol">--</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Solvent (Distilled Water)</span>
+                        <span class="metric-value" id="res-water-vol">--</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Estimated Rooting Window</span>
+                        <span class="metric-value" id="res-timeframe">--</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-label">Vapor Pressure Deficit (VPD)</span>
+                        <span class="metric-value" id="res-vpd">--</span>
+                    </div>
+                </div>
+
+                <div class="protocol-steps">
+                    <h3>Sterile Step-by-Step Protocol</h3>
+                    <ol id="protocol-list">
+                        <!-- Dynamic steps injected via JS -->
+                    </ol>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Active Propagation Batches</h2>
+                <div class="table-responsive">
+                    <table id="batch-table">
+                        <thead>
+                            <tr>
+                                <th>Batch Name</th>
+                                <th>Family</th>
+                                <th>Target PPM</th>
+                                <th>Started</th>
+                                <th>Est. Ready</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="batch-tbody">
+                            <!-- Dynamic batches -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraGrip Botanical Laboratory • Local-first secure environment. No telemetry or external cloud storage required.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
