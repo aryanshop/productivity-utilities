@@ -1,0 +1,159 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGlyph: Runes & Geometric Monogram Architecture Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <span class="logo-icon">⬡</span>
+            <h1>Aura<span class="accent">Glyph</span></h1>
+            <span class="subtitle">Geometric Monogram & Sigil Architecture Lab</span>
+        </div>
+        <div class="header-actions">
+            <button id="btn-reset" class="btn secondary">Reset Grid</button>
+            <button id="btn-export" class="btn primary">Export SVG</button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <aside class="control-panel">
+            <section class="control-group">
+                <h3>Grid Architecture</h3>
+                <div class="control-row">
+                    <label for="grid-type">Grid Matrix</label>
+                    <select id="grid-type">
+                        <option value="polar">Circular Polar (Mandala)</option>
+                        <option value="isometric">Isometric Triangulation</option>
+                        <option value="hexagonal">Hexagonal Lattice</option>
+                        <option value="cartesian">Cartesian Grid</option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <label for="grid-rings">Grid Rings / Density <span id="val-rings">6</span></label>
+                    <input type="range" id="grid-rings" min="3" max="12" value="6">
+                </div>
+                <div class="control-row">
+                    <label for="symmetry-axis">Radial Symmetry <span id="val-symmetry">6</span></label>
+                    <input type="range" id="symmetry-axis" min="1" max="12" value="6">
+                </div>
+                <div class="control-row">
+                    <label for="show-grid">Show Guide Grid</label>
+                    <input type="checkbox" id="show-grid" checked>
+                </div>
+            </section>
+
+            <section class="control-group">
+                <h3>Stroke & Geometry</h3>
+                <div class="control-row">
+                    <label for="stroke-width">Stroke Weight <span id="val-stroke">3</span>px</label>
+                    <input type="range" id="stroke-width" min="1" max="12" value="3">
+                </div>
+                <div class="control-row">
+                    <label for="stroke-linecap">Line Cap</label>
+                    <select id="stroke-linecap">
+                        <option value="round">Round</option>
+                        <option value="square">Square</option>
+                        <option value="butt">Butt</option>
+                    </select>
+                </div>
+                <div class="control-row">
+                    <label for="node-size">Node Anchor Size <span id="val-node">6</span>px</label>
+                    <input type="range" id="node-size" min="0" max="16" value="6">
+                </div>
+                <div class="control-row">
+                    <label for="fill-opacity">Shape Fill Opacity <span id="val-opacity">15</span>%</label>
+                    <input type="range" id="fill-opacity" min="0" max="100" value="15">
+                </div>
+            </section>
+
+            <section class="control-group">
+                <h3>Monogram Typography</h3>
+                <div class="control-row">
+                    <label for="monogram-text">Center Sigil Character</label>
+                    <input type="text" id="monogram-text" maxlength="3" value="AG" placeholder="e.g. A">
+                </div>
+                <div class="control-row">
+                    <label for="font-size">Font Scale <span id="val-fontsize">72</span>px</label>
+                    <input type="range" id="font-size" min="24" max="140" value="72">
+                </div>
+            </section>
+
+            <section class="control-group">
+                <h3>Color Palette</h3>
+                <div class="palette-picker">
+                    <button class="palette-btn active" data-stroke="#f3f4f6" data-fill="#3b82f6" data-bg="#0f172a" style="background: linear-gradient(135deg, #0f172a 50%, #3b82f6 50%);"></button>
+                    <button class="palette-btn" data-stroke="#fef08a" data-fill="#ca8a04" data-bg="#18181b" style="background: linear-gradient(135deg, #18181b 50%, #ca8a04 50%);"></button>
+                    <button class="palette-btn" data-stroke="#e2e8f0" data-fill="#10b981" data-bg="#022c22" style="background: linear-gradient(135deg, #022c22 50%, #10b981 50%);"></button>
+                    <button class="palette-btn" data-stroke="#fbcfe8" data-fill="#db2777" data-bg="#4c0519" style="background: linear-gradient(135deg, #4c0519 50%, #db2777 50%);"></button>
+                    <button class="palette-btn" data-stroke="#c7d2fe" data-fill="#6366f1" data-bg="#1e1b4b" style="background: linear-gradient(135deg, #1e1b4b 50%, #6366f1 50%);"></button>
+                </div>
+            </section>
+
+            <section class="control-group">
+                <h3>Presets & Generators</h3>
+                <div class="preset-buttons">
+                    <button class="btn preset" data-preset="sigil">Sacred Sigil</button>
+                    <button class="btn preset" data-preset="runic">Runic Ring</button>
+                    <button class="btn preset" data-preset="compass">Celestial Compass</button>
+                </div>
+            </section>
+        </aside>
+
+        <section class="canvas-workspace">
+            <div class="canvas-wrapper" id="canvas-bg">
+                <svg id="emblem-canvas" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                            <feGaussianBlur stdDeviation="4" result="blur" />
+                            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                        </filter>
+                    </defs>
+                    <g id="grid-layer"></g>
+                    <g id="geometry-layer"></g>
+                    <g id="nodes-layer"></g>
+                    <text id="monogram-layer" x="300" y="315" text-anchor="middle" dominant-baseline="middle">AG</text>
+                </svg>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Vertices / Nodes</span>
+                    <span class="stat-value" id="stat-nodes">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Symmetry Multiplier</span>
+                    <span class="stat-value" id="stat-symmetry">6x</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Estimated SVG Size</span>
+                    <span class="stat-value" id="stat-size">~1.4 KB</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Interaction Mode</span>
+                    <span class="stat-value">Click & Drag to Connect</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="export-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export Vector SVG Code</h3>
+                <button id="close-modal" class="btn-close">&times;</button>
+            </div>
+            <textarea id="export-textarea" readonly></textarea>
+            <div class="modal-footer">
+                <button id="btn-copy" class="btn primary">Copy to Clipboard</button>
+                <span id="copy-notification" class="hidden">Copied successfully!</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
