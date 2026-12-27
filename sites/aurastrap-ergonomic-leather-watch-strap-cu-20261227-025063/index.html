@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraStrap: Ergonomic Leather Watch Strap & Custom Pattern Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="logo-icon">⌚</span>
+                <div>
+                    <h1>AuraStrap</h1>
+                    <p class="subtitle">Leathercraft Horological Design & Pattern Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-save-pattern" class="btn btn-secondary" title="Save pattern to local storage">💾 Save Pattern</button>
+                <button id="btn-reset" class="btn btn-outline" title="Reset to defaults">↻ Reset</button>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Control Panel -->
+            <section class="control-panel panel">
+                <h2>⚙ Design Parameters</h2>
+                
+                <div class="tab-bar">
+                    <button class="tab-btn active" data-tab="dimensions">Dimensions</button>
+                    <button class="tab-btn" data-tab="leather">Materials</button>
+                    <button class="tab-btn" data-tab="stitching">Stitch & Hardware</button>
+                </div>
+
+                <!-- Tab 1: Dimensions -->
+                <div class="tab-content active" id="tab-dimensions">
+                    <div class="input-group">
+                        <label for="lug-width">Lug Width (Watch Fitment): <span id="val-lug">20</span> mm</label>
+                        <input type="range" id="lug-width" min="12" max="30" step="1" value="20">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="buckle-width">Buckle Width (Clasp End): <span id="val-buckle">18</span> mm</label>
+                        <input type="range" id="buckle-width" min="10" max="28" step="1" value="18">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="wrist-size">Target Wrist Circumference: <span id="val-wrist">175</span> mm</label>
+                        <input type="range" id="wrist-size" min="130" max="220" step="5" value="175">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="strap-style">Strap Style Geometry</label>
+                        <select id="strap-style">
+                            <option value="classic">Classic Tapered (Two-Piece)</option>
+                            <option value="straight">Straight / Aviator (No Taper)</option>
+                            <option value="rally">Rally Racing (Perforated)</option>
+                            <option value="bund">Bund Pad Aviator</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Materials -->
+                <div class="tab-content" id="tab-leather">
+                    <div class="input-group">
+                        <label for="leather-thickness">Base Leather Weight: <span id="val-thickness">2.2</span> mm (approx. 5.5 oz)</label>
+                        <input type="range" id="leather-thickness" min="1.0" max="4.0" step="0.2" value="2.2">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="liner-use">
+                            <input type="checkbox" id="liner-use" checked> Include Zermatt/Calf Lining (1.0 mm)
+                        </label>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="padding-use">
+                            <input type="checkbox" id="padding-use"> Internal Raised Spine Padding (Cores)
+                        </label>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="leather-type">Leather Selection</label>
+                        <select id="leather-type">
+                            <option value="veg-tan">Italian Veg-Tan Vacchetta</option>
+                            <option value="cordovan">Shell Cordovan</option>
+                            <option value="epsom">Epsom Embossed Calf</option>
+                            <option value="suede">Water-Resistant Calf Suede</option>
+                            <option value="alligator">American Alligator</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Stitching & Hardware -->
+                <div class="tab-content" id="tab-stitching">
+                    <div class="input-group">
+                        <label for="stitch-spacing">Pricking Iron / Stitch Spacing: <span id="val-stitch">3.38</span> mm (French/SPI)</label>
+                        <select id="stitch-spacing">
+                            <option value="2.7">2.7 mm (Fine / Dress)</option>
+                            <option value="3.0">3.0 mm (Classic)</option>
+                            <option value="3.38" selected>3.38 mm (#8 French)</option>
+                            <option value="3.85">3.85 mm (#7 French)</option>
+                            <option value="4.0">4.0 mm (Stitch Punch)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="thread-thickness">Thread Size / Diameter: <span id="val-thread">0.5</span> mm</label>
+                        <select id="thread-thickness">
+                            <option value="0.35">0.35 mm (Fil Au Chinois #334)</option>
+                            <option value="0.45">0.45 mm (Riza / Tiger)</option>
+                            <option value="0.5" selected>0.5 mm (Standard Waxed)</option>
+                            <option value="0.6">0.6 mm (Bold Saddle Stitch)</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="keeper-count">Floating Keepers: <span id="val-keeper">2</span> Keepers (1 Fixed, 1 Movable)</label>
+                        <input type="range" id="keeper-count" min="1" max="2" step="1" value="2">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualization & Blueprint Canvas -->
+            <section class="blueprint-section panel">
+                <div class="blueprint-header">
+                    <h2>📏 Scaled Blueprint Preview</h2>
+                    <div class="zoom-controls">
+                        <button id="btn-zoom-in" class="btn-icon" title="Zoom In">+</button>
+                        <button id="btn-zoom-out" class="btn-icon" title="Zoom Out">−</button>
+                    </div>
+                </div>
+                <div class="canvas-container">
+                    <canvas id="strap-canvas" width="700" height="380"></canvas>
+                </div>
+                <div class="blueprint-legend">
+                    <span><i class="legend-box long-side"></i> Long Piece (6 Holes)</span>
+                    <span><i class="legend-box short-side"></i> Short Piece (Buckle)</span>
+                    <span><i class="legend-box keeper-item"></i> Keepers</span>
+                    <span><i class="legend-dot"></i> Stitch Hole</span>
+                </div>
+            </section>
+
+            <!-- Specification Metrics & Cutting List -->
+            <section class="metrics-section panel">
+                <h2>📊 Production Specifications</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Long Piece Cut Length</span>
+                        <span class="metric-value" id="m-long-len">115 mm</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Short Piece Cut Length</span>
+                        <span class="metric-value" id="m-short-len">75 mm</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Total Leather Area</span>
+                        <span class="metric-value" id="m-area">42 cm²</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Estimated Stitch Count</span>
+                        <span class="metric-value" id="m-stitches">44 holes</span>
+                    </div>
+                </div>
+
+                <div class="details-panel">
+                    <h3>📜 Crafting Instructions & Cut Schedule</h3>
+                    <ul id="cut-schedule-list">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </section>
+        </main>
+
+        <!-- Saved Patterns Drawer / Modal Area -->
+        <section class="saved-section panel">
+            <h3>📂 Saved Workspace Patterns</h3>
+            <div id="saved-patterns-container" class="saved-list">
+                <p class="empty-msg">No saved patterns in local storage yet. Configure your strap and click 'Save Pattern'.</p>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>AuraStrap Studio &bull; Local-First Horological Leathercraft Laboratory &bull; No External Dependencies</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
