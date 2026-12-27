@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraYield: Hydroponic Nutrient PPM, EC & Dosing Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <div class="brand-icon">🌱</div>
+                <div>
+                    <h1>AuraYield</h1>
+                    <p>Hydroponic Nutrient PPM, EC & Dosing Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-reset" class="btn btn-secondary" title="Reset to default settings">Reset Defaults</button>
+                <button id="btn-save-log" class="btn btn-primary" title="Save current mix to local logs">Save Reservoir Log</button>
+            </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <main class="workspace">
+            <!-- Left Column: Inputs & Parameters -->
+            <div class="panel input-panel">
+                <section class="section-block">
+                    <h2>1. Reservoir Parameters</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="res-volume">Reservoir Volume</label>
+                            <div class="input-unit-group">
+                                <input type="number" id="res-volume" value="50" min="1" max="1000" step="1">
+                                <select id="volume-unit">
+                                    <option value="gal">Gallons (US)</option>
+                                    <option value="l" selected>Liters (L)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="water-type">Water Source Base</label>
+                            <select id="water-type">
+                                <option value="ro" selected>Reverse Osmosis (0.1 EC / 50 PPM)</option>
+                                <option value="tap-soft">Soft Tap Water (0.3 EC / 150 PPM)</option>
+                                <option value="tap-hard">Hard Tap Water (0.7 EC / 350 PPM)</option>
+                                <option value="custom">Custom Base EC</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="custom-ec-group" style="display: none;">
+                            <label for="custom-base-ec">Custom Base EC (mS/cm)</label>
+                            <input type="number" id="custom-base-ec" value="0.4" min="0" max="2.0" step="0.1">
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-block">
+                    <h2>2. Crop Stage & Target Profile</h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="crop-select">Crop Category</label>
+                            <select id="crop-select">
+                                <option value="leafy" selected>Leafy Greens (Lettuce, Spinach, Kale)</option>
+                                <option value="herbs">Culinary Herbs (Basil, Mint, Cilantro)</option>
+                                <option value="fruiting">Fruiting & Vining (Tomatoes, Peppers, Cucumbers)</option>
+                                <option value="strawberries">Strawberries & Berries</option>
+                                <option value="root">Root Crops & Brassicas (Radish, Broccoli)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="growth-stage">Growth Stage</label>
+                            <select id="growth-stage">
+                                <option value="seedling">Seedling / Propagation (Low Strength)</option>
+                                <option value="vegetative" selected>Vegetative Growth (Max Foliage)</option>
+                                <option value="bloom">Bloom / Fruiting (High Potassium/Phosphorus)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="target-ppm-scale">PPM Conversion Scale</label>
+                            <select id="target-ppm-scale">
+                                <option value="500" selected>500 Scale (US / 0.5 Conversion)</option>
+                                <option value="700">700 Scale (Truncheon / 0.7 Conversion)</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section-block">
+                    <h2>3. Nutrient Formula System</h2>
+                    <div class="form-group">
+                        <label for="nutrient-system">Commercial Concentrate Profile</label>
+                        <select id="nutrient-system">
+                            <option value="general-hydroponics" selected>General Hydroponics FloraSeries (Micro / Grow / Bloom)</option>
+                            <option value="masterblend" selected>Masterblend 4-18-38 + Ca(NO3)2 + MgSO4 (Tomato Formula)</option>
+                            <option value="maxigro">MaxiGro / MaxiBloom (Dry One-Part Concentrates)</option>
+                            <option value="canna-aqua">Canna Aqua Vega & Flores (A+B Ionic Formulation)</option>
+                        </select>
+                    </div>
+
+                    <div class="preset-info">
+                        <p id="formula-description">Standard 3-part mineral fertilizer providing balanced nitrogen, calcium, and micro-nutrients for vigorous vegetative growth.</p>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column: Results, Calculations & Analytics -->
+            <div class="panel results-panel">
+                <!-- Key Metrics Cards -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-label">Target EC</span>
+                        <span class="metric-value" id="val-ec">1.8 <small>mS/cm</small></span>
+                        <span class="metric-sub" id="sub-ec">Optimal range: 1.6 - 2.2</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Target PPM</span>
+                        <span class="metric-value" id="val-ppm">900 <small>PPM</small></span>
+                        <span class="metric-sub" id="sub-ppm">Based on 500 scale factor</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-label">Target pH Range</span>
+                        <span class="metric-value" id="val-ph">5.8 - 6.2</span>
+                        <span class="metric-sub">Ideal for nutrient uptake</span>
+                    </div>
+                </div>
+
+                <!-- Dosing Prescription Table -->
+                <div class="section-block">
+                    <h2>Reservoir Dosing Prescription</h2>
+                    <div class="table-container">
+                        <table id="dosing-table">
+                            <thead>
+                               <tr>
+                                    <th>Component / Bottle</th>
+                                    <th>Concentration Rate</th>
+                                    <th>Total Required Amount</th>
+                                    <th>Primary Nutrients Added</th>
+                               </tr>
+                            </thead>
+                            <tbody id="dosing-tbody">
+                                <!-- Dynamically populated via script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Mixing Instructions & Safety Check -->
+                <div class="section-block">
+                    <h2>Step-by-Step Mixing Protocol</h2>
+                    <ol class="mixing-steps">
+                        <li>Fill reservoir with clean water at target temperature (18°C - 22°C / 65°F - 72°F) and circulate.</li>
+                        <li>If using Multi-Part liquid concentrates (Micro/Grow/Bloom), <strong>never mix concentrated components together directly</strong>; always add to water sequentially.</li>
+                        <li>Add Component A / Micro first, stir well for 60 seconds, then add Component B and C.</li>
+                        <li>Allow solution to stabilize for 15 minutes, then test EC/PPM with a calibrated meter.</li>
+                        <li>Adjust pH using pH Up (Potassium Silicate / Potassium Hydroxide) or pH Down (Phosphoric / Citric Acid) to target 5.8 - 6.2.</li>
+                    </ol>
+                </div>
+
+                <!-- Saved Reservoir Logs Section -->
+                <div class="section-block">
+                    <div class="section-header-inline">
+                        <h2>Saved Reservoir Batch Logs</h2>
+                        <button id="btn-clear-logs" class="btn btn-text">Clear Logs</button>
+                    </div>
+                    <div class="logs-container">
+                        <div id="logs-list" class="logs-list">
+                            <p class="empty-logs">No saved reservoir batches yet. Click 'Save Reservoir Log' to store your current calculation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>AuraYield Hydroponic Laboratory &bull; Client-side calculation engine. Always verify final EC and pH with calibrated meters before feeding plants.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
