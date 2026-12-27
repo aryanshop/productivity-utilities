@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraCalc: Solar PV & Battery Storage Off-Grid Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="logo">
+        <span class="logo-icon">☀️</span>
+        <h1>Aura<span>Calc</span></h1>
+      </div>
+      <p class="tagline">Solar Photovoltaic & Battery Storage Off-Grid Laboratory</p>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- Configuration Sidebar -->
+    <section class="panel config-panel">
+      <h2>🔋 System Parameters</h2>
+      
+      <div class="form-group">
+        <label for="systemVoltage">System DC Voltage</label>
+        <select id="systemVoltage">
+          <option value="12">12 Volts</option>
+          <option value="24">24 Volts</option>
+          <option value="48" selected>48 Volts (Recommended)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="peakSunHours">Peak Sun Hours / Day</label>
+        <input type="number" id="peakSunHours" value="4.5" step="0.1" min="1" max="12">
+        <small class="hint">Average daily equivalent full-sun hours</small>
+      </div>
+
+      <div class="form-group">
+        <label for="batteryType">Battery Chemistry</label>
+        <select id="batteryType">
+          <option value="0.80">LiFePO4 (80% Safe DoD)</option>
+          <option value="0.50">AGM / Gel Lead-Acid (50% DoD)</option>
+          <option value="0.35">Flooded Lead-Acid (35% DoD)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="backupDays">Autonomy Reserve (Days)</label>
+        <input type="number" id="backupDays" value="2" min="1" max="7" step="1">
+        <small class="hint">Cloudy days of backup power without solar charge</small>
+      </div>
+
+      <div class="form-group">
+        <label for="systemLosses">System Efficiency Factor (%)</label>
+        <input type="number" id="systemLosses" value="80" min="50" max="95" step="1">
+        <small class="hint">Accounts for inverter, wiring & panel thermal losses</small>
+      </div>
+
+      <div class="action-row">
+        <button id="resetDefaults" class="btn btn-secondary">Reset Defaults</button>
+        <button id="exportReport" class="btn btn-primary">Export JSON Report</button>
+      </div>
+    </section>
+
+    <!-- Main Calculator & Appliance Workspace -->
+    <section class="workspace">
+      <div class="card summary-card">
+        <h3>⚡ Energy Independence Dashboard</h3>
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <span class="metric-label">Daily Energy Demand</span>
+            <span class="metric-value" id="totalWh">0 Wh</span>
+            <span class="metric-sub" id="totalKwh">0.00 kWh / day</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Recommended Solar Array</span>
+            <span class="metric-value highlight" id="solarWattage">0 W</span>
+            <span class="metric-sub" id="panelsNeeded">0 panels (350W nominal)</span>
+          </div>
+          <div class="metric-box">
+            <span class="metric-label">Min. Battery Capacity</span>
+            <span class="metric-value" id="batteryAh">0 Ah</span>
+            <span class="metric-sub" id="batteryWh">0 Wh storage bank</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>🔌 Appliance Load Inventory</h3>
+          <button id="addApplianceBtn" class="btn btn-accent">+ Add Custom Appliance</button>
+        </div>
+        <p class="section-desc">Configure your daily loads. Add common off-grid equipment or create custom devices.</p>
+
+        <div class="table-responsive">
+          <table id="applianceTable">
+            <thead>
+              <tr>
+                <th>Appliance</th>
+                <th>Power (Watts)</th>
+                <th>Hours / Day</th>
+                <th>Daily Wh</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="applianceList">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Quick Add Preset Bar -->
+      <div class="card preset-card">
+        <h4>💡 Quick Add Preset Appliances</h4>
+        <div class="preset-buttons" id="presetContainer">
+          <button class="btn-preset" data-name="DC Refrigerator" data-watts="60" data-hours="24">DC Refrigerator (60W)</button>
+          <button class="btn-preset" data-name="LED Lighting (4 bulbs)" data-watts="20" data-hours="5">LED Lighting (20W)</button>
+          <button class="btn-preset" data-name="Laptop Workstation" data-watts="65" data-hours="8">Laptop (65W)</button>
+          <button class="btn-preset" data-name="Water Pressure Pump" data-watts="150" data-hours="0.5">Water Pump (150W)</button>
+          <button class="btn-preset" data-name="Starlink / Router" data-watts="75" data-hours="24">Starlink Router (75W)</button>
+          <button class="btn-preset" data-name="Coffee Maker (Inverter)" data-watts="1000" data-hours="0.2">Coffee Maker (1000W)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add/Edit Appliance Modal -->
+  <div id="applianceModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Appliance Load</h3>
+        <button id="closeModal" class="btn-close">&times;</button>
+      </div>
+      <form id="applianceForm">
+        <div class="form-group">
+          <label for="appName">Appliance Name</label>
+          <input type="text" id="appName" required placeholder="e.g., Chest Freezer">
+        </div>
+        <div class="form-group">
+          <label for="appWatts">Power Consumption (Watts)</label>
+          <input type="number" id="appWatts" required min="1" max="10000" value="50">
+        </div>
+        <div class="form-group">
+          <label for="appHours">Operation Time (Hours / Day)</label>
+          <input type="number" id="appHours" required min="0.1" max="24" step="0.1" value="4">
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="cancelModal" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Appliance</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>AuraCalc Solar Laboratory &bull; Client-Side Off-Grid Energy Estimator</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
