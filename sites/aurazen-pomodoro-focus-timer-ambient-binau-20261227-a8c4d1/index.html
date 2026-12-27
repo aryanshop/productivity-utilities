@@ -1,0 +1,245 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraZen: Pomodoro Focus Timer & Ambient Soundscape Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                </div>
+                <h1>AuraZen</h1>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="timer">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Focus Timer
+                </button>
+                <button class="nav-btn" data-tab="soundscape">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+                    Sound Lab
+                </button>
+                <button class="nav-btn" data-tab="tasks">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+                    Task Matrix
+                </button>
+                <button class="nav-btn" data-tab="analytics">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    Analytics
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Local-First & Privacy Secure</p>
+                <span class="version">v1.0.0</span>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- TOP HEADER -->
+            <header class="top-header">
+                <div class="session-status">
+                    <span class="status-dot" id="statusDot"></span>
+                    <span id="statusText">Ready to Focus</span>
+                </div>
+                <div class="quick-audio-toggle">
+                    <button id="masterAudioBtn" class="btn-secondary">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                        <span id="audioToggleLabel">Sound Off</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB 1: TIMER -->
+            <section id="timerTab" class="tab-pane active">
+                <div class="timer-container">
+                    <div class="mode-selectors">
+                        <button class="mode-btn active" data-mode="pomodoro">Pomodoro (25m)</button>
+                        <button class="mode-btn" data-mode="shortBreak">Short Break (5m)</button>
+                        <button class="mode-btn" data-mode="longBreak">Long Break (15m)</button>
+                    </div>
+
+                    <div class="timer-display-wrapper">
+                        <svg class="timer-ring" viewBox="0 0 200 200">
+                            <circle class="timer-ring-bg" cx="100" cy="100" r="90" />
+                            <circle class="timer-ring-progress" id="timerProgress" cx="100" cy="100" r="90" />
+                        </svg>
+                        <div class="timer-time-box">
+                            <span id="timeDisplay">25:00</span>
+                            <span id="timerSublabel">Focus Session</span>
+                        </div>
+                    </div>
+
+                    <div class="timer-controls">
+                        <button id="startPauseBtn" class="btn-primary btn-large">Start Focus</button>
+                        <button id="resetBtn" class="btn-secondary">Reset</button>
+                        <button id="skipBtn" class="btn-secondary">Skip</button>
+                    </div>
+
+                    <div class="timer-settings-card">
+                        <h3>Custom Timer Durations (Minutes)</h3>
+                        <div class="settings-grid">
+                            <div class="setting-group">
+                                <label for="workDurationInput">Focus</label>
+                                <input type="number" id="workDurationInput" min="1" max="120" value="25">
+                            </div>
+                            <div class="setting-group">
+                                <label for="shortBreakInput">Short Break</label>
+                                <input type="number" id="shortBreakInput" min="1" max="30" value="5">
+                            </div>
+                            <div class="setting-group">
+                                <label for="longBreakInput">Long Break</label>
+                                <input type="number" id="longBreakInput" min="1" max="60" value="15">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: SOUNDSCAPE -->
+            <section id="soundscapeTab" class="tab-pane">
+                <div class="sound-container">
+                    <div class="section-header">
+                        <h2>Web Audio Ambient & Binaural Sound Lab</h2>
+                        <p>Generate pure synthesizer-driven ambient soundscapes and brainwave entrainment frequencies directly in your browser.</p>
+                    </div>
+
+                    <div class="sound-grid">
+                        <!-- Ambient Noise Generator -->
+                        <div class="sound-card">
+                            <div class="sound-card-header">
+                                <h3>Ambient Generators</h3>
+                                <label class="switch">
+                                    <input type="checkbox" id="ambientEnabled">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="sound-controls">
+                                <div class="control-row">
+                                    <label>Pink Noise (Deep Calm)</label>
+                                    <input type="range" id="pinkGain" min="0" max="1" step="0.01" value="0.3">
+                                </div>
+                                <div class="control-row">
+                                    <label>White Noise (Focus)</label>
+                                    <input type="range" id="whiteGain" min="0" max="1" step="0.01" value="0.1">
+                                </div>
+                                <div class="control-row">
+                                    <label>Brownian Noise (Deep Thunder)</label>
+                                    <input type="range" id="brownGain" min="0" max="1" step="0.01" value="0.4">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Binaural Beats Generator -->
+                        <div class="sound-card">
+                            <div class="sound-card-header">
+                                <h3>Binaural Entrainment</h3>
+                                <label class="switch">
+                                    <input type="checkbox" id="binauralEnabled">
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <div class="sound-controls">
+                                <div class="control-row">
+                                    <label>Base Carrier Frequency (Hz)</label>
+                                    <select id="carrierFreq">
+                                        <option value="136.1">136.1 Hz (Om / Cosmic)</option>
+                                        <option value="174">174 Hz (Natural Anesthetic)</option>
+                                        <option value="285">285 Hz (Quantum Cognition)</option>
+                                        <option value="432" selected>432 Hz (Verdi Pitch / Calm)</option>
+                                        <option value="528">528 Hz (Transformation / DNA)</option>
+                                    </select>
+                                </div>
+                                <div class="control-row">
+                                    <label>Brainwave State</label>
+                                    <div class="preset-pills">
+                                        <button class="pill-btn" data-hz="4">Theta (4 Hz - Deep Flow)</button>
+                                        <button class="pill-btn active" data-hz="10">Alpha (10 Hz - Relaxed Alert)</button>
+                                        <button class="pill-btn" data-hz="18">Beta (18 Hz - Active Focus)</button>
+                                    </div>
+                                </div>
+                                <div class="control-row">
+                                    <label>Binaural Volume</label>
+                                    <input type="range" id="binauralGain" min="0" max="1" step="0.01" value="0.25">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: TASKS -->
+            <section id="tasksTab" class="tab-pane">
+                <div class="tasks-container">
+                    <div class="section-header">
+                        <h2>Session Task Matrix</h2>
+                        <p>Organize your goals for the current focus cycle.</p>
+                    </div>
+
+                    <form id="taskForm" class="task-form">
+                        <input type="text" id="taskInput" placeholder="What are you focusing on right now?..." required autocomplete="off">
+                        <select id="taskPriority">
+                            <option value="high">High Priority</option>
+                            <option value="medium" selected>Medium Priority</option>
+                            <option value="low">Low Priority</option>
+                        </select>
+                        <button type="submit" class="btn-primary">Add Task</button>
+                    </form>
+
+                    <div class="task-list-wrapper">
+                        <div class="task-stats">
+                            <span id="taskCountInfo">0 tasks remaining</span>
+                            <button id="clearCompletedTasks" class="btn-text">Clear Completed</button>
+                        </div>
+                        <ul id="taskList" class="task-list">
+                            <!-- Dynamically populated -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: ANALYTICS -->
+            <section id="analyticsTab" class="tab-pane">
+                <div class="analytics-container">
+                    <div class="section-header">
+                        <h2>Focus Analytics & Session Log</h2>
+                        <p>Review your productivity momentum stored securely in your browser.</p>
+                    </div>
+
+                    <div class="stats-cards-grid">
+                        <div class="stat-card">
+                            <span class="stat-value" id="totalFocusTime">0m</span>
+                            <span class="stat-label">Total Focus Time</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="completedSessionsCount">0</span>
+                            <span class="stat-label">Completed Sessions</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-value" id="streakCount">0</span>
+                            <span class="stat-label">Daily Streak</span>
+                        </div>
+                    </div>
+
+                    <div class="analytics-actions">
+                        <button id="exportDataBtn" class="btn-secondary">Export Backup JSON</button>
+                        <label class="btn-secondary file-import-label">
+                            Import Backup JSON
+                            <input type="file" id="importDataInput" accept=".json" style="display: none;">
+                        </label>
+                        <button id="resetDataBtn" class="btn-danger">Reset All Data</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
