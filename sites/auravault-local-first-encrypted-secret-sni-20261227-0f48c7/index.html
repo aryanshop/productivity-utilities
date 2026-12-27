@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraVault: Local-First Encrypted Secret & Snippet Safe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">🔒</span>
+      <div>
+        <h1>AuraVault</h1>
+        <p>Client-Side Zero-Knowledge Encrypted Safe & Snippet Laboratory</p>
+      </div>
+    </div>
+    <div class="vault-status">
+      <span id="lockStatusBadge" class="badge locked">Locked</span>
+      <button id="lockVaultBtn" class="btn secondary" style="display:none;">Lock Vault</button>
+    </div>
+  </header>
+
+  <!-- Master Unlock / Setup Overlay -->
+  <div id="authOverlay" class="auth-overlay">
+    <div class="auth-card">
+      <div id="authHeaderIcon">🔑</div>
+      <h2 id="authTitle">Initialize Secure Vault</h2>
+      <p id="authSubtitle">Set a master passphrase to encrypt your credentials and snippets locally using AES-GCM 256-bit cryptography.</p>
+      
+      <form id="authForm">
+        <div class="form-group">
+          <label for="masterPass">Master Passphrase</label>
+          <input type="password" id="masterPass" placeholder="Enter secure passphrase..." required autocomplete="current-password">
+        </div>
+        <div id="confirmGroup" class="form-group" style="display:none;">
+          <label for="masterPassConfirm">Confirm Passphrase</label>
+          <input type="password" id="masterPassConfirm" placeholder="Re-enter passphrase..." autocomplete="new-password">
+        </div>
+        <div id="authError" class="auth-error" style="display:none;"></div>
+        <button type="submit" id="authSubmitBtn" class="btn primary full">Create Encrypted Vault</button>
+      </form>
+
+      <div class="auth-footer-options">
+        <button type="button" id="toggleAuthMode" class="text-btn">Already have a vault? Unlock existing</button>
+        <div class="divider-line"></div>
+        <label class="file-import-label">
+          📂 Restore from Encrypted Backup
+          <input type="file" id="importBackupFile" accept=".json" style="display:none;">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-container" id="appContainer" style="opacity: 0.3; pointer-events: none;">
+    <!-- Sidebar / Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <button id="newSecretBtn" class="btn primary full">
+          <span>+ New Secret / Snippet</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Categories</h3>
+        <ul class="category-list" id="categoryList">
+          <li class="active" data-cat="all"><span>All Items</span><span class="count" id="countAll">0</span></li>
+          <li data-cat="credential"><span>Credentials</span><span class="count" id="countCredential">0</span></li>
+          <li data-cat="apikey"><span>API Keys</span><span class="count" id="countApikey">0</span></li>
+          <li data-cat="snippet"><span>Code Snippets</span><span class="count" id="countSnippet">0</span></li>
+          <li data-cat="note"><span>Secure Notes</span><span class="count" id="countNote">0</span></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-section tools-section">
+        <h3>Security Toolkit</h3>
+        <div class="toolkit-item">
+          <label>Password Generator</label>
+          <div class="gen-row">
+            <input type="text" id="genOutput" readonly value="Click Generate">
+            <button id="genBtn" class="btn icon-btn" title="Generate Password">↻</button>
+          </div>
+          <div class="gen-controls">
+            <input type="range" id="genLen" min="8" max="64" value="16">
+            <span id="genLenVal">16 chars</span>
+          </div>
+        </div>
+
+        <div class="vault-actions">
+          <button id="exportBackupBtn" class="btn secondary full">📥 Export Backup (.json)</button>
+          <button id="wipeVaultBtn" class="btn danger full">⚠ Destroy Vault Data</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <section class="workspace">
+      <div class="workspace-header">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search secrets, tags, or usernames...">
+        </div>
+        <div class="sort-options">
+          <label for="sortSelect">Sort by:</label>
+          <select id="sortSelect">
+            <option value="updated">Recently Updated</option>
+            <option value="title">Title (A-Z)</option>
+            <option value="category">Category</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="items-grid" id="itemsGrid">
+        <!-- Dynamically rendered encrypted item cards -->
+      </div>
+
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <div class="empty-icon">📂</div>
+        <h3>No Vault Items Found</h3>
+        <p>Your secure vault is empty or no items match your current filter criteria.</p>
+        <button class="btn primary" id="emptyCreateBtn">Create Your First Secret</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Item Editor Modal -->
+  <div id="itemModal" class="modal-backdrop" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Secure Item</h2>
+        <button id="closeModalBtn" class="close-btn">&times;</button>
+      </div>
+      <form id="itemForm">
+        <input type="hidden" id="itemId">
+        <div class="form-row">
+          <div class="form-group flex-2">
+            <label for="itemTitle">Title *</label>
+            <input type="text" id="itemTitle" placeholder="e.g. AWS Production Database" required>
+          </div>
+          <div class="form-group flex-1">
+            <label for="itemCategory">Category</label>
+            <select id="itemCategory">
+              <option value="credential">Credential</option>
+              <option value="apikey">API Key</option>
+              <option value="snippet">Code Snippet</option>
+              <option value="note">Secure Note</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemUsername">Username / Identifier</label>
+          <input type="text" id="itemUsername" placeholder="admin@company.com or api_key_name">
+        </div>
+
+        <div class="form-group">
+          <label for="itemSecret">Secret / Password / Code Value *</label>
+          <div class="input-with-action">
+            <textarea id="itemSecret" rows="4" placeholder="Paste sensitive password, secret token, or code snippet..." required></textarea>
+            <button type="button" id="modalGenPassBtn" class="btn secondary" title="Generate Strong Password">Gen Password</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="itemTags">Tags (comma separated)</label>
+          <input type="text" id="itemTags" placeholder="aws, production, backend">
+        </div>
+
+        <div class="form-group">
+          <label for="itemNotes">Additional Notes / Metadata</label>
+          <input type="text" id="itemNotes" placeholder="Optional context or rotation schedule">
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="cancelModalBtn" class="btn secondary">Cancel</button>
+          <button type="submit" class="btn primary">Save Encrypted Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Detail / View Modal -->
+  <div id="detailModal" class="modal-backdrop" style="display:none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="detailModalTitle">Secret Details</h2>
+        <button id="closeDetailBtn" class="close-btn">&times;</button>
+      </div>
+      <div class="detail-content">
+        <div class="detail-meta-row">
+          <span id="detailCategoryBadge" class="badge">Credential</span>
+          <span id="detailDate" class="muted-text">Updated: Today</span>
+        </div>
+
+        <div class="detail-group">
+          <label>Username / Identifier</label>
+          <div class="copy-row">
+            <input type="text" id="detailUsername" readonly>
+            <button class="btn secondary copy-btn" data-clipboard-target="detailUsername">Copy</button>
+          </div>
+        </div>
+
+        <div class="detail-group">
+          <label>Secret Value</label>
+          <div class="copy-row">
+            <textarea id="detailSecret" rows="3" readonly></textarea>
+            <button class="btn secondary copy-btn" data-clipboard-target="detailSecret">Copy</button>
+          </div>
+        </div>
+
+        <div class="detail-group" id="detailTagsGroup">
+          <label>Tags</label>
+          <div id="detailTagsList" class="tags-container"></div>
+        </div>
+
+        <div class="detail-group" id="detailNotesGroup">
+          <label>Notes</label>
+          <p id="detailNotesText" class="note-box"></p>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="editItemBtn" class="btn secondary">✏ Edit Item</button>
+        <button id="deleteItemBtn" class="btn danger">🗑 Delete Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast">Copied to clipboard successfully!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
