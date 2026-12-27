@@ -1,0 +1,128 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraSplit: Bill Splitting & Currency Tip Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-area">
+        <span class="logo-icon">⚖️</span>
+        <h1>AuraSplit</h1>
+      </div>
+      <p class="subtitle">Precision Bill Splitting, Itemized Accounting & Settlement Laboratory</p>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- Left Column: Bill Configuration & Participants -->
+      <section class="panel config-panel">
+        <h2>1. Bill Details & Taxes</h2>
+        <div class="input-group">
+          <label for="bill-amount">Subtotal Amount ($)</label>
+          <input type="number" id="bill-amount" min="0" step="0.01" value="124.50">
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="tax-pct">Tax (%)</label>
+            <input type="number" id="tax-pct" min="0" step="0.1" value="8.5">
+          </div>
+          <div class="input-group">
+            <label for="tip-pct">Tip (%)</label>
+            <input type="number" id="tip-pct" min="0" step="1" value="18">
+          </div>
+        </div>
+
+        <div class="tip-presets">
+          <button type="button" class="btn-preset" data-tip="10">10%</button>
+          <button type="button" class="btn-preset" data-tip="15">15%</button>
+          <button type="button" class="btn-preset active" data-tip="18">18%</button>
+          <button type="button" class="btn-preset" data-tip="20">20%</button>
+          <button type="button" class="btn-preset" data-tip="25">25%</button>
+        </div>
+
+        <div class="input-group">
+          <label for="split-mode">Split Mode</label>
+          <select id="split-mode">
+            <option value="equal">Equal Split (All Participants)</option>
+            <option value="itemized">Itemized Assignment</option>
+          </select>
+        </div>
+
+        <hr class="divider">
+
+        <div class="section-header">
+          <h2>2. Participants</h2>
+          <button id="btn-add-participant" class="btn-secondary">+ Add Person</button>
+        </div>
+
+        <div id="participants-list" class="participants-list">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div id="itemized-section" class="itemized-section hidden">
+          <div class="section-header">
+            <h3>Bill Items</h3>
+            <button id="btn-add-item" class="btn-secondary">+ Add Item</button>
+          </div>
+          <div id="items-list" class="items-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Settlement & Results -->
+      <section class="panel results-panel">
+        <div class="results-header">
+          <h2>3. Settlement Summary</h2>
+          <div class="action-buttons">
+            <button id="btn-reset" class="btn-outline" title="Reset Data">Reset</button>
+            <button id="btn-export" class="btn-primary" title="Export Summary JSON">Export JSON</button>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Tax Total</span>
+            <span id="summary-tax">$0.00</span>
+          </div>
+          <div class="summary-row">
+            <span>Tip Total</span>
+            <span id="summary-tip">$0.00</span>
+          </div>
+          <div class="summary-row total">
+            <span>Grand Total</span>
+            <span id="summary-grand">$0.00</span>
+          </div>
+        </div>
+
+        <h3>Participant Breakdown</h3>
+        <div id="breakdown-list" class="breakdown-list">
+          <!-- Dynamically populated -->
+        </div>
+
+        <h3>Debt Settlement Ledger</h3>
+        <div id="settlement-ledger" class="settlement-ledger">
+          <p class="empty-notice">All debts are balanced or no splits calculated.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>AuraSplit Laboratory &bull; Local-first secure client calculation &bull; No cookies &bull; No data collection</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
