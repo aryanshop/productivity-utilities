@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraSplit: Bill Splitting & Currency Tip Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo-icon">🧮</span>
+      <h1>AuraSplit</h1>
+      <span class="badge">Precision Split Studio</span>
+    </div>
+    <p class="subtitle">Calculate fair shares, distribute tax & tips proportionally, assign itemized tabs, and settle group expenses instantly.</p>
+  </header>
+
+  <main class="main-container">
+    <!-- Left Control Panel -->
+    <section class="panel controls-panel">
+      <h2><span class="icon">⚙️</span> Split Configuration</h2>
+      
+      <!-- Bill Parameters -->
+      <div class="control-group">
+        <label for="billAmount">Base Bill Amount ($)</label>
+        <input type="number" id="billAmount" value="124.50" min="0" step="0.01">
+      </div>
+
+      <div class="control-row">
+        <div class="control-group">
+          <label for="taxPercent">Tax (%)</label>
+          <input type="number" id="taxPercent" value="8.25" min="0" step="0.1">
+        </div>
+        <div class="control-group">
+          <label for="tipPercent">Tip (%)</label>
+          <input type="number" id="tipPercent" value="18" min="0" step="1">
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Tip Calculation Basis</label>
+        <div class="radio-group">
+          <label><input type="radio" name="tipBasis" value="subtotal" checked> On Subtotal</label>
+          <label><input type="radio" name="tipBasis" value="total"> On Total (Subtotal + Tax)</label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label for="splitMode">Split Mode</label>
+        <select id="splitMode">
+          <option value="equal">Equal Split (Evenly)</option>
+          <option value="itemized">Itemized Bill Assignment</option>
+        </select>
+      </div>
+
+      <!-- Participants Manager -->
+      <div class="divider"></div>
+      <div class="section-header">
+        <h3><span class="icon">👥</span> Participants</h3>
+        <button id="addParticipantBtn" class="btn btn-sm">+ Add Person</button>
+      </div>
+      <div id="participantsList" class="participants-list">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Itemized Section (conditional) -->
+      <div id="itemizedSection" class="itemized-section hidden">
+        <div class="divider"></div>
+        <div class="section-header">
+          <h3><span class="icon">🧾</span> Bill Items</h3>
+          <button id="addItemBtn" class="btn btn-sm">+ Add Item</button>
+        </div>
+        <div id="itemsList" class="items-list">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Currency Reference -->
+      <div class="divider"></div>
+      <div class="control-group">
+        <label for="currencySelect">Display Currency Reference</label>
+        <select id="currencySelect">
+          <option value="USD" data-rate="1" data-sym="$">USD ($)</option>
+          <option value="EUR" data-rate="0.92" data-sym="€">EUR (€)</option>
+          <option value="GBP" data-rate="0.79" data-sym="£">GBP (£)</option>
+          <option value="CAD" data-rate="1.35" data-sym="CA$">CAD (CA$)</option>
+          <option value="JPY" data-rate="155.0" data-sym="¥">JPY (¥)</option>
+        </select>
+      </div>
+
+      <div class="action-row">
+        <button id="resetBtn" class="btn btn-secondary">Reset Default</button>
+        <button id="saveLocalBtn" class="btn btn-primary">Save Snapshot</button>
+      </div>
+    </section>
+
+    <!-- Right Results Panel -->
+    <section class="panel results-panel">
+      <h2><span class="icon">📊</span> Settlement Summary</h2>
+      
+      <div class="summary-cards">
+        <div class="card">
+          <span class="card-label">Subtotal</span>
+          <span id="summarySubtotal" class="card-val">$0.00</span>
+        </div>
+        <div class="card">
+          <span class="card-label">Tax + Tip</span>
+          <span id="summaryTaxTip" class="card-val">$0.00</span>
+        </div>
+        <div class="card highlight">
+          <span class="card-label">Grand Total</span>
+          <span id="summaryGrandTotal" class="card-val">$0.00</span>
+        </div>
+      </div>
+
+      <div class="tab-headers">
+        <button class="tab-btn active" data-tab="shares">Individual Shares</button>
+        <button class="tab-btn" data-tab="ledger">Settlement Ledger</button>
+        <button class="tab-btn" data-tab="receipt">Full Receipt</button>
+      </div>
+
+      <!-- Tab 1: Shares -->
+      <div id="tabShares" class="tab-content active">
+        <div id="sharesContainer" class="shares-container">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Tab 2: Ledger -->
+      <div id="tabLedger" class="tab-content">
+        <p class="hint">Suggested Venmo/Zelle transfers to settle exact debts if someone paid the master bill.</p>
+        <div id="ledgerContainer" class="ledger-container">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Tab 3: Receipt -->
+      <div id="tabReceipt" class="tab-content">
+        <div class="receipt-card">
+          <div class="receipt-header">
+            <h3>AURASPLIT RESTAURANT</h3>
+            <p id="receiptDate">Date: Today</p>
+          </div>
+          <div id="receiptBreakdown" class="receipt-body">
+            <!-- Dynamically populated -->
+          </div>
+          <div class="receipt-footer">
+            <p>Thank you for using AuraSplit!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>AuraSplit Studio &bull; Local Client-Side Calculation &bull; No Data Transmitted</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
