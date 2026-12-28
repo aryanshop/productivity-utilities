@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGait: Running Biomechanics & Stride Cadence Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="logo-icon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M13 4v16M17 8l-4-4-4 4M7 20h10"/>
+                </svg>
+            </div>
+            <div>
+                <h1>AuraGait</h1>
+                <p class="subtitle">Running Biomechanics & Stride Cadence Laboratory</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-reset" class="btn secondary" title="Reset to default values">Reset Defaults</button>
+            <button id="btn-save" class="btn primary" title="Save current session to local log">Save Session</button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <div class="control-panel">
+            <!-- Biometrics Section -->
+            <section class="card">
+                <h2>1. Runner Biometrics</h2>
+                <div class="input-group">
+                    <label for="runner-height">Height (<span id="lbl-height-unit">cm</span>)</label>
+                    <div class="range-with-value">
+                        <input type="range" id="runner-height" min="140" max="210" value="175" step="1">
+                        <span id="val-height" class="badge">175 cm</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="strike-pattern">Foot Strike Pattern</label>
+                    <select id="strike-pattern">
+                        <option value="forefoot">Forefoot Strike (Ball of foot)</option>
+                        <option value="midfoot" selected>Midfoot Strike (Balanced)</option>
+                        <option value="heel">Rearfoot / Heel Strike</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="unit-system">Unit System</label>
+                    <select id="unit-system">
+                        <option value="metric" selected>Metric (km / cm)</option>
+                        <option value="imperial">Imperial (miles / inches)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Target Pace & Speed Section -->
+            <section class="card">
+                <h2>2. Velocity & Cadence</h2>
+                <div class="input-group">
+                    <label for="target-speed">Running Pace / Speed</label>
+                    <div class="dual-input">
+                        <div>
+                            <span class="micro-label" id="lbl-pace-label">Pace (min/km)</span>
+                            <input type="number" id="target-pace-min" min="2" max="15" value="5" step="1">
+                            <span class="unit-suffix">min</span>
+                            <input type="number" id="target-pace-sec" min="0" max="59" value="0" step="1">
+                            <span class="unit-suffix">sec</span>
+                        </div>
+                    </div>
+                    <div class="speed-display-box">
+                        Calculated Speed: <strong id="val-computed-speed">12.0 km/h</strong>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="cadence-slider">Step Cadence (SPM)</label>
+                    <div class="range-with-value">
+                        <input type="range" id="cadence-slider" min="140" max="210" value="172" step="1">
+                        <span id="val-cadence" class="badge">172 SPM</span>
+                    </div>
+                    <div class="preset-buttons">
+                        <button type="button" class="btn-preset" data-cadence="160">160 Easy</button>
+                        <button type="button" class="btn-preset" data-cadence="170">170 Steady</button>
+                        <button type="button" class="btn-preset" data-cadence="180">180 Optimal</button>
+                        <button type="button" class="btn-preset" data-cadence="190">190 Sprint</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Form Mechanics Section -->
+            <section class="card">
+                <h2>3. Vertical Oscillation & Form</h2>
+                <div class="input-group">
+                    <label for="oscillation-slider">Vertical Oscillation (<span id="lbl-osc-unit">cm</span>)</label>
+                    <div class="range-with-value">
+                        <input type="range" id="oscillation-slider" min="4.0" max="14.0" value="8.5" step="0.5">
+                        <span id="val-oscillation" class="badge">8.5 cm</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="surface-type">Running Surface</label>
+                    <select id="surface-type">
+                        <option value="track" selected>Synthetic Running Track (Low Impact)</option>
+                        <option value="road">Asphalt / Concrete Road (High Impact)</option>
+                        <option value="trail">Trail / Dirt Path (Variable)</option>
+                        <option value="treadmill">Treadmill (Flexible Belt)</option>
+                    </select>
+                </div>
+            </section>
+        </div>
+
+        <!-- Output & Visualization Workspace -->
+        <div class="output-workspace">
+            <!-- Visual Gait Animator Canvas -->
+            <section class="card viz-card">
+                <div class="card-header-row">
+                    <h2>Live Stride Kinematics Simulation</h2>
+                    <div class="sim-controls">
+                        <button id="btn-toggle-sim" class="btn icon-btn active" title="Pause/Play Animation">
+                            <svg id="icon-play-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+                            </svg>
+                            <span id="lbl-sim-state">Pause</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="gait-canvas" width="640" height="200" aria-label="Running biomechanics visualization canvas"></canvas>
+                    <div class="canvas-overlay-stats">
+                        <span id="sim-status-text">Active Stride Cycle</span>
+                    </div>
+                </div>
+                <div class="metronome-bar">
+                    <div class="metronome-indicator" id="metronome-dot"></div>
+                    <span>Audio-Visual Cadence Pulse (<span id="meta-bpm-readout">172</span> BPM)</span>
+                    <button id="btn-audio-toggle" class="btn small secondary">Enable Audio Click</button>
+                </div>
+            </section>
+
+            <!-- Computed Metrics Grid -->
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Stride Length</span>
+                    <span class="metric-value" id="res-stride-length">1.16 m</span>
+                    <span class="metric-sub" id="res-stride-length-sub">3.81 ft per step</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Ground Contact Time (GCT)</span>
+                    <span class="metric-value" id="res-gct">235 ms</span>
+                    <span class="metric-sub" id="res-flight-time">Flight Time: 114 ms</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Estimated Impact Force</span>
+                    <span class="metric-value" id="res-impact-force">2.45 × BW</span>
+                    <span class="metric-sub" id="res-impact-lbs">approx. 430 kgf</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Biomechanics Efficiency Score</span>
+                    <span class="metric-value highlight" id="res-score">88 / 100</span>
+                    <span class="metric-sub" id="res-score-rating">Optimal Form</span>
+                </div>
+            </section>
+
+            <!-- Detailed Insights & Recommendations -->
+            <section class="card">
+                <h2>Biomechanics Diagnostics & Recommendations</h2>
+                <div id="insights-container" class="insights-list">
+                    <!-- Dynamically populated recommendations -->
+                </div>
+            </section>
+
+            <!-- Saved Training Logs Section -->
+            <section class="card">
+                <div class="card-header-row">
+                    <h2>Session Training Log (<span id="log-count">0</span>)</h2>
+                    <button id="btn-clear-logs" class="btn small danger">Clear History</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="log-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Pace</th>
+                                <th>Cadence</th>
+                                <th>Stride Length</th>
+                                <th>GCT</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-table-body">
+                            <tr class="empty-row">
+                                <td colspan="6">No saved sessions yet. Adjust parameters and click "Save Session".</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraGait Laboratory &bull; Client-Side Biomechanics & Stride Calculator &bull; No External Dependencies</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
