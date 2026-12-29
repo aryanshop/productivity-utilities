@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVelo: Bicycle Gear Ratio & Cadence Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="18" r="3"></circle><circle cx="19" cy="18" r="3"></circle><polyline points="12 19 12 13 9 10 15 7 17 11"></polyline><circle cx="12" cy="6" r="1"></circle></svg>
+                <h1>AuraVelo</h1>
+            </div>
+            <p class="subtitle">Precision Gear Ratio, Development & Cadence Laboratory</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Configuration Sidebar -->
+        <section class="config-panel card" aria-label="Bicycle Configuration">
+            <h2>Drivetrain & Wheel Setup</h2>
+            
+            <div class="form-group">
+                <label for="wheelSize">Wheel / Tire Standard</label>
+                <select id="wheelSize">
+                    <option value="2105">700c x 23mm (ISO 622 - 2105mm)</option>
+                    <option value="2130" selected>700c x 28mm (ISO 622 - 2130mm)</option>
+                    <option value="2200">700c x 38mm (ISO 622 - 2200mm)</option>
+                    <option value="2288">29" x 2.1" MTB (ISO 622 - 2288mm)</option>
+                    <option value="2070">27.5" x 2.1" MTB (ISO 584 - 2070mm)</option>
+                    <option value="2026">26" x 1.5" Touring (ISO 559 - 2026mm)</option>
+                    <option value="1490">20" BMX (ISO 406 - 1490mm)</option>
+                    <option value="custom">Custom Circumference (mm)</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="customCircGroup" style="display: none;">
+                <label for="customCirc">Custom Circumference (mm)</label>
+                <input type="number" id="customCirc" value="2130" min="500" max="3000" step="1">
+            </div>
+
+            <div class="form-group">
+                <label for="chainrings">Chainrings (Teeth, comma-separated)</label>
+                <input type="text" id="chainrings" value="50, 34" placeholder="e.g. 50, 34 or 46, 30, 20">
+                <small>Front crankset tooth counts</small>
+            </div>
+
+            <div class="form-group">
+                <label for="cassette">Cassette / Cogs (Teeth, comma-separated)</label>
+                <input type="text" id="cassette" value="11, 12, 13, 15, 17, 19, 21, 24, 28, 32, 36" placeholder="e.g. 11, 12, 14, 16...">
+                <small>Rear sprocket tooth counts from smallest to largest</small>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="cadence">Target Cadence (RPM)</label>
+                    <input type="number" id="cadence" value="90" min="40" max="150" step="1">
+                </div>
+                <div class="form-group">
+                    <label for="speedUnit">Speed Unit</label>
+                    <select id="speedUnit">
+                        <option value="kmh" selected>km/h</option>
+                        <option value="mph">mph</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button id="saveProfileBtn" class="btn btn-secondary">Save Profile</button>
+                <button id="resetBtn" class="btn btn-text">Reset Defaults</button>
+            </div>
+
+            <div class="saved-profiles" id="savedProfilesContainer">
+                <h3>Saved Setups</h3>
+                <div id="profileList" class="profile-list">
+                    <p class="empty-text">No saved setups yet.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analysis Dashboard -->
+        <section class="analysis-panel">
+            <!-- Summary Metrics Cards -->
+            <div class="metrics-grid">
+                <div class="metric-card card">
+                    <span class="metric-label">Gear Range</span>
+                    <span class="metric-value" id="gearRangeVal">327%</span>
+                    <span class="metric-sub" id="gearInchesRangeVal">Low 25.5" - High 121.8"</span>
+                </div>
+                <div class="metric-card card">
+                    <span class="metric-label">Lowest Gear Ratio</span>
+                    <span class="metric-value" id="lowRatioVal">0.94</span>
+                    <span class="metric-sub" id="lowDevVal">2.01 m / rev</span>
+                </div>
+                <div class="metric-card card">
+                    <span class="metric-label">Highest Gear Ratio</span>
+                    <span class="metric-value" id="highRatioVal">4.55</span>
+                    <span class="metric-sub" id="highDevVal">9.60 m / rev</span>
+                </div>
+                <div class="metric-card card">
+                    <span class="metric-label">Speed @ <span id="cadenceLabel">90</span> RPM</span>
+                    <span class="metric-value" id="maxSpeedVal">51.8 km/h</span>
+                    <span class="metric-sub" id="minSpeedVal">10.9 km/h (Min)</span>
+                </div>
+            </div>
+
+            <!-- Interactive Matrix Tabs -->
+            <div class="card tabs-card">
+                <div class="tab-header">
+                    <button class="tab-btn active" data-tab="matrixTab">Gear Matrix</button>
+                    <button class="tab-btn" data-tab="progressionTab">Gear Steps & Jump %</button>
+                    <button class="tab-btn" data-tab="cadenceTab">Cadence Speed Chart</button>
+                </div>
+
+                <!-- Tab 1: Gear Matrix -->
+                <div class="tab-content active" id="matrixTab">
+                    <div class="table-responsive">
+                        <table id="gearMatrixTable" class="data-table">
+                            <!-- Populated via JS -->
+                        </table>
+                    </div>
+                    <p class="table-legend">Values shown in <strong>Gear Inches</strong> (higher = harder gear). Colors indicate gear load.</p>
+                </div>
+
+                <!-- Tab 2: Progression Steps -->
+                <div class="tab-content" id="progressionTab">
+                    <h3>Gear Jump Analysis (Step Percentage)</h3>
+                    <p class="section-desc">Evaluates smoothness of gear steps. Ideal cadence retention requires smooth percentage changes between consecutive gears.</p>
+                    <div class="table-responsive">
+                        <table id="progressionTable" class="data-table">
+                            <!-- Populated via JS -->
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 3: Cadence vs Speed -->
+                <div class="tab-content" id="cadenceTab">
+                    <h3>Speed at Different Cadences (RPM)</h3>
+                    <div class="cadence-controls">
+                        <button class="chip active" data-cadence="70">70 RPM (Climbing)</button>
+                        <button class="chip" data-cadence="85">85 RPM (Tempo)</button>
+                        <button class="chip" data-cadence="95">95 RPM (Group Ride)</button>
+                        <button class="chip" data-cadence="110">110 RPM (Spint)</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table id="cadenceTable" class="data-table">
+                            <!-- Populated via JS -->
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraVelo Laboratory &bull; Client-side cycling mathematics for enthusiasts & mechanics.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
