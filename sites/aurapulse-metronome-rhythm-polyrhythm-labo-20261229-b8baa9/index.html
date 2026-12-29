@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPulse: Metronome Rhythm & Polyrhythm Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-icon">⏱️</span>
+                <h1>AuraPulse</h1>
+            </div>
+            <p class="subtitle">Precision Metronome, Poly-Meter & Rhythm Laboratory</p>
+        </header>
+
+        <main class="workspace">
+            <!-- Left Control Panel -->
+            <section class="panel controls-panel">
+                <div class="panel-section">
+                    <h2>Tempo & Playback</h2>
+                    <div class="tempo-display-group">
+                        <div class="bpm-value" id="bpmDisplay">120</div>
+                        <div class="bpm-label">BPM</div>
+                    </div>
+                    <div class="slider-group">
+                        <input type="range" id="tempoSlider" min="30" max="300" value="120" aria-label="Tempo BPM">
+                    </div>
+                    <div class="tempo-buttons">
+                        <button class="btn-sub" id="btnDec5">-5</button>
+                        <button class="btn-sub" id="btnDec1">-1</button>
+                        <button class="btn-primary" id="btnTap">TAP TEMPO</button>
+                        <button class="btn-sub" id="btnInc1">+1</button>
+                        <button class="btn-sub" id="btnInc5">+5</button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Time Signature & Meter</h2>
+                    <div class="control-row">
+                        <div class="control-field">
+                            <label for="beatsPerBar">Beats per Bar</label>
+                            <select id="beatsPerBar">
+                                <option value="1">1 (Monotone)</option>
+                                <option value="2">2 (Duple)</option>
+                                <option value="3">3 (Triple)</option>
+                                <option value="4" selected>4 (Quadruple)</option>
+                                <option value="5">5 (Asymmetric)</option>
+                                <option value="6">6 (Compound)</option>
+                                <option value="7">7 (Asymmetric)</option>
+                                <option value="9">9 (Compound)</option>
+                            </select>
+                        </div>
+                        <div class="control-field">
+                            <label for="beatUnit">Beat Unit</label>
+                            <select id="beatUnit">
+                                <option value="4" selected>4 (Quarter)</option>
+                                <option value="8">8 (Eighth)</option>
+                                <option value="2">2 (Half)</option>
+                                <option value="16">16 (Sixteenth)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Subdivision & Polyrhythm</h2>
+                    <div class="control-row">
+                        <div class="control-field">
+                            <label for="subdivision">Subdivision</label>
+                            <select id="subdivision">
+                                <option value="1" selected>None (Quarter notes)</option>
+                                <option value="2">Eighths (2)</option>
+                                <option value="3">Triplets (3)</option>
+                                <option value="4">Sixteenths (4)</option>
+                            </select>
+                        </div>
+                        <div class="control-field">
+                            <label for="polyrhythm">Polyrhythm Layer</label>
+                            <select id="polyrhythm">
+                                <option value="1" selected>None</option>
+                                <option value="3">3 against 4</option>
+                                <option value="4">4 against 3</option>
+                                <option value="5">5 against 4</option>
+                                <option value="7">7 against 4</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>Sound Profile</h2>
+                    <div class="control-row">
+                        <div class="control-field">
+                            <label for="soundType">Click Timbre</label>
+                            <select id="soundType">
+                                <option value="woodblock" selected>Woodblock</option>
+                                <option value="cowbell">Cowbell</option>
+                                <option value="beep">Digital Beep</option>
+                                <option value="clave">Clave</option>
+                            </select>
+                        </div>
+                        <div class="control-field">
+                            <label for="volumeSlider">Volume</label>
+                            <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.8">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-panel">
+                    <button class="btn-start-stop" id="btnStartStop">START METRONOME</button>
+                </div>
+            </section>
+
+            <!-- Right Visualizer & Analytics Panel -->
+            <section class="panel visualizer-panel">
+                <div class="visualizer-card">
+                    <h3>Visual Beat Matrix</h3>
+                    <div class="pendulum-track">
+                        <div class="pendulum-bob" id="pendulumBob"></div>
+                    </div>
+                    <div class="beat-indicators" id="beatIndicators">
+                        <!-- Generated dynamically -->
+                    </div>
+                    <div class="bar-counter-display">
+                        <div class="counter-box">
+                            <span class="counter-label">BAR</span>
+                            <span class="counter-val" id="barCountVal">1</span>
+                        </div>
+                        <div class="counter-box">
+                            <span class="counter-label">BEAT</span>
+                            <span class="counter-val" id="beatCountVal">-</span>
+                        </div>
+                        <div class="counter-box">
+                            <span class="counter-label">POLY BEAT</span>
+                            <span class="counter-val" id="polyCountVal">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visualizer-card">
+                    <h3>Practice Session Logger</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-num" id="statElapsed">00:00</span>
+                            <span class="stat-desc">Elapsed Time</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="statTotalBeats">0</span>
+                            <span class="stat-desc">Total Clicks</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-num" id="statCurrentBpm">120</span>
+                            <span class="stat-desc">Active BPM</span>
+                        </div>
+                    </div>
+                    <div class="log-controls">
+                        <button class="btn-sub" id="btnResetStats">Reset Statistics</button>
+                    </div>
+                </div>
+
+                <div class="visualizer-card">
+                    <h3>Rhythm Training Guide</h3>
+                    <p class="guide-text">
+                        Use AuraPulse to anchor internal timing. Configure complex meters for asymmetric grooves (5/8, 7/8), layer polyrhythms (3:4) to master limb independence, or use Tap Tempo to match live incoming tempos instantly.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraPulse Metronome Laboratory &bull; Client-Side Web Audio API Synthesizer</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
