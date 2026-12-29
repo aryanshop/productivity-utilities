@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraPound: Blacksmith Anvil Rebound & Hammer Physics Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-area">
+            <svg class="logo-icon" viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+            <h1>AuraPound</h1>
+        </div>
+        <p class="tagline">Anvil Rebound & Hammer Physics Laboratory for Blacksmiths</p>
+    </header>
+
+    <main class="main-container">
+        <!-- Control Panels Grid -->
+        <div class="panels-grid">
+            <!-- Hammer Configuration -->
+            <section class="card">
+                <h2>1. Hammer Specifications</h2>
+                <div class="form-group">
+                    <label for="hammerWeight">Hammer Weight (<span id="unitWeightLabel">lbs</span>)</label>
+                    <input type="range" id="hammerWeight" min="1" max="12" step="0.5" value="3">
+                    <div class="range-value"><strong id="hammerWeightVal">3.0</strong> <span id="unitWeightLabel2">lbs</span></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="swingSpeed">Swing Velocity (m/s)</label>
+                    <input type="range" id="swingSpeed" min="2" max="12" step="0.5" value="6">
+                    <div class="range-value"><strong id="swingSpeedVal">6.0</strong> m/s</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="handleLength">Handle Length (inches)</label>
+                    <input type="range" id="handleLength" min="10" max="36" step="1" value="14">
+                    <div class="range-value"><strong id="handleLengthVal">14</strong> in</div>
+                </div>
+            </section>
+
+            <!-- Anvil Configuration -->
+            <section class="card">
+                <h2>2. Anvil Properties</h2>
+                <div class="form-group">
+                    <label for="anvilMaterial">Anvil Body & Face Material</label>
+                    <select id="anvilMaterial">
+                        <option value="0.85">Forged Tool Steel (H50-H60) - 85% Rebound</option>
+                        <option value="0.90" selected>Premium Alloy Steel (4140/H13 Face) - 90% Rebound</option>
+                        <option value="0.70">Cast Steel Standard - 70% Rebound</option>
+                        <option value="0.50">Cast Iron with Hardened Face - 50% Rebound</option>
+                        <option value="0.30">Wrought Iron (Antique Tradition) - 30% Rebound</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="anvilWeight">Anvil Mass (<span id="unitAnvilLabel">lbs</span>)</label>
+                    <input type="range" id="anvilWeight" min="50" max="300" step="10" value="125">
+                    <div class="range-value"><strong id="anvilWeightVal">125</strong> <span id="unitAnvilLabel2">lbs</span></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="unitSystem">Measurement System</label>
+                    <div class="segmented-control">
+                        <button type="button" class="seg-btn active" data-unit="imperial">Imperial (lbs/in)</button>
+                        <button type="button" class="seg-btn" data-unit="metric">Metric (kg/cm)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Strike Physics Live Simulation & Results -->
+            <section class="card span-2">
+                <h2>3. Strike Physics & Energy Calculations</h2>
+                <div class="results-grid">
+                    <div class="metric-box">
+                        <span class="metric-title">Kinetic Energy (KE)</span>
+                        <span class="metric-val" id="resKE">24.5</span>
+                        <span class="metric-unit">Joules (ft-lbs: <span id="resKEFtLbs">18.1</span>)</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-title">Anvil Rebound Efficiency</span>
+                        <span class="metric-val" id="resRebound">90</span>
+                        <span class="metric-unit">% Return Energy</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-title">Effective Shock Force</span>
+                        <span class="metric-val" id="resForce">1,420</span>
+                        <span class="metric-unit">Newtons</span>
+                    </div>
+                    <div class="metric-box">
+                        <span class="metric-title">Mass Ratio (Anvil:Hammer)</span>
+                        <span class="metric-val" id="resRatio">41.6 : 1</span>
+                        <span class="metric-unit" id="ratioStatus">Optimal (&gt; 35:1)</span>
+                    </div>
+                </div>
+
+                <!-- Interactive Physics Canvas / Animation -->
+                <div class="simulation-container">
+                    <div class="sim-header">
+                        <span>Visual Strike & Rebound Simulation</span>
+                        <button id="triggerStrikeBtn" class="btn-primary">Simulate Hammer Strike</button>
+                    </div>
+                    <canvas id="strikeCanvas" width="700" height="180"></canvas>
+                    <div class="sim-caption" id="simCaption">
+                        Click 'Simulate Hammer Strike' to test mass interaction, energy transfer, and anvil bounce. Ideal mass ratio exceeds 35:1 for maximum forging efficiency.
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Forge Log & Tips -->
+        <section class="card full-width">
+            <h2>Blacksmith Strike & Ergonomics Advisory</h2>
+            <div class="advisory-grid">
+                <div class="advice-card">
+                    <h3>Anvil Mass Ratio Rule</h3>
+                    <p>Traditional smithing dictates your anvil should weigh at least 30 to 40 times the weight of your hammer. Below 20:1, the anvil absorbs too much energy, reducing strike effectiveness and shaking your bench.</p>
+                </div>
+                <div class="advice-card">
+                    <h3>Rebound & Wrist Strain</h3>
+                    <p>High rebound (85-90%+) returns energy back into the workpiece, meaning less muscle effort is needed per blow. Dead anvils require heavier swings, leading to premature elbow and shoulder fatigue.</p>
+                </div>
+                <div class="advice-card">
+                    <h3>Handle Dynamics</h3>
+                    <p>Longer handles increase angular velocity exponentially ($v = \omega r$), multiplying kinetic energy ($KE = \frac{1}{2}mv^2$). Always maintain control with a loose pinch grip to let the hammer do the work.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraPound Blacksmithing Laboratory &bull; Local-First Physics Calculator &bull; Built with Vanilla HTML5 & JS</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
