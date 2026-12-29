@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraFold: Origami Tessellation & Paper Crease Pattern Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-content">
+            <div class="logo-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                <h1>AuraFold</h1>
+            </div>
+            <p class="tagline">Origami Tessellation & Crease Pattern Geometry Studio</p>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <!-- Control Panel Sidebar -->
+        <aside class="control-panel">
+            <section class="panel-section">
+                <h2>1. Paper & Material Properties</h2>
+                <div class="input-group">
+                    <label for="paperWidth">Base Width (mm)</label>
+                    <input type="number" id="paperWidth" value="200" min="50" max="1000" step="10">
+                </div>
+                <div class="input-group">
+                    <label for="paperHeight">Base Height (mm)</label>
+                    <input type="number" id="paperHeight" value="200" min="50" max="1000" step="10">
+                </div>
+                <div class="input-group">
+                    <label for="paperThickness">Paper Thickness (mm)</label>
+                    <input type="number" id="paperThickness" value="0.1" min="0.03" max="0.5" step="0.01">
+                </div>
+                <div class="input-group">
+                    <label for="paperWeight">Grammage (GSM)</label>
+                    <select id="paperWeight">
+                        <option value="60">Kami / Tissue Foil (60 GSM)</option>
+                        <option value="80" selected>Standard Copy / Origami (80 GSM)</option>
+                        <option value="120">Cartridge / Sketch (120 GSM)</option>
+                        <option value="160">Cardstock (160 GSM)</option>
+                        <option value="220">Heavy Watercolor (220 GSM)</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>2. Tessellation Architecture</h2>
+                <div class="input-group">
+                    <label for="patternType">Pattern Motif</label>
+                    <select id="patternType">
+                        <option value="miura">Miura-Ori (Periodic Corrugation)</option>
+                        <option value="squareTwist" selected>Square Twist Tessellation</option>
+                        <option value="waterbomb">Waterbomb Tessellation</option>
+                        <option value="triangleCorrugation">Triangle Corrugation</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="gridDensity">Grid Division Density</label>
+                    <input type="range" id="gridDensity" value="6" min="2" max="16" step="2">
+                    <span class="range-value" id="gridDensityVal">6 Divisions</span>
+                </div>
+                <div class="input-group">
+                    <label for="twistRotation">Twist Angle / Skew (deg)</label>
+                    <input type="range" id="twistRotation" value="45" min="15" max="75" step="5">
+                    <span class="range-value" id="twistRotationVal">45&deg;</span>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>3. Analysis & Tolerances</h2>
+                <button id="btnCalculate" class="btn primary">Recalculate Geometry</button>
+                <button id="btnExportSvg" class="btn secondary">Export Crease Pattern SVG</button>
+            </section>
+        </aside>
+
+        <!-- Main Workspace Canvas & Analytics -->
+        <section class="workspace">
+            <div class="canvas-card">
+                <div class="canvas-header">
+                    <h3>Interactive Crease Pattern Blueprint</h3>
+                    <div class="legend">
+                        <span class="legend-item"><i class="mountain"></i> Mountain Fold</span>
+                        <span class="legend-item"><i class="valley"></i> Valley Fold</span>
+                        <span class="legend-item"><i class="border"></i> Cut Edge</span>
+                    </div>
+                </div>
+                <div class="svg-container">
+                    <svg id="creaseSvg" viewBox="0 0 500 500" width="100%" height="100%">
+                        <!-- Dynamic SVG rendering via script.js -->
+                    </svg>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Total Crease Length</span>
+                    <span class="metric-value" id="metricLength">0.0 m</span>
+                    <span class="metric-sub" id="metricLengthSub">Mountain & Valley sum</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Estimated Fold Time</span>
+                    <span class="metric-value" id="metricTime">0 mins</span>
+                    <span class="metric-sub" id="metricTimeSub">Based on 12s per fold</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Layer Buildup Limit</span>
+                    <span class="metric-value" id="metricBuildup">0.0 mm</span>
+                    <span class="metric-sub" id="metricBuildupSub">Max intersection thickness</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Shrinkage Ratio</span>
+                    <span class="metric-value" id="metricShrink">0%</span>
+                    <span class="metric-sub" id="metricShrinkSub">Area footprint reduction</span>
+                </div>
+            </div>
+
+            <div class="blueprint-notes">
+                <h3>Studio Specifications & Guidelines</h3>
+                <ul id="notesList">
+                    <li>Select paper weight and crease density to compute fold parameters.</li>
+                    <li>Red dashed lines indicate mountain folds; blue dash-dot lines indicate valley folds.</li>
+                    <li>Check layer buildup to ensure paper does not tear at high-density intersections.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraFold Laboratory &bull; Vanilla HTML/CSS/JS Geometric Suite</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
