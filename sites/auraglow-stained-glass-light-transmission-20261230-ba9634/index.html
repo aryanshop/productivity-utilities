@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraGlow: Stained Glass Light Transmission & Focal Matrix Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="logo-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M4.93 19.07L19.07 4.93"/>
+                </svg>
+            </div>
+            <div>
+                <h1>AuraGlow</h1>
+                <p class="subtitle">Stained Glass Light Transmission & Focal Matrix Laboratory</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-reset" class="btn secondary">Reset Workspace</button>
+            <button id="btn-export" class="btn primary">Export Blueprint JSON</button>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <!-- Left Control Panel -->
+        <aside class="control-panel">
+            <section class="panel-section">
+                <h2>1. Panel Dimensions & Framing</h2>
+                <div class="input-grid">
+                    <div class="field">
+                        <label for="panel-width">Width (in)</label>
+                        <input type="number" id="panel-width" value="16" min="4" max="72" step="1">
+                    </div>
+                    <div class="field">
+                        <label for="panel-height">Height (in)</label>
+                        <input type="number" id="panel-height" value="24" min="4" max="72" step="1">
+                    </div>
+                    <div class="field">
+                        <label for="came-type">Came / Foil Width</label>
+                        <select id="came-type">
+                            <option value="0.125">1/8" Copper Foil (3.2mm)</option>
+                            <option value="0.187" selected>3/16" Lead Came (4.7mm)</option>
+                            <option value="0.250">1/4" Lead Came (6.4mm)</option>
+                            <option value="0.375">3/8" Heavy Came (9.5mm)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="glass-thickness">Glass Thickness</label>
+                        <select id="glass-thickness">
+                            <option value="0.118" selected>1/8" Standard (3mm)</option>
+                            <option value="0.157">5/32" Cathedral (4mm)</option>
+                            <option value="0.196">3/16" Heavy Rolled (5mm)</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>2. Ambient Simulation</h2>
+                <div class="input-grid">
+                    <div class="field">
+                        <label for="light-source">Light Source Type</label>
+                        <select id="light-source">
+                            <option value="sun-noon" selected>Direct Noon Sunlight (5500K)</option>
+                            <option value="sun-golden">Golden Hour Sunlight (3500K)</option>
+                            <option value="overcast">Overcast Sky (6500K)</option>
+                            <option value="interior">Warm Interior Accent (2700K)</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="lux-intensity">Illuminance (Lux)</label>
+                        <input type="range" id="lux-intensity" min="1000" max="50000" step="1000" value="25000">
+                        <span id="lux-val" class="range-value">25,000 Lux</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>3. Glass Palette Inventory</h2>
+                <div class="palette-controls">
+                    <button id="btn-add-glass" class="btn outline">+ Add Glass Type</button>
+                </div>
+                <div id="glass-palette-list" class="palette-list">
+                    <!-- Dynamically populated glass inventory -->
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>4. Mosaic Piece Matrix</h2>
+                <p class="hint">Click pieces on the canvas to assign active glass colors from your palette.</p>
+                <div class="matrix-tools">
+                    <button id="btn-grid-sub" class="btn small">Decrease Grid</button>
+                    <span id="grid-dims-label">4 × 6 Grid</span>
+                    <button id="btn-grid-add" class="btn small">Increase Grid</button>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Center Visual Canvas Area -->
+        <section class="canvas-workspace">
+            <div class="canvas-toolbar">
+                <div class="view-modes">
+                    <button class="mode-btn active" data-mode="transmission">Light Transmission View</button>
+                    <button class="mode-btn" data-mode="cutting">Glass Cutting Template</button>
+                    <button class="mode-btn" data-mode="heatmap">Opacity & Heatmap</button>
+                </div>
+                <div class="canvas-zoom">
+                    <button id="zoom-out" class="btn icon">-</button>
+                    <span id="zoom-label">100%</span>
+                    <button id="zoom-in" class="btn icon">+</button>
+                </div>
+            </div>
+
+            <div class="canvas-container">
+                <div id="stained-glass-preview" class="stained-glass-preview">
+                    <!-- Interactive SVG Stained Glass Rendered Here -->
+                </div>
+            </div>
+
+            <div class="canvas-legend">
+                <div class="legend-item"><span class="dot cathedral"></span> Cathedral (Transparent)</div>
+                <div class="legend-item"><span class="dot opalescent"></span> Opalescent (Semi-Opaque)</div>
+                <div class="legend-item"><span class="dot streaky"></span> Streaky / OpalArt</div>
+                <div class="legend-item"><span class="dot iridescent"></span> Iridescent Metallic</div>
+            </div>
+        </section>
+
+        <!-- Right Analytics & Metrics Sidebar -->
+        <aside class="analytics-panel">
+            <section class="panel-section">
+                <h2>Panel Metrics & Estimation</h2>
+                <div class="metric-card">
+                    <div class="metric-label">Total Surface Area</div>
+                    <div class="metric-value" id="metric-area">384.0 sq in</div>
+                    <div class="metric-sub" id="metric-area-metric">2,477 sq cm</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Estimated Glass Weight</div>
+                    <div class="metric-value" id="metric-weight">4.82 lbs</div>
+                    <div class="metric-sub" id="metric-weight-metric">2.19 kg</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Estimated Scrap Waste (18%)</div>
+                    <div class="metric-value" id="metric-waste">69.1 sq in</div>
+                    <div class="metric-sub">Recommended purchase +20% buffer</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Average Light Transmission</div>
+                    <div class="metric-value accent" id="metric-transmission">74.5%</div>
+                    <div class="metric-sub" id="metric-lux-output">18,625 Lux Transmitted</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">Total Came / Foil Length</div>
+                    <div class="metric-value" id="metric-came-length">192.0 inches</div>
+                    <div class="metric-sub" id="metric-solder-weight">Est. 1.4 lbs 60/40 Solder</div>
+                </div>
+            </section>
+
+            <section class="panel-section">
+                <h2>Glass Usage Breakdown</h2>
+                <div id="usage-breakdown" class="usage-breakdown">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <!-- Add/Edit Glass Modal -->
+    <div id="glass-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3>Configure Glass Type</h3>
+            <form id="glass-form">
+                <input type="hidden" id="edit-glass-id">
+                <div class="field">
+                    <label for="glass-name">Glass Name</label>
+                    <input type="text" id="glass-name" required value="Cobalt Cathedral">
+                </div>
+                <div class="field">
+                    <label for="glass-type">Texture / Category</label>
+                    <select id="glass-type">
+                        <option value="cathedral">Cathedral (Smooth Transparent)</option>
+                        <option value="opalescent">Opalescent (Milky Semi-Opaque)</option>
+                        <option value="streaky">Streaky / OpalArt (Multi-Color)</option>
+                        <option value="iridescent">Iridescent (Metallic Sheen)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="glass-color">Base Color Hex</label>
+                    <input type="color" id="glass-color" value="#1e3a8a">
+                </div>
+                <div class="field">
+                    <label for="glass-transmission">Light Transmission (%)</label>
+                    <input type="range" id="glass-transmission" min="5" max="95" value="65">
+                    <span id="trans-val" class="range-value">65%</span>
+                </div>
+                <div class="field">
+                    <label for="glass-uv">UV Blocking Rating (%)</label>
+                    <input type="range" id="glass-uv" min="10" max="99" value="85">
+                    <span id="uv-val" class="range-value">85%</span>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" id="btn-cancel-modal" class="btn secondary">Cancel</button>
+                    <button type="submit" class="btn primary">Save Glass Type</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="export-modal" class="modal hidden">
+        <div class="modal-content large">
+            <h3>Project Blueprint Export</h3>
+            <p class="hint">Copy your complete stained glass laboratory data configuration below.</p>
+            <textarea id="export-json-output" readonly></textarea>
+            <div class="modal-actions">
+                <button type="button" id="btn-copy-json" class="btn primary">Copy to Clipboard</button>
+                <button type="button" id="btn-close-export" class="btn secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
