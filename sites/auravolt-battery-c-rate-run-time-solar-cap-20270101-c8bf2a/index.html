@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraVolt: Battery C-Rate, Run Time & Solar Capacity Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="logo-area">
+            <div class="logo-icon">⚡</div>
+            <div>
+                <h1>AuraVolt</h1>
+                <p class="subtitle">Battery C-Rate, Run Time & Peukert's Law Laboratory</p>
+            </div>
+        </div>
+        <div class="preset-buttons">
+            <button class="btn-secondary" id="preset-li-ion">Li-Ion Pack</button>
+            <button class="btn-secondary" id="preset-lifepo4">Solar LiFePO4</button>
+            <button class="btn-secondary" id="preset-lead-acid">AGM Deep Cycle</button>
+            <button class="btn-secondary" id="btn-reset">Reset</button>
+        </div>
+    </header>
+
+    <main class="app-container">
+        <section class="control-panel">
+            <h2>Battery & Load Parameters</h2>
+            
+            <div class="input-group">
+                <label for="chemistry">Battery Chemistry</label>
+                <select id="chemistry">
+                    <option value="lifepo4" data-peukert="1.05" data-volt="3.2" data-max-c="1.0">LiFePO4 (Lithium Iron Phosphate)</option>
+                    <option value="li-ion" data-peukert="1.02" data-volt="3.7" data-max-c="2.0">Lithium-Ion (NMC/LCO)</option>
+                    <option value="agm" data-peukert="1.20" data-volt="12.0" data-max-c="0.25" selected>AGM / Gel Lead-Acid</option>
+                    <option value="flooded" data-peukert="1.35" data-volt="12.0" data-max-c="0.20">Flooded Lead-Acid</option>
+                    <option value="nimh" data-peukert="1.15" data-volt="1.2" data-max-c="1.5">NiMH (Nickel Metal Hydride)</option>
+                </select>
+            </div>
+
+            <div class="grid-2">
+                <div class="input-group">
+                    <label for="nominal-volt">Nominal Voltage (V)</label>
+                    <input type="number" id="nominal-volt" value="12.0" step="0.1" min="0.5" max="1000">
+                </div>
+                <div class="input-group">
+                    <label for="capacity-ah">Capacity (Ah @ 20Hr)</label>
+                    <input type="number" id="capacity-ah" value="100" step="1" min="0.1" max="10000">
+                </div>
+            </div>
+
+            <div class="grid-2">
+                <div class="input-group">
+                    <label for="load-amps">Continuous Load (A)</label>
+                    <input type="number" id="load-amps" value="15" step="0.1" min="0.01" max="2000">
+                </div>
+                <div class="input-group">
+                    <label for="temp-c">Ambient Temp (°C)</label>
+                    <input type="number" id="temp-c" value="25" step="1" min="-40" max="60">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="peukert-exp">Peukert Coefficient (k) <span class="tooltip-hint" title="Higher k means heavy loads drain the battery faster than linear calculation.">ⓘ</span></label>
+                <input type="number" id="peukert-exp" value="1.20" step="0.01" min="1.00" max="1.80">
+            </div>
+
+            <div class="input-group">
+                <label for="depth-discharge">Recommended Max Depth of Discharge (DoD %)</label>
+                <div class="range-slider-wrapper">
+                    <input type="range" id="depth-discharge" value="80" min="10" max="100" step="5">
+                    <span id="dod-val">80%</span>
+                </div>
+            </div>
+
+            <div class="action-row">
+                <button class="btn-primary" id="btn-calculate">Calculate Run Time</button>
+                <button class="btn-secondary" id="btn-save-log">Save to Log</button>
+            </div>
+        </section>
+
+        <section class="results-panel">
+            <h2>Discharge & Performance Analysis</h2>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-label">Discharge C-Rate</span>
+                    <span class="metric-value" id="res-c-rate">0.15C</span>
+                    <span class="metric-desc" id="c-rate-desc">Safe slow discharge</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Effective Capacity (Peukert)</span>
+                    <span class="metric-value" id="res-effective-ah">83.4 Ah</span>
+                    <span class="metric-desc">Adjusted for current draw</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Estimated Run Time</span>
+                    <span class="metric-value highlight" id="res-runtime">5h 33m</span>
+                    <span class="metric-desc" id="res-usable-time">4h 26m to target DoD</span>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-label">Power Output</span>
+                    <span class="metric-value" id="res-power-watts">180.0 W</span>
+                    <span class="metric-desc" id="res-energy-wh">1,200 Wh Total Energy</span>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <h3>Discharge Voltage & Capacity Curve</h3>
+                <div class="canvas-wrapper">
+                    <canvas id="dischargeCanvas" width="600" height="220"></canvas>
+                </div>
+            </div>
+
+            <div class="insights-box">
+                <h3>Engineering Diagnostic & Health Warnings</h3>
+                <ul id="diagnostic-list">
+                    <li>System operating within safe C-rate thresholds.</li>
+                    <li>Temperature factor applied: Optimal 25°C performance baseline.</li>
+                </ul>
+            </div>
+
+            <div class="log-section">
+                <h3>Saved Calculation Log</h3>
+                <div class="table-wrapper">
+                    <table id="log-table">
+                        <thead>
+                            <tr>
+                                <th>Chemistry</th>
+                                <th>Voltage</th>
+                                <th>Capacity</th>
+                                <th>Load (A)</th>
+                                <th>Run Time</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="log-tbody">
+                            <tr class="empty-row">
+                                <td colspan="6">No saved runs yet. Click "Save to Log" to record.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>AuraVolt Laboratory • Client-side local calculation tool. No external network data transmitted.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
