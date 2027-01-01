@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraBake: Baker's Percentage & Hydration Scaling Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">🍞</span>
+      <h1>AuraBake Laboratory</h1>
+    </div>
+    <p class="subtitle">Precision Baker's Percentage, Hydration Tuning & Dough Temperature Studio</p>
+  </header>
+
+  <main class="main-container">
+    <!-- Left Column: Controls & Formula Configuration -->
+    <section class="control-panel" aria-label="Formula Controls">
+      <div class="panel-card">
+        <h2>Formula Parameters</h2>
+        
+        <div class="input-group">
+          <label for="recipeName">Formula Title</label>
+          <input type="text" id="recipeName" value="Artisan Country Sourdough">
+        </div>
+
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="unitSystem">Measurement Unit</label>
+            <select id="unitSystem">
+              <option value="metric" selected>Metric (grams)</option>
+              <option value="imperial">Imperial (ounces)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="targetFlour">Total Flour Base</label>
+            <input type="number" id="targetFlour" value="1000" min="100" max="10000" step="50">
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="input-group">
+            <label for="hydration">Hydration (%)</label>
+            <input type="number" id="hydration" value="75" min="50" max="120" step="1">
+          </div>
+          <div class="input-group">
+            <label for="levainPct">Levain / Preferment (%)</label>
+            <input type="number" id="levainPct" value="20" min="0" max="100" step="1">
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="input-group">
+            <label for="saltPct">Salt (%)</label>
+            <input type="number" id="saltPct" value="2.0" min="0" max="5" step="0.1">
+          </div>
+          <div class="input-group">
+            <label for="oilPct">Oil / Fat (%)</label>
+            <input type="number" id="oilPct" value="0" min="0" max="30" step="0.5">
+          </div>
+          <div class="input-group">
+            <label for="sugarPct">Sugar / Honey (%)</label>
+            <input type="number" id="sugarPct" value="0" min="0" max="30" step="0.5">
+          </div>
+        </div>
+
+        <div class="advanced-toggle">
+          <button type="button" id="toggleAdvanced" class="btn-subtle">⚙️ Advanced Levain & Temperature Tuning</button>
+        </div>
+
+        <div id="advancedSection" class="advanced-section hidden">
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="levainHydration">Levain Hydration (%)</label>
+              <input type="number" id="levainHydration" value="100" min="50" max="150">
+            </div>
+            <div class="input-group">
+              <label for="targetDoughTemp">Target Dough Temp (°F)</label>
+              <input type="number" id="targetDoughTemp" value="78" min="65" max="90">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="input-group">
+              <label for="roomTemp">Room Temp (°F)</label>
+              <input type="number" id="roomTemp" value="72" min="50" max="100">
+            </div>
+            <div class="input-group">
+              <label for="flourTemp">Flour Temp (°F)</label>
+              <input type="number" id="flourTemp" value="70" min="50" max="100">
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button type="button" id="saveFormulaBtn" class="btn btn-primary">💾 Save Formula</button>
+          <button type="button" id="resetBtn" class="btn btn-secondary">🔄 Reset Defaults</button>
+        </div>
+      </div>
+
+      <!-- Saved Formulas Manager -->
+      <div class="panel-card">
+        <h2>Saved Formulas</h2>
+        <div id="savedFormulasList" class="saved-list">
+          <p class="empty-notice">No saved formulas yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Results, Breakdown & Dough Physics -->
+    <section class="display-panel" aria-label="Formula Results">
+      <div class="panel-card summary-card">
+        <div class="summary-header">
+          <div>
+            <h2 id="displayRecipeTitle">Artisan Country Sourdough</h2>
+            <p class="summary-tag" id="summaryTag">Total Dough Weight: 1,770g</p>
+          </div>
+          <div class="hydration-badge">
+            <span id="effectiveHydration">75%</span> Hydration
+          </div>
+        </div>
+
+        <div class="temp-calculator-box">
+          <div class="temp-item">
+            <span class="temp-label">Friction Factor Water Temp:</span>
+            <span class="temp-value" id="targetWaterTemp">--°F</span>
+          </div>
+          <div class="temp-hint" id="tempAdvice">Calculated using standard 3-variable friction model.</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Ingredient Breakdown</h2>
+        <div class="table-container">
+          <table class="ingredient-table">
+            <thead>
+              <tr>
+                <th>Ingredient</th>
+                <th>Baker's %</th>
+                <th>Weight (<span class="unit-label">g</span>)</th>
+                <th>Proportion</th>
+              </tr>
+            </thead>
+            <tbody id="ingredientTableBody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h2>Visual Composition</h2>
+        <div class="visual-bar" id="visualBar">
+          <!-- Dynamically populated stacked bar -->
+        </div>
+        <div class="legend" id="compositionLegend">
+          <!-- Legend items -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>AuraBake Laboratory &bull; Client-side artisan baking studio. No external dependencies.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
