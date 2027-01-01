@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraCalc: Compound Interest &amp; FIRE Retirement Projection Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div>
+        <h1>AuraCalc</h1>
+        <p class="subtitle">Compound Interest &amp; FIRE Retirement Projection Laboratory</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-reset" class="btn btn-secondary" title="Reset to default values">Reset Defaults</button>
+      <button id="btn-export" class="btn btn-primary" title="Export projection summary as JSON">Export JSON</button>
+    </div>
+  </header>
+
+  <main class="app-grid">
+    <!-- Configuration Panel -->
+    <section class="panel config-panel">
+      <h2><span class="step">1</span> Financial Parameters</h2>
+      
+      <div class="input-group">
+        <div class="label-row">
+          <label for="current-age">Current Age</label>
+          <span id="val-current-age" class="val-badge">30</span>
+        </div>
+        <input type="range" id="current-age" min="18" max="70" value="30" step="1">
+      </div>
+
+      <div class="input-group">
+        <div class="label-row">
+          <label for="retirement-age">Target Retirement Age</label>
+          <span id="val-retirement-age" class="val-badge">55</span>
+        </div>
+        <input type="range" id="retirement-age" min="25" max="90" value="55" step="1">
+      </div>
+
+      <div class="input-group">
+        <div class="label-row">
+          <label for="current-net-worth">Current Net Worth ($)</label>
+          <span id="val-current-net-worth" class="val-badge">$50,000</span>
+        </div>
+        <input type="range" id="current-net-worth" min="0" max="1000000" value="50000" step="5000">
+      </div>
+
+      <div class="input-group">
+        <div class="label-row">
+          <label for="annual-savings">Annual Savings ($)</label>
+          <span id="val-annual-savings" class="val-badge">$24,000</span>
+        </div>
+        <input type="range" id="annual-savings" min="0" max="120000" value="24000" step="1000">
+      </div>
+
+      <div class="input-group">
+        <div class="label-row">
+          <label for="annual-spend">Target Annual Spend in Retirement ($)</label>
+          <span id="val-annual-spend" class="val-badge">$40,000</span>
+        </div>
+        <input type="range" id="annual-spend" min="10000" max="200000" value="40000" step="1000">
+      </div>
+
+      <div class="input-group">
+        <div class="label-row">
+          <label for="return-rate">Expected Annual Return (%)</label>
+          <span id="val-return-rate" class="val-badge">7.0%</span>
+        </div>
+        <input type="range" id="return-rate" min="1.0" max="15.0" value="7.0" step="0.1">
+      </div>
+
+      <div class="input-group">
+        <div class="label-row">
+          <label for="inflation-rate">Estimated Inflation Rate (%)</label>
+          <span id="val-inflation-rate" class="val-badge">2.5%</span>
+        </div>
+        <input type="range" id="inflation-rate" min="0.0" max="8.0" value="2.5" step="0.1">
+      </div>
+
+      <div class="input-group">
+        <div class="label-row">
+          <label for="swr-rate">Safe Withdrawal Rate (SWR %)</label>
+          <span id="val-swr-rate" class="val-badge">4.0%</span>
+        </div>
+        <input type="range" id="swr-rate" min="2.0" max="6.0" value="4.0" step="0.1">
+      </div>
+    </section>
+
+    <!-- Results & Dashboard Panel -->
+    <section class="dashboard-panel">
+      <!-- KPI Metrics Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">FIRE Target Number</span>
+          <span id="kpi-fire-target" class="kpi-value">$1,000,000</span>
+          <span id="kpi-fire-sub" class="kpi-sub">Based on 4.0% SWR</span>
+        </div>
+        <div class="kpi-card highlight">
+          <span class="kpi-label">Projected FIRE Age</span>
+          <span id="kpi-fire-age" class="kpi-value">48</span>
+          <span id="kpi-fire-years" class="kpi-sub">18 years from now</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Net Worth at Target Age</span>
+          <span id="kpi-final-nw" class="kpi-value">$1,850,000</span>
+          <span id="kpi-final-sub" class="kpi-sub">At age 55</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Contributions</span>
+          <span id="kpi-total-contrib" class="kpi-value">$480,000</span>
+          <span id="kpi-total-growth" class="kpi-sub">Growth: $1,320,000</span>
+        </div>
+      </div>
+
+      <!-- Interactive Chart Section -->
+      <div class="panel chart-container-panel">
+        <div class="chart-header">
+          <h3>Net Worth Growth Trajectory</h3>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="dot net-worth"></span> Net Worth</span>
+            <span class="legend-item"><span class="dot fire-line"></span> FIRE Target</span>
+            <span class="legend-item"><span class="dot principal"></span> Principal Contributed</span>
+          </div>
+        </div>
+        <div class="canvas-wrapper">
+          <canvas id="projection-canvas" width="800" height="360"></canvas>
+        </div>
+        <div id="canvas-tooltip" class="canvas-tooltip hidden"></div>
+      </div>
+
+      <!-- Milestones & Breakdown Tabs -->
+      <div class="panel tabs-panel">
+        <div class="tab-headers">
+          <button class="tab-btn active" data-target="milestones-tab">Milestones &amp; Insights</button>
+          <button class="tab-btn" data-target="schedule-tab">Yearly Schedule Table</button>
+        </div>
+
+        <div id="milestones-tab" class="tab-content active">
+          <div class="milestones-grid" id="milestones-container">
+            <!-- Dynamically populated milestones -->
+          </div>
+        </div>
+
+        <div id="schedule-tab" class="tab-content">
+          <div class="table-responsive">
+            <table id="schedule-table">
+              <thead>
+                <tr>
+                  <th>Age</th>
+                  <th>Year</th>
+                  <th>Beginning Balance</th>
+                  <th>Contributions</th>
+                  <th>Investment Return</th>
+                  <th>Ending Balance</th>
+                </tr>
+              </thead>
+              <tbody id="schedule-tbody">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>AuraCalc FIRE Laboratory &bull; Local-first client calculation engine &bull; No data transmitted</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
