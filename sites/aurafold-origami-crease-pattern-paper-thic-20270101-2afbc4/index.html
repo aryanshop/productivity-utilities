@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraFold: Origami Crease Pattern & Paper Thickness Laboratory</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">◉</span>
+      <h1>AuraFold</h1>
+      <span class="badge">Crease & Thickness Lab</span>
+    </div>
+    <p class="subtitle">Precision origami paper caliper math, layer accumulation analysis, and SVG crease pattern generator.</p>
+  </header>
+
+  <main class="app-container">
+    <!-- Controls Sidebar -->
+    <section class="control-panel" aria-label="Parameter Controls">
+      <div class="panel-section">
+        <h2>1. Paper & Sheet Properties</h2>
+        <div class="input-group">
+          <label for="paperShape">Sheet Geometry</label>
+          <select id="paperShape">
+            <option value="square" selected>Square Sheet</option>
+            <option value="rectangle">Rectangle (1: √2 A-Series)</option>
+            <option value="custom">Custom Aspect Ratio</option>
+          </select>
+        </div>
+
+        <div class="input-row">
+          <div class="input-group">
+            <label for="sheetWidth">Width / Size (<span id="unitLabel">cm</span>)</label>
+            <input type="number" id="sheetWidth" value="24" min="1" max="200" step="0.5">
+          </div>
+          <div class="input-group" id="heightGroup" style="display:none;">
+            <label for="sheetHeight">Height (<span id="unitLabelH">cm</span>)</label>
+            <input type="number" id="sheetHeight" value="30" min="1" max="200" step="0.5">
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="unitSystem">Measurement Unit</label>
+          <select id="unitSystem">
+            <option value="cm" selected>Centimeters (cm)</option>
+            <option value="inch">Inches (in)</option>
+            <option value="mm">Millimeters (mm)</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="paperCaliper">Paper Thickness (Caliper)</label>
+          <div class="range-with-val">
+            <input type="range" id="paperCaliperRange" min="0.03" max="0.45" step="0.01" value="0.08">
+            <span id="paperCaliperVal">0.08 mm</span>
+          </div>
+          <select id="commonPapers" style="margin-top: 6px;">
+            <option value="">-- Select Standard Stock --</option>
+            <option value="0.05">Kami Origami Paper (70 gsm) ~0.05 mm</option>
+            <option value="0.08" selected>Standard Copy / Kraft (80 gsm) ~0.08 mm</option>
+            <option value="0.12">Tant / Heavy Craft (100 gsm) ~0.12 mm</option>
+            <option value="0.18">Watercolor / Cardstock (200 gsm) ~0.18 mm</option>
+            <option value="0.30">Heavy Board / Leatherhide ~0.30 mm</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel-section">
+        <h2>2. Folding Model & Tessellation</h2>
+        <div class="input-group">
+          <label for="foldStyle">Model / Pattern Style</label>
+          <select id="foldStyle">
+            <option value="crane" selected>Traditional Crane Base</option>
+            <option value="miura">Miura-ori Tessellation</option>
+            <option value="waterbomb">Waterbomb Tessellation</option>
+            <option value="boxpleat">Box Pleat Grid (Square)</option>
+            <option value="spiral">Spiral Spiral / Twist Fold</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="maxLayers">Max Stack Layers at Hinge</label>
+          <div class="range-with-val">
+            <input type="range" id="maxLayersRange" min="2" max="64" step="2" value="16">
+            <span id="maxLayersVal">16 layers</span>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="gridDensity">Tessellation Density / Divisions</label>
+          <input type="range" id="gridDensityRange" min="4" max="32" step="2" value="12">
+          <span id="gridDensityVal">12 × 12 Grid</span>
+        </div>
+      </div>
+
+      <div class="panel-actions">
+        <button id="btnReset" class="btn secondary">Reset Defaults</button>
+        <button id="btnSaveLog" class="btn primary">Save Project Blueprint</button>
+      </div>
+    </section>
+
+    <!-- Visualization & Metrics Workbench -->
+    <section class="workbench" aria-label="Analysis Workbench">
+      <!-- Metric KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Accumulated Thickness</span>
+          <span class="kpi-value" id="kpiThickness">1.28 mm</span>
+          <span class="kpi-sub" id="kpiThicknessIn">0.05 in at max hinge</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Total Surface Area</span>
+          <span class="kpi-value" id="kpiArea">576.0 cm²</span>
+          <span class="kpi-sub" id="kpiAreaSqIn">89.28 sq in</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Estimated Crease Count</span>
+          <span class="kpi-value" id="kpiCreases">48 folds</span>
+          <span class="kpi-sub" id="kpiRatio">Mountain & Valley ratio 1:1</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Minimum Sheet Allowance</span>
+          <span class="kpi-value" id="kpiAllowance">+2.4 %</span>
+          <span class="kpi-sub">Adjusted for caliper loss</span>
+        </div>
+      </div>
+
+      <!-- Interactive Crease Pattern Canvas -->
+      <div class="canvas-card">
+        <div class="canvas-header">
+          <h3>Interactive Crease Pattern Blueprint</h3>
+          <div class="canvas-tools">
+            <button class="tool-btn active" data-layer="all">All Folds</button>
+            <button class="tool-btn" data-layer="mountain">Mountain (Red)</button>
+            <button class="tool-btn" data-layer="valley">Valley (Blue)</button>
+            <button id="btnExportSvg" class="btn outline">Export SVG Code</button>
+          </div>
+        </div>
+        <div class="svg-viewport-wrapper">
+          <svg id="creaseSvg" viewBox="0 0 500 500" width="100%" height="100%">
+            <!-- Dynamically generated SVG paths -->
+          </svg>
+        </div>
+        <p class="canvas-hint">● Mountain folds are rendered in dashed crimson; Valley folds in cyan. Hover nodes for vertex coordinates.</p>
+      </div>
+
+      <!-- Saved Projects Log -->
+      <div class="log-card">
+        <div class="log-header">
+          <h3>Saved Project Blueprints</h3>
+          <button id="btnClearLog" class="btn text-danger">Clear Logs</button>
+        </div>
+        <div id="logContainer" class="log-container">
+          <p class="empty-log">No saved origami projects yet. Click 'Save Project Blueprint' to record current parameters.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>AuraFold Laboratory &bull; Client-Side Origami Crease & Thickness Studio &bull; Zero Network Requests</p>
+  </footer>
+
+  <!-- SVG Export Modal -->
+  <div id="exportModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Generated SVG Crease Pattern</h3>
+        <button id="btnCloseModal" class="close-btn">&times;</button>
+      </div>
+      <textarea id="svgCodeOutput" readonly rows="10"></textarea>
+      <div class="modal-footer">
+        <button id="btnCopySvg" class="btn primary">Copy SVG to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
