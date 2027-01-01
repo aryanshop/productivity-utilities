@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraKnit: Knitting Gauge & Yarn Yardage Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-icon">AK</div>
+            <div>
+                <h1>AuraKnit Studio</h1>
+                <p class="subtitle">Precision Knitting Gauge, Yardage & Project Scaling Laboratory</p>
+            </div>
+        </div>
+        <div class="header-actions">
+            <button id="btn-export" class="btn secondary">Export JSON</button>
+            <button id="btn-reset" class="btn outline">Reset Defaults</button>
+        </div>
+    </header>
+
+    <main class="app-grid">
+        <!-- Control Panel -->
+        <section class="panel controls-panel">
+            <h2>Project Configuration</h2>
+
+            <div class="input-group">
+                <label for="project-name">Project Name</label>
+                <input type="text" id="project-name" value="Classic Top-Down Sweater" />
+            </div>
+
+            <div class="row">
+                <div class="input-group">
+                    <label for="yarn-weight">Yarn Weight Category</label>
+                    <select id="yarn-weight">
+                        <option value="lace">Lace (400-600 yd/100g)</option>
+                        <option value="fingering">Fingering / Sock (320-450 yd/100g)</option>
+                        <option value="sport">Sport (250-350 yd/100g)</option>
+                        <option value="dk" selected>DK / Light Worsted (210-250 yd/100g)</option>
+                        <option value="worsted">Worsted / Aran (160-200 yd/100g)</option>
+                        <option value="bulky">Bulky / Chunky (100-140 yd/100g)</option>
+                        <option value="super-bulky">Super Bulky (50-90 yd/100g)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="measurement-unit">Unit System</label>
+                    <select id="measurement-unit">
+                        <option value="imperial" selected>Inches (4" swatches)</option>
+                        <option value="metric">Centimeters (10 cm swatches)</option>
+                    </select>
+                </div>
+            </div>
+
+            <fieldset>
+                <legend>Swatch Gauge (Measured in 4" / 10cm)</legend>
+                <div class="row">
+                    <div class="input-group">
+                        <label for="swatch-stitches">Stitches per Block</label>
+                        <input type="number" id="swatch-stitches" value="20" min="5" max="80" step="0.5" />
+                    </div>
+                    <div class="input-group">
+                        <label for="swatch-rows">Rows per Block</label>
+                        <input type="number" id="swatch-rows" value="28" min="5" max="120" step="0.5" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Target Body Dimensions & Fit</legend>
+                <div class="row">
+                    <div class="input-group">
+                        <label for="target-bust">Bust / Chest Circumference</label>
+                        <input type="number" id="target-bust" value="38" min="20" max="72" step="0.5" />
+                    </div>
+                    <div class="input-group">
+                        <label for="ease-inches">Ease Adjustment (+/-)</label>
+                        <input type="number" id="ease-inches" value="2" min="-6" max="12" step="0.5" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="input-group">
+                        <label for="target-length">Desired Length (Underarm to Hem)</label>
+                        <input type="number" id="target-length" value="15" min="5" max="40" step="0.5" />
+                    </div>
+                    <div class="input-group">
+                        <label for="sleeve-length">Sleeve Length (Underarm to Cuff)</label>
+                        <input type="number" id="sleeve-length" value="17" min="5" max="35" step="0.5" />
+                    </div>
+                </div>
+            </fieldset>
+
+            <div class="input-group">
+                <label for="ball-yardage">Yarn Skein Yardage (per 100g ball)</label>
+                <input type="number" id="ball-yardage" value="230" min="20" max="1000" step="10" />
+            </div>
+
+            <div class="input-group">
+                <label for="safety-buffer">Skein Safety Buffer (%)</label>
+                <input type="number" id="safety-buffer" value="15" min="0" max="50" step="5" />
+            </div>
+        </section>
+
+        <!-- Output / Results Laboratory -->
+        <section class="panel results-panel">
+            <h2>Calculation Laboratory</h2>
+            
+            <div class="metric-cards">
+                <div class="card">
+                    <span class="label">Total Cast-On Stitches</span>
+                    <span id="res-caston" class="value">0</span>
+                    <span id="unit-label-1" class="subtext">For 40" finished bust</span>
+                </div>
+                <div class="card">
+                    <span class="label">Total Row Count (Body)</span>
+                    <span id="res-rows" class="value">0</span>
+                    <span class="subtext">Hem to underarm</span>
+                </div>
+                <div class="card highlight">
+                    <span class="label">Estimated Total Yardage</span>
+                    <span id="res-yardage" class="value">0</span>
+                    <span class="subtext">Including safety buffer</span>
+                </div>
+                <div class="card">
+                    <span class="label">Required Skeins</span>
+                    <span id="res-skeins" class="value">0</span>
+                    <span class="subtext">Standard 100g balls</span>
+                </div>
+            </div>
+
+            <div class="breakdown-box">
+                <h3>Pattern Construction Breakdown</h3>
+                <ul id="breakdown-list">
+                    <!-- Dynamically populated -->
+                </ul>
+            </div>
+
+            <div class="visual-preview">
+                <h3>Sweater Schema Blueprint</h3>
+                <div class="blueprint-canvas" id="blueprint-canvas">
+                    <div class="bp-part bp-body">
+                        <span id="bp-chest-text">Bust: 40" (200 sts)</span>
+                        <span id="bp-length-text">Length: 15" (105 rows)</span>
+                    </div>
+                    <div class="bp-sleeves-row">
+                        <div class="bp-part bp-sleeve">
+                            <span id="bp-sleeve-text">Sleeve: 17" (119 rows)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>AuraKnit Studio &copy; 2025 &bull; Local-First Fiber Craft Laboratory &bull; No Data Transmitted</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
