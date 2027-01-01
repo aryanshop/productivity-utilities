@@ -1,0 +1,160 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraStrobe: Stroboscopic Tachometer & RPM Laboratory</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <div class="pulse-dot"></div>
+                </div>
+                <div>
+                    <h1>AuraStrobe</h1>
+                    <p class="subtitle">Precision Stroboscopic Tachometer & Optical Frequency Laboratory</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="btn-strobe-fullscreen" class="btn btn-secondary" title="Toggle Strobe Flash Mode">⚡ Strobe Screen</button>
+                <button id="btn-audio-toggle" class="btn btn-secondary" title="Toggle Audio Sync Click">🔊 Audio: Off</button>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <!-- Left Column: Controls & Configuration -->
+            <section class="panel control-panel">
+                <h2>Stroboscope Parameters</h2>
+                
+                <div class="control-group">
+                    <label for="rpm-input">
+                        <span>Flash Frequency (RPM)</span>
+                        <span id="rpm-val-display" class="badge">1200 RPM</span>
+                    </label>
+                    <div class="slider-with-buttons">
+                        <button class="btn-step" data-target="rpm-input" data-step="-10">-10</button>
+                        <button class="btn-step" data-target="rpm-input" data-step="-1">-1</button>
+                        <input type="range" id="rpm-input" min="60" max="6000" step="1" value="1200">
+                        <button class="btn-step" data-target="rpm-input" data-step="1">+1</button>
+                        <button class="btn-step" data-target="rpm-input" data-step="10">+10</button>
+                    </div>
+                    <div class="sub-readouts">
+                        <span id="hz-readout">Frequency: 20.00 Hz</span>
+                        <span id="period-readout">Period: 50.0 ms</span>
+                    </div>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-group">
+                        <label for="sectors-select">Disk Sector Marks</label>
+                        <select id="sectors-select">
+                            <option value="2">2 Sectors (180°)</option>
+                            <option value="3">3 Sectors (120°)</option>
+                            <option value="4" selected>4 Sectors (90°)</option>
+                            <option value="6">6 Sectors (60°)</option>
+                            <option value="8">8 Sectors (45°)</option>
+                            <option value="12">12 Sectors (30°)</option>
+                            <option value="24">24 Sectors (15°)</option>
+                            <option value="36">36 Sectors (10°)</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="duty-slider">
+                            <span>Flash Duty Cycle</span>
+                            <span id="duty-val">20%</span>
+                        </label>
+                        <input type="range" id="duty-slider" min="5" max="50" step="1" value="20">
+                    </div>
+                </div>
+
+                <div class="control-row">
+                    <div class="control-group">
+                        <label for="color-picker">Strobe Flash Color</label>
+                        <input type="color" id="color-picker" value="#00f0ff">
+                    </div>
+                    <div class="control-group">
+                        <label for="bg-color-picker">Background Color</label>
+                        <input type="color" id="bg-color-picker" value="#0a0f1d">
+                    </div>
+                </div>
+
+                <div class="action-row">
+                    <button id="btn-start-strobe" class="btn btn-primary btn-large">▶ Start Strobe</button>
+                    <button id="btn-tap-tempo" class="btn btn-secondary btn-large">⏱ Tap RPM</button>
+                </div>
+
+                <hr class="divider">
+
+                <h3>Harmonic & Calibration Calculator</h3>
+                <div class="calc-grid">
+                    <div class="calc-card">
+                        <span class="calc-label">1/2 Sub-Harmonic</span>
+                        <span id="sub-half" class="calc-value">600 RPM</span>
+                    </div>
+                    <div class="calc-card">
+                        <span class="calc-label">2x Harmonic</span>
+                        <span id="mult-two" class="calc-value">2400 RPM</span>
+                    </div>
+                    <div class="calc-card">
+                        <span class="calc-label">3x Harmonic</span>
+                        <span id="mult-three" class="calc-value">3600 RPM</span>
+                    </div>
+                    <div class="calc-card">
+                        <span class="calc-label">Stroboscopic Slip</span>
+                        <span id="slip-calc" class="calc-value">0.00 %</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Visualizer & Simulation Strobe Disk -->
+            <section class="panel simulation-panel">
+                <div class="simulation-header">
+                    <h2>Optical Strobe Disk Simulator</h2>
+                    <div class="sim-controls">
+                        <label>
+                            <span>Simulated RPM:</span>
+                            <input type="number" id="sim-rpm-input" value="1200" min="60" max="6000">
+                        </label>
+                        <button id="btn-sync-sim" class="btn btn-small btn-secondary">Sync to Strobe</button>
+                    </div>
+                </div>
+
+                <div class="canvas-container" id="canvas-container">
+                    <div id="strobe-flash-overlay" class="flash-overlay"></div>
+                    <canvas id="strobe-canvas" width="450" height="450"></canvas>
+                    <div class="canvas-instructions">
+                        <p>When simulated motor speed matches strobe flash frequency, the rotating pattern appears stationary (aliasing effect).</p>
+                    </div>
+                </div>
+
+                <div class="preset-section">
+                    <div class="preset-header">
+                        <h3>Saved Calibration Presets</h3>
+                        <button id="btn-save-preset" class="btn btn-small btn-secondary">+ Save Current RPM</button>
+                    </div>
+                    <div id="preset-list" class="preset-list">
+                        <div class="empty-presets">No presets saved yet. Save frequent motor RPMs here.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>AuraStrobe &bull; Client-Side Optical Stroboscope Laboratory &bull; No Data Transmitted</p>
+        </footer>
+    </div>
+
+    <!-- Fullscreen Strobe Overlay Mode -->
+    <div id="fullscreen-strobe" class="fullscreen-strobe hidden">
+        <div class="strobe-content">
+            <h1 id="fs-rpm-display">1200 RPM</h1>
+            <p>Press ESC or click anywhere to exit strobe screen</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
